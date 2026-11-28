@@ -186,12 +186,12 @@ function supportsResourceType(type) {
   const types = {
     surge: ["rule", "module"],
     egern: ["widget", "rule", "module"],
-    mihomo: ["rule"],
+    mihomo: ["rule", "module"],
     loon: ["rule", "module"],
     quantumultx: ["rule", "module"],
-    shadowrocket: ["rule"],
-    singbox: ["rule"],
-    stash: ["rule"],
+    shadowrocket: ["rule", "module"],
+    singbox: ["rule", "module"],
+    stash: ["rule", "module"],
   };
   return type === "all" || (types[state.client] || []).includes(type);
 }
@@ -433,7 +433,7 @@ function renderResources() {
         ? tr("Mihomo 规则目录暂时无法加载，请稍后重试。", "The Mihomo rule catalog is unavailable. Please try again later.")
       : state.client === "mihomo" && state.type === "module"
         ? tr("Mihomo 当前收录规则集，切换「规则集」查看。", "Mihomo currently offers rule sets. Select Rule sets to browse them.")
-      : ["loon", "quantumultx"].includes(state.client) && state.type === "module"
+      : ["loon", "quantumultx", "shadowrocket", "singbox", "stash"].includes(state.client) && state.type === "module"
         ? tr("当前尚未收录{type}资源；规则集可在「规则集」中查看。", "No {type} resources are cataloged yet. Browse rule sets under Rule sets.", { type: typeName({ type: "module", client: state.client }) })
       : state.client !== "egern" && state.type === "widget"
         ? tr("小组件收录于 Egern，切换客户端查看。", "Widgets are available for Egern. Switch clients to browse them.")
