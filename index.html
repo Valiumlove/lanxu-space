@@ -9,6 +9,7 @@
       data-i18n-content="page.description"
       content="整理 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 规则。发现、预览、收藏，让每一次连接更从容。"
     />
+    <!-- 分享预览标签，删了 Telegram/微信里预览会变回旧图 -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Lanxu Space" />
     <meta property="og:title" content="Lanxu Space · 让连接更从容" />
@@ -37,7 +38,7 @@
     <script src="egern-source.js?v=optimized-2" defer></script>
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
-    <script src="app.js?v=optimized-2" defer></script>
+    <script src="app.js?v=optimized-3" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -92,6 +93,7 @@
             <button data-client="loon" aria-pressed="false"><img class="client-symbol" src="assets/clients/loon.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Loon</button>
             <button data-client="shadowrocket" aria-pressed="false"><img class="client-symbol" src="assets/clients/shadowrocket.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Shadowrocket</button>
             <button data-client="stash" aria-pressed="false"><img class="client-symbol" src="assets/clients/stash.jpg" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Stash</button>
+            <!-- 必须用 singbox.png，换回 svg 在 iPhone 上不显示 -->
             <button data-client="singbox" aria-pressed="false"><img class="client-symbol" src="assets/clients/singbox.png" width="20" height="20" alt="" aria-hidden="true" decoding="async" />Sing-box</button>
           </div>
           <div class="hero-actions">

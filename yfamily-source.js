@@ -18,6 +18,10 @@ const YFAMILY_SOURCE = Object.freeze({
       name: "Stash", pageUrl: "https://yfamilys.com/stash",
       directory: "stoverride", extensions: ["stoverride"], label: "覆写",
     }),
+    loon: Object.freeze({
+      name: "Loon", pageUrl: "https://yfamilys.com/loon",
+      directory: "plugin", extensions: ["plugin"], label: "插件",
+    }),
   }),
 });
 

@@ -16,6 +16,7 @@
     "yfamily-shadowrocket": 250,
     "yfamily-quantumultx": 250,
     "yfamily-stash": 250,
+    "yfamily-loon": 250,
   });
   const minimumRetainedRatio = 0.8;
 

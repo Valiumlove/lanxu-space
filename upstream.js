@@ -11,6 +11,7 @@ const UPSTREAM = {
 // 第二通道：同一个 GitHub 文件的 jsDelivr 镜像。raw 挂了先切这里，
 // 再不行才读本站 data/*.json 快照。jsDelivr 只防"暂时打不开"，
 // 防不了"仓库被删"——删库的兜底是 data/mirror 里的置顶规则文件。
+// 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
 const JSDELIVR_BASE =
   "https://cdn.jsdelivr.net/gh/Valiumlove/MultiClientProxyCore@main";
 // 与 scripts/sync-upstream.mjs 里的 FEATURED_RULES 保持一致。
@@ -125,6 +126,7 @@ async function fetchProxyRuleIndex(clientId, url) {
 
 async function fetchProxyRuleCatalog(clientId) {
   const source = PROXY_RULE_UPSTREAMS[clientId];
+  // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
   for (const url of [source.indexUrl, `${JSDELIVR_BASE}/index/${source.client}.json`]) {
     try {
       return { index: await fetchProxyRuleIndex(clientId, url), mode: "live" };
@@ -291,6 +293,7 @@ async function fetchSurgeIndex(url) {
 }
 
 async function fetchCatalog() {
+  // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
   for (const url of [UPSTREAM.indexUrl, `${JSDELIVR_BASE}/index/Surge.json`]) {
     try {
       return { index: await fetchSurgeIndex(url), mode: "live" };
@@ -482,6 +485,7 @@ function createRuleResources(index) {
         sourceUrl: `${UPSTREAM.rawBase}/${encodedPath}`,
         repositoryUrl: `${UPSTREAM.repoUrl}/blob/main/${encodedPath}`,
         // 本站镜像（仅置顶规则有）：上游删库时详情页可改链到这里。
+        // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
         mirrorUrl: MIRRORED_RULES.has(entry.name)
           ? `data/mirror/surge/${entry.file.split("/").pop()}`
           : "",
@@ -545,6 +549,7 @@ async function fetchEgernIndex(url) {
 }
 
 async function fetchEgernCatalog() {
+  // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
   for (const url of [EGERN_UPSTREAM.indexUrl, `${JSDELIVR_BASE}/index/Egern.json`]) {
     try {
       return { index: await fetchEgernIndex(url), mode: "live" };
@@ -596,6 +601,7 @@ function createEgernRuleResources(index) {
         filename: entry.file.split("/").pop(),
         sourceUrl,
         repositoryUrl: `${EGERN_UPSTREAM.repoUrl}/blob/main/${encodedPath}`,
+        // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
         mirrorUrl: MIRRORED_RULES.has(entry.name)
           ? `data/mirror/egern/${entry.file.split("/").pop()}`
           : "",
@@ -667,6 +673,7 @@ async function fetchMihomoIndex(url) {
 }
 
 async function fetchMihomoCatalog() {
+  // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
   for (const url of [MIHOMO_UPSTREAM.indexUrl, `${JSDELIVR_BASE}/index/Mihomo.json`]) {
     try {
       return { index: await fetchMihomoIndex(url), mode: "live" };
@@ -736,6 +743,7 @@ function createMihomoRuleResources(index) {
         filename: entry.file.split("/").pop(),
         sourceUrl: `${MIHOMO_UPSTREAM.rawBase}/${encodedPath}`,
         repositoryUrl: `${MIHOMO_UPSTREAM.repoUrl}/blob/main/${encodedPath}`,
+        // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
         mirrorUrl: MIRRORED_RULES.has(entry.name)
           ? `data/mirror/mihomo/${entry.file.split("/").pop()}`
           : "",

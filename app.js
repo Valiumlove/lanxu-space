@@ -290,6 +290,7 @@ function resourceInstallUrl(resource) {
   if (client === "shadowrocket") return `shadowrocket://install?module=${encodeURIComponent(source)}`;
   if (client === "quantumultx") return `quantumult-x:///add-resource?remote-resource=${encodeURIComponent(JSON.stringify({ rewrite_remote: [source] }))}`;
   if (client === "stash") return `https://link.stash.ws/install-override/${source.replace(/^https?:\/\//, "")}`;
+  if (client === "loon") return `loon://import?plugin=${encodeURIComponent(source)}`;
   return `egern:/modules/new?name=${encodeURIComponent(resource.name)}&url=${encodeURIComponent(source)}`;
 }
 
@@ -1116,6 +1117,10 @@ function yfamilyResourceInstructions(resource) {
       "在已安装 Stash 的设备上点击「一键导入」，或复制资源链接到覆写列表中添加并启用。下载文件保留原始 .stoverride 格式。",
       "On a device with Stash installed, choose Import or copy the resource URL into its override list and enable it. Downloads keep the original .stoverride format.",
     ],
+    loon: [
+      "在已安装 Loon 的设备上点击「一键导入」，或复制资源链接在 Loon 的插件页面添加并启用。下载文件保留原始 .plugin 格式。",
+      "On a device with Loon installed, choose Import or copy the resource URL into its plugin list and enable it. Downloads keep the original .plugin format.",
+    ],
   }[resourceClient(resource)];
   return `<h3>${escapeHtml(tr("在 {client} 中使用{type}", "Use {type} in {client}", { client: clientName(resource), type: typeName(resource) }))}</h3>
     <p>${escapeHtml(tr(...instructions))}</p>
@@ -1233,6 +1238,7 @@ function openResource(id, preserveState = false, historyMode = "push") {
     if (resource.sourceUrl) rawLink.href = resource.sourceUrl;
     // 本站镜像（仅置顶规则有，字段来自 upstream.js 的 mirrorUrl）：
     // 原文链接仍是主链接，镜像只作上游失效时的备用入口。
+    // 详情页『本站镜像』链接入口，禁止删除
     let mirrorLink = document.getElementById("dialog-mirror-link");
     if (!mirrorLink) {
       mirrorLink = document.createElement("a");

@@ -5,12 +5,13 @@ const CATALOG_PAGES = Object.freeze({
   shadowrocket: "/shadowrocket",
   quantumultx: "/quantumultx",
   stash: "/stash",
+  loon: "/loon",
 });
 // Match yfamilyResourceUrl in yfamily-source.js: a 1-200 character ASCII stem,
 // ordinary dots/plus signs inside the basename, then a native extension.
-const FILE_PATH = /^\/api\/yfamily\/file\/(module|rewrite|stoverride)\/([A-Za-z0-9][A-Za-z0-9._+-]{0,199})\.([A-Za-z]+)$/;
+const FILE_PATH = /^\/api\/yfamily\/file\/(module|rewrite|stoverride|plugin)\/([A-Za-z0-9][A-Za-z0-9._+-]{0,199})\.([A-Za-z]+)$/;
 const FILE_EXTENSIONS = Object.freeze({
-  module: ["module", "sgmodule"], rewrite: ["conf"], stoverride: ["stoverride"],
+  module: ["module", "sgmodule"], rewrite: ["conf"], stoverride: ["stoverride"], plugin: ["plugin"],
 });
 const MAX_BYTES = 2 * 1024 * 1024;
 const SUCCESS_HEADERS = Object.freeze({
@@ -73,7 +74,8 @@ export function createYfamilyWorker({
       try {
         const upstream = await fetchImpl(`https://yfamilys.com${upstreamPath}`, {
           method: "GET",
-          redirect: "manual",
+      // Cloudflare Workers 不支持 redirect:"error"，改回去 /api/yfamily/* 会全部 502，2026-11-29 实测踩过，禁止修改这一行
+      redirect: "manual",
           credentials: "omit",
           signal: AbortSignal.timeout(timeoutMs),
         });
