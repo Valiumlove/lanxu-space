@@ -202,7 +202,11 @@ try {
     );
   }
   const storedTheme = localStorage.getItem("surge-space-theme");
-  if (storedTheme === "dark")
+  if (
+    storedTheme === "dark" ||
+    (!storedTheme &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches)
+  )
     document.documentElement.dataset.theme = "dark";
 } catch {
   /* Keep working when browser storage is unavailable. */
@@ -1796,6 +1800,15 @@ searchInput.value = state.query;
 document.getElementById("sort-select").value = state.sort;
 renderIcons();
 const bundledCatalogsReady = ensureClientCatalogs(state.client);
+
+// Icon long-tail data (resource-icons-extra.js) is not needed for first paint:
+// fetch it in the background and re-render so brand icons upgrade in place.
+{
+  const extraScript = document.createElement("script");
+  extraScript.src = "resource-icons-extra.js?v=icons-1";
+  extraScript.onload = () => renderResources();
+  document.head.appendChild(extraScript);
+}
 rebuildResources();
 updateThemeButton();
 siteMotion.observe();
