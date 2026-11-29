@@ -177,10 +177,12 @@ await syncCatalog("modules-source",
 try {
   const catalog = await fetchEgernHubCatalog();
   validateEgernHub(catalog);
+  const kept = catalog.filter((r) => r.kind === "modules" || r.kind === "widgets");
+  if (kept.length < 900) throw new Error(`egern-hub 过滤后条目过少：${kept.length}`);
   await writeJson("data/egern-hub-catalog.json",
-    { source: "https://egern.pages.dev/", updated: new Date().toISOString(), resources: catalog });
-  status.sources.push({ id: "egern-hub-catalog", status: "ok", via: "egern.pages.dev", count: catalog.length });
-  console.log(`ok   egern-hub-catalog: ${catalog.length} 条`);
+    { source: "https://egern.pages.dev/", updated: new Date().toISOString(), resources: kept });
+  status.sources.push({ id: "egern-hub-catalog", status: "ok", via: "egern.pages.dev", count: kept.length });
+  console.log(`ok   egern-hub-catalog: ${kept.length} 条（已滤除 rules 类）`);
 } catch (e) {
   failed = true;
   status.sources.push({ id: "egern-hub-catalog", status: "failed", error: String(e.message ?? e) });
@@ -226,16 +228,17 @@ function parseYfamilyPage(html, clientId) {
   return entries;
 }
 try {
-  const clients = {};
   let total = 0;
+  const updated = new Date().toISOString();
   for (const clientId of Object.keys(YFAMILY_CLIENTS)) {
-    clients[clientId] = parseYfamilyPage(await fetchText(YFAMILY_CLIENTS[clientId].page), clientId);
-    total += clients[clientId].length;
+    const resources = parseYfamilyPage(await fetchText(YFAMILY_CLIENTS[clientId].page), clientId);
+    if (resources.length < 250) throw new Error(`${clientId} 目录条目过少：${resources.length}（护栏 250）`);
+    await writeJson(`data/yfamily-${clientId}.json`,
+      { source: "https://yfamilys.com/", client: clientId, updated, resources });
+    total += resources.length;
   }
-  await writeJson("data/yfamily-catalog.json",
-    { source: "https://yfamilys.com/", updated: new Date().toISOString(), clients });
   status.sources.push({ id: "yfamily-catalog", status: "ok", via: "yfamilys.com", count: total });
-  console.log(`ok   yfamily-catalog: ${total} 条`);
+  console.log(`ok   yfamily-catalog: ${total} 条（分客户端快照）`);
 } catch (e) {
   failed = true;
   status.sources.push({ id: "yfamily-catalog", status: "failed", error: String(e.message ?? e) });
