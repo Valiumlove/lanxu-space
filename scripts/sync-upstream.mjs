@@ -187,6 +187,61 @@ try {
   console.error(`FAIL egern-hub-catalog: ${e.message ?? e}（保留旧快照）`);
 }
 
+// yfamily 目录快照：解析三个客户端页面里的原生文件链接（与 yfamily-source.js 的 parseYfamilyCatalog 同规则）
+const YFAMILY_CLIENTS = {
+  shadowrocket: { page: "https://yfamilys.com/shadowrocket", dir: "module", exts: ["module", "sgmodule"] },
+  quantumultx: { page: "https://yfamilys.com/quantumultx", dir: "rewrite", exts: ["conf"] },
+  stash: { page: "https://yfamilys.com/stash", dir: "stoverride", exts: ["stoverride"] },
+};
+function decodeHtmlEntities(value) {
+  const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  return value.replace(/&(#x[0-9a-f]+|#\d+|amp|quot|apos|lt|gt|nbsp);/gi, (entity, name) => {
+    if (name[0] !== "#") return named[name.toLowerCase()] || entity;
+    const codepoint = name[1].toLowerCase() === "x"
+      ? Number.parseInt(name.slice(2), 16) : Number.parseInt(name.slice(1), 10);
+    return codepoint > 0 && codepoint <= 0x10ffff && !(codepoint >= 0xd800 && codepoint <= 0xdfff)
+      ? String.fromCodePoint(codepoint) : entity;
+  });
+}
+function parseYfamilyPage(html, clientId) {
+  const { dir, exts } = YFAMILY_CLIENTS[clientId];
+  const clean = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "");
+  const entries = [];
+  const seen = new Set();
+  for (const m of clean.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
+    const href = m[1].match(/(?:^|\s)href\s*=\s*(["'])([\s\S]*?)\1/i)?.[2];
+    if (!href) continue;
+    let url;
+    try { url = new URL(decodeHtmlEntities(href), "https://yfamilys.com/"); } catch { continue; }
+    const filename = url.pathname.split("/").pop();
+    const base = /^([A-Za-z0-9][A-Za-z0-9._+-]{0,199})\.([A-Za-z]+)$/.exec(filename);
+    if (url.origin !== "https://yfamilys.com" || url.username || url.password || url.search || url.hash ||
+        !base || url.pathname !== `/${dir}/${filename}` || !exts.includes(base[2].toLowerCase())) continue;
+    if (seen.has(url.href)) continue;
+    seen.add(url.href);
+    const name = decodeHtmlEntities(m[2].replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
+    entries.push({ name, sourceUrl: url.href });
+  }
+  if (!entries.length) throw new Error(`${clientId} 目录为空`);
+  return entries;
+}
+try {
+  const clients = {};
+  let total = 0;
+  for (const clientId of Object.keys(YFAMILY_CLIENTS)) {
+    clients[clientId] = parseYfamilyPage(await fetchText(YFAMILY_CLIENTS[clientId].page), clientId);
+    total += clients[clientId].length;
+  }
+  await writeJson("data/yfamily-catalog.json",
+    { source: "https://yfamilys.com/", updated: new Date().toISOString(), clients });
+  status.sources.push({ id: "yfamily-catalog", status: "ok", via: "yfamilys.com", count: total });
+  console.log(`ok   yfamily-catalog: ${total} 条`);
+} catch (e) {
+  failed = true;
+  status.sources.push({ id: "yfamily-catalog", status: "failed", error: String(e.message ?? e) });
+  console.error(`FAIL yfamily-catalog: ${e.message ?? e}（保留旧快照）`);
+}
+
 // —— 镜像置顶规则文件：只用刚拉到的索引里的 file 路径，不硬编码路径 ——
 const mirrorJobs = [];
 for (const [client, index] of Object.entries(indexes)) {
