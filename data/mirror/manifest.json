@@ -1,0 +1,245 @@
+{
+  "updated": "2026-11-29T05:09:07.434Z",
+  "files": [
+    {
+      "file": "surge/Apple.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Apple.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 62894,
+      "sha256": "df1777539ce70adac9a52acacc75b54cc7cf1a2edcc1d9c283bf38815dceab85",
+      "rules": 1916
+    },
+    {
+      "file": "surge/GitHub.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/GitHub.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 3050,
+      "sha256": "fee9158fdbd1eeb3132a3f9657d4353a64f572050c1f60f2370e827575223ded",
+      "rules": 72
+    },
+    {
+      "file": "surge/YouTube.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/YouTube.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 5438,
+      "sha256": "7a42be6e52d64393ef9e746b40cf26ee5895a60424957239865d7289efcbffa8",
+      "rules": 190
+    },
+    {
+      "file": "surge/OpenAI.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/OpenAI.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2072,
+      "sha256": "2aa913930f9386cfe7b39bb3c24e0c84aaec80d257b025c06e5897bb6e92f8f6",
+      "rules": 60
+    },
+    {
+      "file": "surge/Telegram.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Telegram.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2332,
+      "sha256": "09e9465c67e8333e1972dafe18baf5aea9d4a0ca99dbc713c5fe2692d42bae39",
+      "rules": 68
+    },
+    {
+      "file": "surge/Lan.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Lan.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 6142,
+      "sha256": "6c670567e0aed634c19e8443f7d8f021a5b059bc87edbe6d2c211b47367bf187",
+      "rules": 191
+    },
+    {
+      "file": "surge/Netflix.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Netflix.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 57287,
+      "sha256": "71f4215732b11c70bff0a3d084eaf395f6ff197378905744c88b0b3937204162",
+      "rules": 1620
+    },
+    {
+      "file": "surge/Spotify.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Spotify.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 1504,
+      "sha256": "07a7ebf462faf178c43ea75bdfe405f1ffc764ffa2df520a47322d4bccc7981f",
+      "rules": 40
+    },
+    {
+      "file": "surge/Microsoft.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Microsoft.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 30642,
+      "sha256": "6e2eda405486d7a54049b019c0f367a8ea5de90e1e0663379e273da3b384abe8",
+      "rules": 961
+    },
+    {
+      "file": "surge/Steam.list",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Surge/Steam.list",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 3603,
+      "sha256": "0c56f47cf670e8c37aaa7323be5eed32f34403e7e204994b561f270531d74fdc",
+      "rules": 98
+    },
+    {
+      "file": "egern/Apple.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Apple.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 45696,
+      "sha256": "5b5ffb26d8ba1eb5be14ff0293191d4f219dd2efe9027feb9870ee0e193cd6ab",
+      "rules": 1923
+    },
+    {
+      "file": "egern/GitHub.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/GitHub.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2557,
+      "sha256": "d09e24316005b4729c5c8f1488b7798d65e8631620b0014a8106117ed28d68f1",
+      "rules": 72
+    },
+    {
+      "file": "egern/YouTube.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/YouTube.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 3643,
+      "sha256": "155fc2a1f0a4dd6c640fe68db88089fb61d1635c3ff867bbf58715bbdcdff5eb",
+      "rules": 193
+    },
+    {
+      "file": "egern/OpenAI.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/OpenAI.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 1441,
+      "sha256": "bf1570ae514463ac847ed698048df3c77c59365b0306d8f13b2e07aeffe5996f",
+      "rules": 53
+    },
+    {
+      "file": "egern/Telegram.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Telegram.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 1308,
+      "sha256": "32dd3cffd7298b322b497bcd0787b66c38fd310255defaac2ddecbe17b89605d",
+      "rules": 62
+    },
+    {
+      "file": "egern/Lan.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Lan.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 4246,
+      "sha256": "502680f8ff3c1f4f7622c1942dfbdbb5cff7c446e8a9d3c4d13e1dcd71c5947d",
+      "rules": 191
+    },
+    {
+      "file": "egern/Netflix.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Netflix.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 33415,
+      "sha256": "0bdb6902c7c6d5b7741a9f1dd0a6238205e1888bdf955deacb9bb602cd015720",
+      "rules": 1620
+    },
+    {
+      "file": "egern/Spotify.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Spotify.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 1145,
+      "sha256": "f4d3a5915574b12950e3349a9a5ee410721d7edf6391534de8bb957f84a98515",
+      "rules": 39
+    },
+    {
+      "file": "egern/Microsoft.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Microsoft.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 21877,
+      "sha256": "28f75997a46a9d1a9cb2bca067f2efb8ef72afa9f02b018fcc36fd103a2515ef",
+      "rules": 962
+    },
+    {
+      "file": "egern/Steam.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Egern/Steam.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2706,
+      "sha256": "90e41ac2c67653449110065614cfaa2b1930dc800d909a0a793d0f765eef38e5",
+      "rules": 98
+    },
+    {
+      "file": "mihomo/Apple.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Apple.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 70865,
+      "sha256": "1e211a78839a029381f6679f1c0cce9180b863f2b2bb18871a95caac5e90970b",
+      "rules": 1923
+    },
+    {
+      "file": "mihomo/GitHub.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/GitHub.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 3369,
+      "sha256": "74a4f4c7cbe33aa61580057bde2215af7d719c823df7d3518e85cc1d32c349b4",
+      "rules": 72
+    },
+    {
+      "file": "mihomo/YouTube.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/YouTube.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 6281,
+      "sha256": "92cfc1f92e04861a1cc1a10ddf6c546c47551e336949a0c254c31d8caa2686f1",
+      "rules": 191
+    },
+    {
+      "file": "mihomo/OpenAI.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/OpenAI.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2146,
+      "sha256": "c3bf8b88c5f583f846727611c400dd4eee56a7dc2c16566831c2fec938569aac",
+      "rules": 53
+    },
+    {
+      "file": "mihomo/Telegram.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Telegram.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 2404,
+      "sha256": "3276b56bdeba51c1e1964ed2e5e70d043725aca95e439aff4a0a57de5bd0ee03",
+      "rules": 62
+    },
+    {
+      "file": "mihomo/Lan.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Lan.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 6937,
+      "sha256": "07fd600a2ecc18244a5f3ac0947be1006a2e6f853c1a42c9b3eb5f0d2d9a80f1",
+      "rules": 191
+    },
+    {
+      "file": "mihomo/Netflix.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Netflix.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 63797,
+      "sha256": "d5cd30569a5770568b7a35b7ab4a6a007fbddcd883e926a798a5d48cec18afe6",
+      "rules": 1619
+    },
+    {
+      "file": "mihomo/Spotify.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Spotify.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 1636,
+      "sha256": "7e3a591ed7033d3bbfbcaa9ce4a50fb6f46453ccef857b7a7b25f31a426db009",
+      "rules": 38
+    },
+    {
+      "file": "mihomo/Microsoft.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Microsoft.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 34471,
+      "sha256": "e33fd4eda57d950b32cdb43915111aa78e71bc6d54a3a68dc05d9e2b119fcd49",
+      "rules": 959
+    },
+    {
+      "file": "mihomo/Steam.yaml",
+      "sourceUrl": "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/rules/Mihomo/Steam.yaml",
+      "fetchedAt": "2026-11-29T05:09:07.434Z",
+      "bytes": 4026,
+      "sha256": "b65c24eb3d2db3aa5d3bc7ce58864c83d977d5fa15a0db6fc0394989211e4fa3",
+      "rules": 98
+    }
+  ]
+}
