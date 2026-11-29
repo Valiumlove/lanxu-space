@@ -1,7 +1,7 @@
 # NAME: Netflix
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-10-29 10:53:32
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:06
 # BEHAVIOR: classical
 # DOMAIN: 1
 # DOMAIN-SUFFIX: 28
@@ -9,7 +9,6 @@
 # DOMAIN-WILDCARD: 1
 # IP-CIDR: 1386
 # IP-CIDR6: 199
-# PROCESS-NAME: 1
 
 payload:
 - 'DOMAIN,netflix.com.edgesuite.net'
@@ -1631,4 +1630,3 @@ payload:
 - 'IP-CIDR6,2a00:86c0::/32,no-resolve'
 - 'IP-CIDR6,2a00:86c0:ff0a::/48,no-resolve'
 - 'IP-CIDR6,2a03:5640::/32,no-resolve'
-- 'PROCESS-NAME,com.netflix.mediaclient'

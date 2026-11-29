@@ -1,13 +1,13 @@
 # NAME: Telegram
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-17 22:13:20
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:05
 # DOMAIN-SUFFIX: 24
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 25
 # IP-CIDR6: 7
 # IP-ASN: 5
-# PROCESS-NAME: 5
+# PROCESS-NAME: 6
 
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,comments.app
@@ -71,6 +71,7 @@ IP-ASN,44907,no-resolve
 IP-ASN,59930,no-resolve
 IP-ASN,62014,no-resolve
 IP-ASN,62041,no-resolve
+PROCESS-NAME,Telegram.exe
 PROCESS-NAME,nekox.messenger
 PROCESS-NAME,org.telegram.messenger
 PROCESS-NAME,telegram-desktop

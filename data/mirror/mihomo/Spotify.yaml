@@ -1,13 +1,12 @@
 # NAME: Spotify
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-10-29 11:13:47
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:06
 # BEHAVIOR: classical
 # DOMAIN: 10
 # DOMAIN-SUFFIX: 23
 # DOMAIN-KEYWORD: 4
 # IP-CIDR: 1
-# PROCESS-NAME: 1
 
 payload:
 - 'DOMAIN,adeventtracker.spotify.com'
@@ -48,4 +47,3 @@ payload:
 - 'DOMAIN-KEYWORD,spotify'
 - 'DOMAIN-KEYWORD,spotify.com'
 - 'IP-CIDR,35.186.224.47/32,no-resolve'
-- 'PROCESS-NAME,com.spotify.music'

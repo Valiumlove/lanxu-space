@@ -1,7 +1,7 @@
 # NAME: GitHub
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-12 10:44:47
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:12
 domain_set:
   - copilot-proxy.githubusercontent.com
   - copilot-telemetry-service.githubusercontent.com
@@ -55,7 +55,6 @@ domain_suffix_set:
   - github.community
   - github.dev
   - github.io
-  - github1s.com
   - githubapp.com
   - githubassets.com
   - githubcopilot.com
@@ -75,7 +74,6 @@ domain_suffix_set:
   - rawgit.com
   - rawgithub.com
   - repo.new
-  - sourcegraph.com
   - thegithubshop.com
 domain_keyword_set:
   - github

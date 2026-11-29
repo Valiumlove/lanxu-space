@@ -1,9 +1,9 @@
 # NAME: GitHub
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-12 10:44:25
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:05
 # DOMAIN: 33
-# DOMAIN-SUFFIX: 40
+# DOMAIN-SUFFIX: 38
 # DOMAIN-KEYWORD: 1
 
 DOMAIN,copilot-proxy.githubusercontent.com
@@ -57,7 +57,6 @@ DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,github.community
 DOMAIN-SUFFIX,github.dev
 DOMAIN-SUFFIX,github.io
-DOMAIN-SUFFIX,github1s.com
 DOMAIN-SUFFIX,githubapp.com
 DOMAIN-SUFFIX,githubassets.com
 DOMAIN-SUFFIX,githubcopilot.com
@@ -77,6 +76,5 @@ DOMAIN-SUFFIX,opensource.guide
 DOMAIN-SUFFIX,rawgit.com
 DOMAIN-SUFFIX,rawgithub.com
 DOMAIN-SUFFIX,repo.new
-DOMAIN-SUFFIX,sourcegraph.com
 DOMAIN-SUFFIX,thegithubshop.com
 DOMAIN-KEYWORD,github

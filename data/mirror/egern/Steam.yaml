@@ -1,7 +1,7 @@
 # NAME: Steam
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-10-29 11:10:37
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:12
 no_resolve: true
 domain_set:
   - a4e8s8k3.map2.ssl.hwcdn.net
@@ -22,6 +22,7 @@ domain_set:
   - steamusercontent-a.akamaihd.net
   - steamuserimages-a.akamaihd.net
   - steamvideo-a.akamaihd.net
+  - xz.pphimalayanrt.com
 domain_suffix_set:
   - cdn-ali.content.steamchina.com
   - cdn-qc.content.steamchina.com
@@ -41,8 +42,6 @@ domain_suffix_set:
   - humblebundle.com
   - playartifact.com
   - s.team
-  - sih-db.com
-  - sih.app
   - st.dl.bscstorage.net
   - st.dl.eccdnx.com
   - st.dl.pinyuncloud.com
@@ -59,13 +58,14 @@ domain_suffix_set:
   - steam.tv
   - steambroadcast.akamaized.net
   - steamcdn-a.akamaihd.net
+  - steamchina.com
   - steamcommunity-a.akamaihd.net
   - steamcommunity.com
   - steamconnecttest.com
+  - steamcontent.com
   - steamcontent.tnkjmec.com
   - steamdeck.com
   - steamgames.com
-  - steaminventoryhelper.com
   - steammobile.akamaized.net
   - steamos.cloud
   - steampipe-kr.akamaized.net
@@ -81,6 +81,7 @@ domain_suffix_set:
   - steamstore-a.akamaihd.net
   - steamunlocked.net
   - steamusercontent-a.akamaihd.net
+  - steamusercontent.com
   - steamuserimages-a.akamaihd.net
   - steamvideo-a.akamaihd.net
   - underlords.com

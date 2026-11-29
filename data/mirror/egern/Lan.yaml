@@ -1,23 +1,28 @@
 # NAME: Lan
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-17 21:05:45
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:12
 no_resolve: true
 domain_set:
   - asusrouter.com
   - aterm.me
   - console.gl-inet.com
+  - homerouter.cpe
   - instant.arubanetworks.com
   - local.adguard.org
   - localhost.weixin.qq.com
   - localhost.work.weixin.qq.com
   - miwifi.com
+  - mobile.hotspot
+  - ntt.setup
   - oasisauth.h3c.com
+  - pi.hole
   - repeater.asus.com
   - router.asus.com
   - routerlogin.com
   - setmeup.arubanetworks.com
   - tplogin.cn
+  - unifi
   - www.asusrouter.com
   - www.miwifi.com
   - www.routerlogin.com
@@ -119,11 +124,21 @@ domain_suffix_set:
   - asusrouter.com
   - b.e.f.ip6.arpa
   - d.f.ip6.arpa
+  - example
   - hiwifi.com
+  - home
   - home.arpa
   - huaweimobilewifi.com
+  - internal
+  - invalid
+  - ip6-localhost
+  - ip6-loopback
   - kis.v2.scr.kaspersky-labs.com
+  - lan
   - leike.cc
+  - local
+  - localdomain
+  - localhost
   - localhost.ptlogin2.qq.com
   - localhost.sec.qq.com
   - miwifi.com
@@ -132,10 +147,12 @@ domain_suffix_set:
   - peiluyou.com
   - phicomm.me
   - plex.direct
+  - router
   - router.ctc
   - routerlogin.com
   - routerlogin.net
   - tendawifi.com
+  - test
   - tplinkap.net
   - tplinkmodem.net
   - tplinkplclogin.net
@@ -152,6 +169,7 @@ ip_cidr_set:
   - 100.64.0.0/10
   - 127.0.0.0/8
   - 169.254.0.0/16
+  - 17.0.0.0/8
   - 172.16.0.0/12
   - 192.0.0.0/24
   - 192.0.2.0/24

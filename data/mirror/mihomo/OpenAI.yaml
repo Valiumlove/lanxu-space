@@ -1,7 +1,7 @@
 # NAME: OpenAI
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-12 19:48:20
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:06
 # BEHAVIOR: classical
 # DOMAIN: 12
 # DOMAIN-SUFFIX: 32
@@ -9,7 +9,6 @@
 # IP-CIDR: 3
 # IP-CIDR6: 1
 # IP-ASN: 1
-# PROCESS-NAME: 7
 
 payload:
 - 'DOMAIN,browser-intake-datadoghq.com'
@@ -65,10 +64,3 @@ payload:
 - 'IP-CIDR,64.23.132.171/32,no-resolve'
 - 'IP-CIDR6,2604:f20::/32,no-resolve'
 - 'IP-ASN,401518,no-resolve'
-- 'PROCESS-NAME,ChatGPT'
-- 'PROCESS-NAME,ChatGPT.exe'
-- 'PROCESS-NAME,Codex'
-- 'PROCESS-NAME,Codex.exe'
-- 'PROCESS-NAME,chatgpt'
-- 'PROCESS-NAME,codex'
-- 'PROCESS-NAME,codex.exe'

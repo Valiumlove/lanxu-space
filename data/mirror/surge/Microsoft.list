@@ -1,13 +1,13 @@
 # NAME: Microsoft
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-17 20:34:06
-# DOMAIN: 124
-# DOMAIN-SUFFIX: 784
-# DOMAIN-KEYWORD: 4
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:05
+# DOMAIN: 121
+# DOMAIN-SUFFIX: 788
+# DOMAIN-KEYWORD: 49
 # USER-AGENT: 3
-# PROCESS-NAME: 2
 
+DOMAIN,aurora-customization-usw2.lithium.com
 DOMAIN,az764295.vo.msecnd.net
 DOMAIN,azure.microsoft.com
 DOMAIN,azuremarketplace.microsoft.com
@@ -40,8 +40,6 @@ DOMAIN,download.visualstudio.microsoft.com
 DOMAIN,dreamspark.download.prss.microsoft.com
 DOMAIN,dreamsparkuat.download.prss.microsoft.com
 DOMAIN,dtlgalleryint.cloudapp.net
-DOMAIN,edge.activity.windows.com
-DOMAIN,edge.microsoft.com
 DOMAIN,f.c2r.ts.cdn.office.net
 DOMAIN,github-api.arkoselabs.com
 DOMAIN,github-cloud.s3.amazonaws.com
@@ -50,7 +48,6 @@ DOMAIN,github-production-repository-file-5c1aeb.s3.amazonaws.com
 DOMAIN,github-production-repository-image-32fea6.s3.amazonaws.com
 DOMAIN,github-production-upload-manifest-file-7fdce7.s3.amazonaws.com
 DOMAIN,github-production-user-asset-6210df.s3.amazonaws.com
-DOMAIN,iecvlist.microsoft.com
 DOMAIN,img-prod-cms-rt-microsoft-com.akamaized.net
 DOMAIN,img-s-msn-com.akamaized.net
 DOMAIN,itacademy.download.prss.microsoft.com
@@ -66,7 +63,6 @@ DOMAIN,mpnbenefitsrtluat.download.prss.microsoft.com
 DOMAIN,mscrl.microsoft.com
 DOMAIN,msdn.download.prss.microsoft.com
 DOMAIN,msdprod-ad.download.prss.microsoft.com
-DOMAIN,msedge.api.cdp.microsoft.com
 DOMAIN,msproduct.download.prss.microsoft.com
 DOMAIN,mwf-service.akamaized.net
 DOMAIN,myvs.download.prss.microsoft.com
@@ -187,6 +183,7 @@ DOMAIN-SUFFIX,azcrmc.cn
 DOMAIN-SUFFIX,azk8s.cn
 DOMAIN-SUFFIX,aznbcontent.cn
 DOMAIN-SUFFIX,aztask.cn
+DOMAIN-SUFFIX,azure
 DOMAIN-SUFFIX,azure-api.cn
 DOMAIN-SUFFIX,azure-api.net
 DOMAIN-SUFFIX,azure-apihub.cn
@@ -271,6 +268,7 @@ DOMAIN-SUFFIX,biing.com
 DOMAIN-SUFFIX,binads.com
 DOMAIN-SUFFIX,binb.com
 DOMAIN-SUFFIX,binf.com
+DOMAIN-SUFFIX,bing
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,bing.com.cn
 DOMAIN-SUFFIX,bing.net
@@ -421,6 +419,7 @@ DOMAIN-SUFFIX,here.net
 DOMAIN-SUFFIX,heremaps.cn
 DOMAIN-SUFFIX,hockeyapp.net
 DOMAIN-SUFFIX,hololens.com
+DOMAIN-SUFFIX,hotmail
 DOMAIN-SUFFIX,hotmail.co
 DOMAIN-SUFFIX,hotmail.com
 DOMAIN-SUFFIX,hotmail.eu
@@ -432,6 +431,7 @@ DOMAIN-SUFFIX,ie11.com
 DOMAIN-SUFFIX,ie8.co
 DOMAIN-SUFFIX,ie9.com
 DOMAIN-SUFFIX,imaginecup.pl
+DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com
 DOMAIN-SUFFIX,img-prod-cms-rt-microsoft-com.akamaized.net
 DOMAIN-SUFFIX,img-s-msn-com.akamaized.net
 DOMAIN-SUFFIX,in.applicationinsights.azure.com
@@ -478,6 +478,7 @@ DOMAIN-SUFFIX,mepn.com
 DOMAIN-SUFFIX,mesh.com
 DOMAIN-SUFFIX,mgmt-azure-api.cn
 DOMAIN-SUFFIX,microbit.org
+DOMAIN-SUFFIX,microsoft
 DOMAIN-SUFFIX,microsoft-falcon.io
 DOMAIN-SUFFIX,microsoft-give.com
 DOMAIN-SUFFIX,microsoft-int.com
@@ -707,6 +708,7 @@ DOMAIN-SUFFIX,o365weve.com
 DOMAIN-SUFFIX,oaspapps.com
 DOMAIN-SUFFIX,oaspapps.com.akadns.net
 DOMAIN-SUFFIX,octocaptcha.com
+DOMAIN-SUFFIX,office
 DOMAIN-SUFFIX,office.com
 DOMAIN-SUFFIX,office.net
 DOMAIN-SUFFIX,office365-net.cn
@@ -720,7 +722,6 @@ DOMAIN-SUFFIX,officeplus.cn
 DOMAIN-SUFFIX,officeppe.net
 DOMAIN-SUFFIX,officewebapps.cn
 DOMAIN-SUFFIX,omniroot.com
-DOMAIN-SUFFIX,oneclient.sfx.ms
 DOMAIN-SUFFIX,onecollector.cloudapp.aria
 DOMAIN-SUFFIX,onecollector.cloudapp.aria.akadns.net
 DOMAIN-SUFFIX,onedrive.co
@@ -751,7 +752,6 @@ DOMAIN-SUFFIX,p.sfx.ms
 DOMAIN-SUFFIX,passport.net
 DOMAIN-SUFFIX,pbiwebcontent.cn
 DOMAIN-SUFFIX,phonefactor.net
-DOMAIN-SUFFIX,photos.live.com
 DOMAIN-SUFFIX,pixapp.net
 DOMAIN-SUFFIX,playfab.com
 DOMAIN-SUFFIX,playfabapi.cn
@@ -793,7 +793,7 @@ DOMAIN-SUFFIX,sharepoint.cn
 DOMAIN-SUFFIX,sharepoint.com
 DOMAIN-SUFFIX,sharepointonline.com
 DOMAIN-SUFFIX,signalr.net
-DOMAIN-SUFFIX,skydrive.wns.windows.com
+DOMAIN-SUFFIX,skype
 DOMAIN-SUFFIX,skype-edf.akadns.net
 DOMAIN-SUFFIX,skype.com
 DOMAIN-SUFFIX,skype.net
@@ -917,11 +917,54 @@ DOMAIN-SUFFIX,xbx.lv
 DOMAIN-SUFFIX,yammer.com
 DOMAIN-SUFFIX,yammerusercontent.com
 DOMAIN-KEYWORD,1drv
+DOMAIN-KEYWORD,Applicationinsights
+DOMAIN-KEYWORD,Azure
+DOMAIN-KEYWORD,Bing
+DOMAIN-KEYWORD,Here
+DOMAIN-KEYWORD,Office
+DOMAIN-KEYWORD,Onedrive
+DOMAIN-KEYWORD,Skype
+DOMAIN-KEYWORD,azure-dns
+DOMAIN-KEYWORD,azurecosmosdb
+DOMAIN-KEYWORD,azuredigitaltwins
+DOMAIN-KEYWORD,azuredns-prd
+DOMAIN-KEYWORD,azurefd
+DOMAIN-KEYWORD,azureplanetscale
+DOMAIN-KEYWORD,biying
+DOMAIN-KEYWORD,cosmosdb
+DOMAIN-KEYWORD,hotmail
+DOMAIN-KEYWORD,internetexplorer
+DOMAIN-KEYWORD,joinms
 DOMAIN-KEYWORD,microsoft
-DOMAIN-KEYWORD,onedrive
+DOMAIN-KEYWORD,microsoft-online
+DOMAIN-KEYWORD,microsofthouse
+DOMAIN-KEYWORD,microsoftnews
+DOMAIN-KEYWORD,microsoftnewsforkids
+DOMAIN-KEYWORD,microsoftnewskids
+DOMAIN-KEYWORD,microsoftol
+DOMAIN-KEYWORD,microsoftreactor
+DOMAIN-KEYWORD,microsoftsilverlight
+DOMAIN-KEYWORD,microsoftstore
+DOMAIN-KEYWORD,msauth
+DOMAIN-KEYWORD,msft
+DOMAIN-KEYWORD,msftauth
+DOMAIN-KEYWORD,msminico
+DOMAIN-KEYWORD,msn
+DOMAIN-KEYWORD,msnewskids
+DOMAIN-KEYWORD,onenote
+DOMAIN-KEYWORD,outlook
+DOMAIN-KEYWORD,sharepoint
 DOMAIN-KEYWORD,skydrive
+DOMAIN-KEYWORD,skypeassets
+DOMAIN-KEYWORD,vfsforgit
+DOMAIN-KEYWORD,visualstudio
+DOMAIN-KEYWORD,windows
+DOMAIN-KEYWORD,windowsazure
+DOMAIN-KEYWORD,winhec
+DOMAIN-KEYWORD,xbox
+DOMAIN-KEYWORD,xbox360
+DOMAIN-KEYWORD,xboxlive
+DOMAIN-KEYWORD,xboxone
 USER-AGENT,Microsoft*
 USER-AGENT,OneDrive*
 USER-AGENT,OneDriveiOSApp*
-PROCESS-NAME,OneDrive
-PROCESS-NAME,OneDriveUpdater

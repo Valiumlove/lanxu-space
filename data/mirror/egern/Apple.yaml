@@ -1,7 +1,7 @@
 # NAME: Apple
-# AUTHOR: MagicRule
-# REPO: https://magicrule.pages.dev
-# UPDATED: 2026-11-27 09:54:55
+# AUTHOR: MultiClientProxyCore
+# REPO: https://github.com/Valiumlove/MultiClientProxyCore
+# UPDATED: 2026-11-28 16:51:12
 no_resolve: true
 domain_set:
   - a1.mzstatic.com
@@ -24,13 +24,10 @@ domain_set:
   - aod-ssl.itunes.apple.com
   - aod.itunes.apple.com
   - api-edge.apps.apple.com
-  - api-glb-sea.smoot.apple.com
   - api.smoot.apple.cn
   - app-site-association.cdn-apple.com
   - appldnld.apple.com
   - appldnld.g.aaplimg.com
-  - apple-relay.apple.com
-  - apple-relay.fastly-edge.com
   - apple-tv-plus-press.apple.com
   - apple.com.akadns.net
   - apple.comscoreresearch.com
@@ -44,14 +41,11 @@ domain_set:
   - bag.itunes.apple.com
   - beatselectronicsllc.tt.omtrdc.net
   - bookkeeper.itunes.apple.com
-  - books.itunes.apple.com
-  - canary.mask.apple-dns.net
   - cdn-cn.apple-mapkit.com
   - cdn-cn1.apple-mapkit.com
   - cdn-cn2.apple-mapkit.com
   - cdn-cn3.apple-mapkit.com
   - cdn-cn4.apple-mapkit.com
-  - cdn.apple-cloudkit.com
   - cdn.apple-mapkit.com
   - cdn1.apple-mapkit.com
   - cdn2.apple-mapkit.com
@@ -90,14 +84,11 @@ domain_set:
   - crl.apple.com
   - cstat.apple.com
   - cstat.cdn-apple.com
-  - cvws.icloud-content.com
   - dd-cdn.origin-apple.com.akadns.net
   - dejavu.apple.com
-  - developer.apple.com
   - devimages-cdn.apple.com
   - devstreaming-cdn.apple.com
   - discussionschinese.apple.com
-  - docs-assets.developer.apple.com
   - download.developer.apple.com
   - downloaddispatch.itunes.apple.com
   - entitlements-edge.itunes.apple.com
@@ -114,7 +105,6 @@ domain_set:
   - gsp4-cn.ls.apple.com.edgekey.net.globalredir.akadns.net
   - gsp5-cn.ls.apple.com
   - gsp85-cn-ssl.ls.apple.com
-  - gspe1-ssl.ls.apple.com
   - gspe11-2-cn-ssl.ls.apple.com
   - gspe12-cn-ssl.ls.apple.com
   - gspe19-2-cn-ssl.ls-apple.com.akadns.net
@@ -130,7 +120,6 @@ domain_set:
   - guzzoni.apple.com
   - guzzoni.smoot.apple.com
   - hls-amt.itunes.apple.com
-  - hls-svod.itunes.apple.com
   - hls.itunes.apple.com
   - images.apple.com.edgekey.net.globalredir.akadns.net
   - inappcheck-cn.itunes-apple.com.akadns.net
@@ -168,15 +157,7 @@ domain_set:
   - itunesconnect.apple.com
   - js-cdn.music.apple.com
   - km.support.apple.com
-  - lookup-api.apple.com
   - maps.apple.com
-  - mask-api.fe.apple-dns.net
-  - mask-api.icloud.com
-  - mask-canary.icloud.com
-  - mask-h2.icloud.com
-  - mask-t.apple-dns.net
-  - mask.apple-dns.net
-  - mask.icloud.com
   - mensura.cdn-apple.com
   - mesu-cdn.apple.com.akadns.net
   - mesu-china.apple.com.akadns.net
@@ -223,7 +204,6 @@ domain_set:
   - s3.mzstatic.com
   - s4.mzstatic.com
   - s5.mzstatic.com
-  - sandbox.itunes.apple.com
   - se-edge.itunes.apple.com
   - se2.itunes.apple.com
   - search.itunes.apple.com
@@ -348,7 +328,6 @@ domain_suffix_set:
   - alchemysynth.com
   - amp-api-updates.apps.apple.com
   - amp-api.media.apple.com
-  - aod.itunes.apple.com
   - ap0le.com
   - api-adservices.apple.com
   - aple.com
@@ -496,8 +475,8 @@ domain_suffix_set:
   - apple.tw
   - apple.uk
   - apple.us
-  - apple.xn--czr694b
-  - apple.xn--fiqs8s
+  - apple.xn--czr694b # apple.商标
+  - apple.xn--fiqs8s # apple.中国
   - apple.xyz
   - appleaccount.net
   - appleafrica.com
@@ -719,8 +698,6 @@ domain_suffix_set:
   - apzones.com
   - asto.re
   - aucheapbeats.com
-  - audio-ssl.itunes.apple.com
-  - audio.itunes.apple.com
   - audiobeatsau.com
   - audiobeatsbydre.com
   - audiomonsterbeatsonline.com
@@ -1001,7 +978,6 @@ domain_suffix_set:
   - bestshoesale2014.net
   - blackfridaydrebeatsnew.com
   - blackfridaydrebeatsshop.com
-  - blobstore.apple.com
   - braeburncapital.com
   - burstly.net
   - burstlyrewards.com
@@ -1165,7 +1141,6 @@ domain_suffix_set:
   - device-manager.us
   - devimages-cdn.apple.com
   - devstreaming-cdn.apple.com
-  - digicert.com
   - digitalhub.com
   - discountbeatsbydre-us.com
   - discountbeatsstore.com
@@ -1306,8 +1281,6 @@ domain_suffix_set:
   - hf-iphone.com
   - highbolt.net
   - highdefinitionbeatsbydre.com
-  - hls-amt.itunes.apple.com
-  - hls.itunes.apple.com
   - homepod.cn
   - hopstop.tv
   - hotbeatsonsale.com
@@ -1465,7 +1438,6 @@ domain_suffix_set:
   - iphone5casescovers.com
   - iphone5s5case.com
   - iphoneacessorios.com.br
-  - iphonecase2013.com
   - iphonecase5.com
   - iphonecases100.com
   - iphonecases5.com
@@ -1722,7 +1694,6 @@ domain_suffix_set:
   - ms4dre.com
   - music.apple.com
   - musickit.net
-  - mvod.itunes.apple.com
   - myappleid.com
   - mybeatsbydrestudio.com
   - mybeatsbydreuk.com
@@ -1740,10 +1711,6 @@ domain_suffix_set:
   - newestbeatsbydre.com
   - newmonst1erbeatsto1re.com
   - newmonsterbeatsheadphones.com
-  - news-assets.apple.com
-  - news-client.apple.com
-  - news-edge.apple.com
-  - news-events.apple.com
   - newton.com
   - next.com
   - ocsp.apple.com
@@ -1771,7 +1738,6 @@ domain_suffix_set:
   - pba0.apple.com
   - phobos.apple.com
   - pillbeatsblackfridaysale.com
-  - play-edge.itunes.apple.com
   - play.itunes.apple.com
   - playgrounds-cdn.apple.com
   - podcasts.apple.com
@@ -1920,14 +1886,14 @@ domain_suffix_set:
   - wwwmacbookair.com
   - xn--czrs0t4phtr3a.cn
   - xn--fiqs8sxootzz.cn
-  - xn--fiqs8sxootzz.xn--hxt814e
-  - xn--gtvq61aiijy0b.xn--hxt814e
-  - xn--gtvz22d.wang
-  - xn--gtvz22d.xn--hxt814e
-  - xn--hxtr4rozx.xn--czr694b
-  - xn--kput3imi374g.xn--hxt814e
+  - xn--fiqs8sxootzz.xn--hxt814e # 苹果中国.网店
+  - xn--gtvq61aiijy0b.xn--hxt814e # 苹果电脑.网店
+  - xn--gtvz22d.wang # 苹果.wang
+  - xn--gtvz22d.xn--hxt814e # 苹果.网店
+  - xn--hxtr4rozx.xn--czr694b # 苹果店.商标
+  - xn--kput3imi374g.xn--hxt814e # 苹果手机.网店
   - xn--ohq11k7pl25iyo8a.cn
-  - xn--ruq8a011kt6y.xn--hxt814e
+  - xn--ruq8a011kt6y.xn--hxt814e # 苹果保修.网店
   - xp.apple.com
   - yourmonsterbeats.com
 domain_keyword_set:
@@ -1935,7 +1901,6 @@ domain_keyword_set:
   - icloud.com.akadns.net
   - icoudo
   - icoudos
-  - testflight
 domain_wildcard_set:
   - "*-content.icloud.com.cn"
   - "apple.*"
@@ -1967,9 +1932,3 @@ ip_cidr6_set:
   - "2403:300::/32"
   - "2620:149::/32"
   - "2a01:b740::/32"
-user_agent_set:
-  - "AppleNews*"
-  - "AppleTV*"
-  - "com.apple.news*"
-  - "com.apple.trustd*"
-  - "com.apple.tv*"
