@@ -34,10 +34,33 @@ const EGERN_FILES = [
   { url: "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.surge.sgmodule", out: "data/egern-script-hub.sgmodule" },
 ];
 
+// 浏览器标识：yfamily 在 GitHub Actions 上回 403（2026-11-29 手动补跑时），
+// 脚本默认标识（Node undici）疑似被对方 WAF 挡；改发浏览器 UA + Accept。
+// 对 raw/jsDelivr 等其他源无影响，只是多带几个请求头。
+const BROWSER_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+};
+
 async function fetchText(url) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), headers: BROWSER_HEADERS });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.text();
+}
+
+// yfamily 连接本身也不稳（本地实测：同 UA 有时 200、有时直接断连），
+// 所以单页失败时重试 3 次、间隔 1s/2s，仍失败才记 failed、保留旧快照。
+async function fetchTextWithRetry(url, attempts = 3) {
+  let lastError;
+  for (let i = 0; i < attempts; i++) {
+    try { return await fetchText(url); }
+    catch (e) {
+      lastError = e;
+      if (i < attempts - 1) await new Promise((r) => setTimeout(r, 1000 * (i + 1)));
+    }
+  }
+  throw lastError;
 }
 
 async function fetchJsonWithFallbacks(urls) {
@@ -228,22 +251,35 @@ function parseYfamilyPage(html, clientId) {
   if (!entries.length) throw new Error(`${clientId} 目录为空`);
   return entries;
 }
-try {
+// 逐客户端独立处理：一个客户端失败不再导致其余三个连试都不试；
+// 成功的照常写新快照，失败的保留旧快照、只记 failed。
+{
   let total = 0;
+  let okClients = 0;
+  const errors = [];
   const updated = new Date().toISOString();
   for (const clientId of Object.keys(YFAMILY_CLIENTS)) {
-    const resources = parseYfamilyPage(await fetchText(YFAMILY_CLIENTS[clientId].page), clientId);
-    if (resources.length < 250) throw new Error(`${clientId} 目录条目过少：${resources.length}（护栏 250）`);
-    await writeJson(`data/yfamily-${clientId}.json`,
-      { source: "https://yfamilys.com/", client: clientId, updated, resources });
-    total += resources.length;
+    try {
+      const resources = parseYfamilyPage(await fetchTextWithRetry(YFAMILY_CLIENTS[clientId].page), clientId);
+      if (resources.length < 250) throw new Error(`${clientId} 目录条目过少：${resources.length}（护栏 250）`);
+      await writeJson(`data/yfamily-${clientId}.json`,
+        { source: "https://yfamilys.com/", client: clientId, updated, resources });
+      total += resources.length;
+      okClients++;
+      console.log(`ok   yfamily-${clientId}: ${resources.length} 条`);
+    } catch (e) {
+      errors.push(`${clientId}: ${e.message ?? e}`);
+      console.error(`FAIL yfamily-${clientId}: ${e.message ?? e}（保留旧快照）`);
+    }
   }
-  status.sources.push({ id: "yfamily-catalog", status: "ok", via: "yfamilys.com", count: total });
-  console.log(`ok   yfamily-catalog: ${total} 条（分客户端快照）`);
-} catch (e) {
-  failed = true;
-  status.sources.push({ id: "yfamily-catalog", status: "failed", error: String(e.message ?? e) });
-  console.error(`FAIL yfamily-catalog: ${e.message ?? e}（保留旧快照）`);
+  if (okClients === Object.keys(YFAMILY_CLIENTS).length) {
+    status.sources.push({ id: "yfamily-catalog", status: "ok", via: "yfamilys.com", count: total });
+    console.log(`ok   yfamily-catalog: ${total} 条（分客户端快照）`);
+  } else {
+    failed = true;
+    status.sources.push({ id: "yfamily-catalog", status: "failed", error: errors.join("; ") });
+    console.error(`FAIL yfamily-catalog: ${errors.join("; ")}（成功 ${okClients}/4，失败的保留旧快照）`);
+  }
 }
 
 // —— 镜像置顶规则文件：只用刚拉到的索引里的 file 路径，不硬编码路径 ——
