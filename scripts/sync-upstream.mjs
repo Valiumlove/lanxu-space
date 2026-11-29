@@ -214,10 +214,13 @@ try {
 
 // yfamily 目录快照：解析三个客户端页面里的原生文件链接（与 yfamily-source.js 的 parseYfamilyCatalog 同规则）
 const YFAMILY_CLIENTS = {
-  shadowrocket: { page: "https://yfamilys.com/shadowrocket", dir: "module", exts: ["module", "sgmodule"] },
-  quantumultx: { page: "https://yfamilys.com/quantumultx", dir: "rewrite", exts: ["conf"] },
-  stash: { page: "https://yfamilys.com/stash", dir: "stoverride", exts: ["stoverride"] },
-  loon: { page: "https://yfamilys.com/loon", dir: "plugin", exts: ["plugin"] },
+  // 页面改走本站 Worker 通道（/api/yfamily/catalog/<client> 返回同一份页面 HTML）：
+  // yfamilys.com 挡 GitHub Actions 的机房 IP（2026-11-29 两次实测：直连全 403，
+  // 换浏览器 UA 也没用）；Cloudflare 出口不在黑名单里，网站实时抓取一直走这条路。
+  shadowrocket: { page: "https://lanxu-space.pages.dev/api/yfamily/catalog/shadowrocket", dir: "module", exts: ["module", "sgmodule"] },
+  quantumultx: { page: "https://lanxu-space.pages.dev/api/yfamily/catalog/quantumultx", dir: "rewrite", exts: ["conf"] },
+  stash: { page: "https://lanxu-space.pages.dev/api/yfamily/catalog/stash", dir: "stoverride", exts: ["stoverride"] },
+  loon: { page: "https://lanxu-space.pages.dev/api/yfamily/catalog/loon", dir: "plugin", exts: ["plugin"] },
 };
 function decodeHtmlEntities(value) {
   const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
