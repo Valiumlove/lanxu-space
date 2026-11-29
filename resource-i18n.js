@@ -49,6 +49,9 @@
     ["广告拦截", "Ad blocking"],
     ["小组件", "Widget"],
     ["功能模块", "Module"],
+    ["模块", "Module"],
+    ["重写", "Rewrite"],
+    ["覆写", "Override"],
     ["规则集", "Rule set"],
     ["暂无模块描述。", "No module description provided."],
     ["Sub-Store 官方项目", "Official Sub-Store project"],
@@ -171,6 +174,12 @@
             stash: "Stash",
           }[client] || "Proxy client"} routing rules for ${resource.upstreamName}.`;
       result.instructions = ruleInstructions[client];
+    } else if (resource.catalogSource === "yfamily") {
+      const source = YFAMILY_SOURCE.clients[resource.client];
+      if (source && resource.description === `${source.name} 原生${source.label}，由 yfamily 收录。`) {
+        const kind = resource.client === "quantumultx" ? "rewrite" : resource.client === "stash" ? "override" : "module";
+        result.description = `Native ${source.name} ${kind}, cataloged by yfamily.`;
+      }
     } else if (typeof resource.id === "string" && resource.id.startsWith("egern-hub:")) {
       const type = resource.type === "widget" ? "widget" : "module";
       if (resource.description === `${resource.name} 的 Egern YAML ${type === "widget" ? "小组件" : "模块"}。`) {

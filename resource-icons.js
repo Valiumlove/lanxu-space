@@ -2376,11 +2376,1473 @@ for (const entry of resourceBrandAliases) {
 // keeps its utility symbol rather than inheriting an arbitrary app's logo.
 const RESOURCE_MODULE_EXACT_BRANDS = new Map([["PingMe 签到整合版","pingmeapp.net","PingMe"],["iKuuu 每日签到","ikuuu.org","iKuuu"],["C. Anatomy","3d4medical.com","Complete Anatomy"],["捷停车去广告","jslife.com.cn","捷停车"],["🍿️ DualSubs: 🔣 Universal","dualsubs.github.io","DualSubs"],["海角视频解锁VIP","haijiao.com","海角视频"],["套路SM VIP解锁","taolusm.com","套路SM"],["天府银行小程序","tf.cn","天府银行"],["黄果短剧去广告","huangguoai.com","黄果短剧"],["捷停车签到","jslife.com.cn","捷停车"],["看理想VIP解锁","vistopia.com.cn","看理想"],["HiFini签到","hifini.com","HiFini"],["微付金币","pay.weixin.qq.com","微信支付"],["万达智慧商业","wandawic.com","万达智慧商业"],["晓晓优选","xiaoxiaoyouxuan.com","晓晓优选"],[" Response Geo Services to 🇨🇳CN","apple.com","Apple"],[" Response Geo Services to 🇦🇺AU","apple.com","Apple"],[" Response Geo Services to 🇬🇧UK","apple.com","Apple"],[" Response Geo Services to 🇯🇵JP","apple.com","Apple"],[" Response Geo Services to 🇭🇰HK","apple.com","Apple"],[" Response Geo Services to 🇹🇼TW","apple.com","Apple"],[" Modify Location Services to 🇺🇳I18N","apple.com","Apple"],[" Modify Location Services to 🇺🇳I18N","apple.com","Apple"],[" Redirect Geo Services to 🇺🇸US","apple.com","Apple"],[" Response Geo Services to 🇺🇸US","apple.com","Apple"],["🍿️ DualSubs: 🎦 Streaming Media 🔓","dualsubs.github.io","DualSubs"],["🍿️ DualSubs: 🎦 Streaming Media","dualsubs.github.io","DualSubs"],["🍿️ DualSubs: 🎦 Universal 🔓","dualsubs.github.io","DualSubs"],["牛津高阶词典第十版","cp.com.cn","牛津高阶词典"],["宁聚","nbtv.cn","宁聚"],["Outfit7（会说话的汤姆猫）","outfit7.com","Outfit7"],["牛听听","benewtech.cn","牛听听"],["ONE","wufazhuce.com","ONE"],["皮皮虾","pipix.com","皮皮虾"],["ofo共享单车","ofo.com","ofo共享单车"],["马达出行","17u.cn","马达出行"],["全球购骑士卡","black-unique.com","全球购骑士卡"],["皮皮搞笑","pipigx.com","皮皮搞笑"],["票星球","piaoxingqiu.com","票星球"],["妈妈网","mama.cn","妈妈网"],["票根","txffp.com","票根"],["PeanutWiFi","wifi8.com","PeanutWiFi"],["美味不用等","mwee.cn","美味不用等"],["妈妈网孕育","mama.cn","妈妈网"],["埋堆堆","mddcloud.com.cn","埋堆堆"],["马卡龙玩图","versa-ai.com","马卡龙玩图"],["猫眼","maoyan.com","猫眼"],["猫耳FM","missevan.com","猫耳FM"],["每日优鲜","missfresh.cn","每日优鲜"],["MacKeeper","mackeeper.com","MacKeeper"],["美丽修行","bevol.cn","美丽修行"],["全民生活","cmbc.com.cn","全民生活"],["美柚","seeyouyima.com","美柚"],["蘑菇租房","mgzf.com","蘑菇租房"],["莱充","laichon.com","莱充"],["猫扑 (Mop)","mop.com","猫扑"],["来疯","laifeng.com","来疯"],["奈菲影视","nfmovies.com","奈菲影视"],["快懂百科","baike.com","快懂百科"],["LING Club-原菱菱邦","00bang.cn","LING Club"],["来电","imlaidian.com","来电"],["两步路","2bulu.com","两步路"],["拦截100","hyhuo.com","拦截100"],["快速问医生","120ask.com","快速问医生"],["蓝基因","lanjiyin.com.cn","蓝基因"],["拉卡拉","lakala.com","拉卡拉"],["乐橙","lechange.cn","乐橙"],["乐堡潮玩馆小程序","carlsberg.asia","乐堡潮玩馆"],["MIX","camera360.com","MIX"],["鲁班到家用户版","lbdj.com","鲁班到家"],["懒投资","lantouzi.com","懒投资"],["旅途随身听","1314zhilv.com","旅途随身听"],["LocSim","aa-ab.com","LocSim"],["i3","i3zh.com","i3"],["Lycos","lycos.com","Lycos"],["旅法师营地","iyingdi.com","旅法师营地"],["linxi","internetofcity.cn","linxi"],["江苏银行","jsbchina.cn","江苏银行"],["街电","jiediankeji.com","街电"],["简讯","tipsoon.com","简讯"],["金融界","jrj.com.cn","金融界"],["巨潮资讯","cninfo.com.cn","巨潮资讯"],["吉林银行","jlbank.com.cn","吉林银行"],["金立 (Gionee)","gionee.com","金立"],["机核网","gcores.com","机核网"],["加油广东","gdoil.cn","加油广东"],["极简汇率","xcurrency.com","极简汇率"],["金十数据","jin10.com","金十数据"],["看理想","vistopia.com.cn","看理想"],["韭菜公社","jiucaigongshe.com","韭菜公社"],["口袋校园","pocketuni.net","口袋校园"],["嗨学","haixue.com","嗨学"],["快压zip","kuaizip.com","快压"],["海马爸比","simshine.cn","海马爸比"],["今日水印相机","xhey.top","今日水印相机"],["看天下","vistastory.com","看天下"],["好奇心日报","qdaily.com","好奇心日报"],["韩剧TV","hanju.koudaibaobao.com","韩剧TV"],["海豚优惠","townmalls.cn","海豚优惠"],["杭州公交","ibuscloud.com","杭州公交"],["横店电影小程序","hengdianfilm.com","横店电影"],["杭州市民","96225.com","杭州市民"],["好好住","haohaozhu.cn","好好住"],["合利宝展业通","helipay.com","合利宝展业通"],["和讯网","hexun.com","和讯网"],["好型体重秤","fitdays.cn","好型体重秤"],["红版报","flipchina.cn","红版报"],["华盛通","hstong.com","华盛通"],["花小猪","hongyibo.com.cn","花小猪"],["黄油相机","bybutter.com","黄油相机"],["火猫","huomao.com","火猫"],["汇付天下","huifu.com","汇付天下"],["华宝智投","touker.com","华宝智投"],["华彩生活","hxb.com.cn","华彩生活"],["广汽传祺","gacmotor.com","广汽传祺"],["花生地铁","wifi8.com","花生地铁"],["购物党","gwdang.com","购物党"],["高铁管家","133.cn","高铁管家"],["工时记录","tuitiger.com","工时记录"],["福享太平","cntaiping.com","福享太平"],["盖得排行","guiderank.org","盖得排行"],["国双 (Gridsum)","gridsum.com","国双"],["Go.com","go.com","Go.com"],["公考雷达","gongkaoleida.com","公考雷达"],["国美电器","gome.com.cn","国美"],["赶集网","ganji.com","赶集网"],["挂号网（微医）","guahao.com","微医"],["怪兽充电","enmonster.com","怪兽充电"],["勾正数据（GozenData）","gz-data.com","勾正数据"],["冠寓","guanyu.longfor.com","冠寓"],["故宫博物馆小程序","dpm.org.cn","故宫博物馆"],["环球网","huanqiu.com","环球网"],["电E宝","95598pay.com","电E宝"],["广州农商银行","grcbank.com","广州农商银行"],["国家医保服务平台","nhsa.gov.cn","国家医保服务平台"],["盯盯拍","ddpai.com","盯盯拍"],["哈富证券","hafoo.com","哈富证券"],["低端影视","ddrk.me","低端影视"],["动卡空间","creditcard.ecitic.com","动卡空间"],["国泰君安","gtja.com","国泰君安"],["电视家","dianshihome.com","电视家"],["Dr.Peng","drpeng.com.cn","Dr.Peng"],["东方网","eastday.com","东方网"],["飞猫管家","flymodem.com.cn","飞猫管家"],["丁香医生","dxy.com","丁香医生"],["掌上京彩","bankofbeijing.com.cn","掌上京彩"],["e充电","echargenet.com","e充电"],["分期乐","fenqile.com","分期乐"],["电脑之家","pchome.net","电脑之家"],["奔图","pantum.com","奔图"],["e代驾","edaijia.cn","e代驾"],["返利网","fanli.com","返利网"],["财经杂志","caijing.com.cn","财经杂志"],["车来了","chelaile.net.cn","车来了"],["曹操专车","caocaokeji.cn","曹操出行"],["bshare","bshare.cn","bshare"],["超级课程表","myfriday.cn","超级课程表"],["潮玩宇宙","lucklyworld.com","潮玩宇宙"],["刺猬猫阅读","hbooker.com","刺猬猫"],["长城炼金术","cgws.com","长城炼金术"],["到梦空间","5idream.net","到梦空间"],["天府手机银行","tf.cn","天府银行"],["达达骑士版","imdada.cn","达达骑士"],["创维","skyworth.com","创维"],["天府市民云","chengdu.gov.cn","天府市民云"],["团油","tuanyou.com","团油"],["天山云TV","tsytv.com.cn","天山云TV"],["嘀嗒出行","didapinche.com","嘀嗒出行"],["天府通","cdtft.cn","天府通"],["大智慧","dzh.com.cn","大智慧"],["天星金融","airstar.com","天星金融"],["推栏","xoyo.com","推栏"],["Top Widgets","xiaozujian.com","Top Widgets"],["盛趣游戏","sdo.com","盛趣游戏"],["途家民宿","tujia.com","途家"],["途牛","tuniu.com","途牛"],["搜电充电","zhumanggroup.com","搜电充电"],["首汽约车","01zhuanche.com","首汽约车"],["苏打校园APP","sodalife.xyz","苏打校园"],["识货","shihuo.cn","识货"],["省省回头车","ymm56.com","省省回头车"],["深圳通","shenzhentong.com","深圳通"],["台铃智能","tailgdd.com","台铃智能"],["数盟 (Shuzilm)","shuzilm.cn","数盟"],["四季線上影視","4gtv.tv","四季線上"],["收钱吧","shouqianba.com","收钱吧"],["苏周到","suzhou.gov.cn","苏周到"],["TT语音","52tt.com","TT语音"],["Talkatone","talkatone.com","Talkatone"],["球迷报","qiumibao.com","球迷报"],["Tanwan (贪玩)","tanwan.com","贪玩"],["日淘任意门","meruki.cn","日淘任意门"],["企迈 - QMAI(包含: 挪瓦咖啡、林里柠檬茶、霸王茶姬、陈香贵)","qmai.cn","企迈"],["三联中读","lifeweek.com.cn","三联中读"],["淘票票","taopiaopiao.com","淘票票"],["齐鲁网","iqilu.com","齐鲁网"],["亲宝宝","qbb6.com","亲宝宝"],["闪萌","weshineapp.com","闪萌"],["日产智联","dongfeng-nissan.com.cn","日产智联"],["日日煮","daydaycook.com.cn","日日煮"],["世纪佳缘","jiayuan.com","世纪佳缘"],["手机中国","cnmo.com","手机中国"],["宝宝树","babytree.com","宝宝树"],["闪动校园","huachenjie.com","闪动校园"],["半月谈","banyuetan.org","半月谈"],["澳觅","aomiapp.com","澳觅"],["神舟汽车","10101111.com","神州专车"],["爱卡汽车网","xcar.com.cn","爱卡汽车"],["北京银行","bankofbeijing.com.cn","北京银行"],["爆米花","baomihua.com","爆米花"],["宝宝树孕育","babytree.com","宝宝树"],["百姓网","baixing.com","百姓网"],["贝太厨房","beitaichufang.com","贝太厨房"],["贝壳找房","ke.com","贝壳找房"],["北京首汽","shouqiev.com","北京首汽"],["百信银行","aibank.com","百信银行"],["波点音乐","kuwo.cn","波点音乐"],["比特球云盘","bitqiu.com","比特球云盘"],["币世界","bishijie.com","币世界"],["薄荷健康","boohee.com","薄荷健康"],["18183游戏网","18183.com","18183"],["Braze","braze.com","Braze"],["安吉星","onstar.com.cn","安吉星"],["乐刻","leoao.com","乐刻"],["39健康网","39.net","39健康网"],["21经济网","21jingji.com","21经济网"],["2345天气王","tianqi.2345.com","2345天气王"],["2345网址导航","2345.com","2345网址导航"],["500","500.com","500"],["51CTO学堂","51cto.com","51CTO学堂"],["爱拍","aipai.com","爱拍"],["365日历","365rili.com","365日历"],["51信用卡管家","u51.com","51信用卡"],["智行APP","suanya.com","智行"],["爱回收","aihuishou.com","爱回收"],["58汽车","58che.com","58汽车"],["爱牵挂care","aiqiangua.com","爱牵挂"],["爱桐乡","txcmapp.com","爱桐乡"],["爱思助手","i4.cn","爱思助手"],["中华万年历","51wnl.com","中华万年历"],["爱阅书香","icc.one","爱阅书香"],["众邦银行","z-bank.com","众邦银行"],["安徽掌上10000","ahzs10000.com","安徽掌上10000"],["追书神器","zhuishushenqi.com","追书神器"],["中油优途","95504.net","中油优途"],["中油好客e站小程序","95504.net","中油好客e站"],["中羽在线","badmintoncn.com","中羽在线"],["云麦","iyunmai.com","云麦"],["中关村","zol.com.cn","中关村在线"],["住这儿","onewo.com","住这儿"],["云快充","ykccn.com","云快充"],["最右","izuiyou.com","最右"],["云之家","yunzhijia.com","云之家"],["中国人保","picc.com","中国人保"],["招商证券","cmschina.com","招商证券"],["中华网","china.com","中华网"],["中国人寿","chinalife.com.cn","中国人寿"],["涨乐财富通","htsc.com.cn","涨乐财富通"],["中国日报","chinadaily.com.cn","中国日报"],["掌上公交","mygolbs.com","掌上公交"],["中国天气网小程序","weather.com.cn","中国天气网"],["正气助手","zhengqi100.com","正气助手"],["招财猫直聘","58.com","招财猫直聘"],["浙里办","zjzwfw.gov.cn","浙里办"],["郑好办","zhengzhou.gov.cn","郑好办"],["指点天下","zhidiantianxia.cn","指点天下"],["职工普惠","cdzghome.com","职工普惠"],["一号店","yhd.com","一号店"],["映客直播","inke.cn","映客"],["游久网","uuu9.com","游久网"],["一淘","etao.com","一淘"],["曜影医疗","suh.cn","曜影医疗"],["一起考教师","17kjs.com","一起考教师"],["易捷加油","sinopecsales.com","易捷加油"],["悠视网","uusee.com","悠视网"],["一刻相册","photo.baidu.com","一刻相册"],["医考帮","yikaobang.com.cn","医考帮"],["易校园","xiaofubao.com","易校园"],["翼支付","bestpay.com.cn","翼支付"],["盈宝证券","winbull8.com","盈宝证券"],["一点资讯","yidianzixun.com","一点资讯"],["音悦Tai","yinyuetai.com","音悦Tai"],["易查","yicha.cn","易查"],["银盛小Y管家","ysepay.com","银盛小Y管家"],["银盛通","ysepay.com","银盛通"],["永辉","yonghuivip.com","永辉"],["盈立智投","yxzq.com","盈立智投"],["悠洗APP","ulife.group","悠洗"],["友邻优课","ylyk.com","友邻优课"],["永安行","youonbike.com","永安行"],["有米","youmi.net","有米"],["优书","youshu.cc","优书"],["育学园","yuxueyuan.cn","育学园"],["云宝宝大数据","cloudbae.cn","云宝宝大数据"],["元聚网络（漫画岛，追书神器，甜瓜小说）","1391.com","元聚网络"],["晓晓优选","xiaoxiaoyouxuan.com","晓晓优选"],["小熊拦截","zeekstudio.com","小熊拦截"],["悠易互通","yoyi.com.cn","悠易互通"],["新片场","xinpianchang.com","新片场"],["小熊艺术","xiaoxiongmeishu.com","小熊艺术"],["小艺","xiaoyi.com","小艺"],["兴业证券","xyzq.com.cn","兴业证券"],["心悦俱乐部","xinyue.qq.com","心悦俱乐部"],["星火英语","sparke.cn","星火英语"],["星财富","fosunhanig.com","星财富"],["亚朵开屏","yaduo.com","亚朵"],["新民网","xinmin.cn","新民网"],["萤石","ezviz.com","萤石"],["亚信科技","asiainfo.com","亚信科技"],["熊猫直播","panda.tv","熊猫直播"],["友邦","aia.com.cn","友邦"],["寻医问药","xywy.com","寻医问药"],["艺龙旅行网","elong.com","艺龙"],["艺龙","elong.com","艺龙"],["米读","midukanshu.com","米读"],["悟空遥控器","wukongtv.com","悟空遥控器"],["无他相机","wuta-cam.com","无他相机"],["我爱卡社区管家","51credit.com","我爱卡"],["迅游加速器","xunyou.com","迅游加速器"],["小蚕霸王餐","xiaocantech.com","小蚕霸王餐"],["西窗烛","xczim.com","西窗烛"],["星途 starway","chinahxzq.com.cn","星途"],["下厨房","xiachufang.com","下厨房"],["小芒","mgtv.com","小芒"],["小白学习打印机","xbxxhz.com","小白学习打印机"],["小Biu智家","suning.com","小Biu智家"],["希沃白板5","seewo.com","希沃白板"],["小牛","niu.com","小牛"],["小电充电","dian.so","小电充电"],["小利生活","helipay.com","小利生活"],["小桔科技","xiaojukeji.com","小桔科技"],["小佩宠物","petkit.cn","小佩宠物"],["小睡眠","psy-1.com","小睡眠"],["小兔充充","xiaotucc.com","小兔充充"],["笑容加","usmile.com","笑容加"],["万词王","perfectlingo.com","万词王"],["U净","zhinengxiyifang.cn","U净"],["小象超市","meituan.com","小象超市"],["Urban Airship","airship.com","Urban Airship"],["Vista看天下","vistastory.com","Vista看天下"],["Whale Cloud (鲸云)","iwhalecloud.com","Whale Cloud"],["蜗牛睡眠","snailsleep.net","蜗牛睡眠"],["微店","weidian.com","微店"],["本来生活","benlailife.com","本来生活"],["udn news","udn.com","udn news"],["万达电影","wandafilm.com","万达电影"],["豌豆荚","wandoujia.com","豌豆荚"],["Waps（无线广告交易中心）","wapx.cn","Waps"],["JAVHD解锁VIP","javhd.com","JAVHD"],["同盾","tongdun.cn","同盾"],["Ozan 取得 UUID","ozan.com","Ozan"],["Chipper 取得入金地址","chippercash.com","Chipper"],["遠傳心生活取得 token","fetnet.net","遠傳心生活"],["PTT 跳過年齡驗證","ptt.cc","PTT"],["Ozan 偽造 UUID","ozan.com","Ozan"],["遠傳心生活自動簽到","fetnet.net","遠傳心生活"],["FutaDNS (futa.gg)","futa.gg","FutaDNS"],["Momo 每日簽到","momoshop.com.tw","Momo"],["预览 QX 资源","quantumult.app","Quantumult X"],["搜图神器","soutushenqi.com","搜图神器"],["波点音乐","kuwo.cn","波点音乐"],["i Love PDF","ilovepdf.com","iLovePDF"],["Block Qinlin AD","qinlinkeji.com","Block Qinlin AD"],["v2free机场签到cookie获取 @zqzess","v2free.top","v2free"],["Safari Kagi 搜尋","kagi.com","Kagi"],["OpenCat 自訂模型","opencat.app","OpenCat"],["FutaDNS 檢查面板","futa.gg","FutaDNS"],["波点音乐","kuwo.cn","波点音乐"],["极简汇率解锁","xcurrency.com","极简汇率"],["佐糖","picwish.cn","佐糖"],["oclean","oclean.com","Oclean"],["dlm","dominos.com.cn","达美乐"],["Carrot解锁订阅","meetcarrot.com","CARROT Weather"],["CAD快速看图","cad.everdrawing.com","CAD快速看图"],["Revenuecat","revenuecat.com","RevenueCat"],["麦咭TV","maijitv.com","麦咭TV"],["AppRaven 邀请助手","appraven.net","AppRaven"],["JAVHD解锁VIP","javhd.com","JAVHD"],["Harness Enhance","harness.io","Harness"],["linearitcurve","linearity.io","Linearity Curve"],["蓝基因医学","lanjiyin.com.cn","蓝基因"],["快对答案","kuaiduizuoye.com","快对"],["v2free机场签到 @zqzess","v2free.top","v2free"],["Moshi","getmoshi.app","Moshi"],["Lovekey键盘","lovekeyboard.com","Lovekey"],["卫岗天天订签到","4008618618.com","卫岗天天订"],["莱充充电签到","laichon.com","莱充"],["Bob 系统翻译","bobtranslate.com","Bob"],["欧莱雅会员俱乐部签到","lorealparis.com.cn","欧莱雅"],["ziwi签到","ziwipets.com","ZIWI"],["活力伊利签到","yili.com","伊利"],["VidHub替换user-agent","okaapps.com","VidHub"]]
   .map(([name, domain, label]) => [normalizeResourceBrandText(name), {domain, label}]));
+// Fixed local icons from yfamily metadata and its published icon collection.
+// Only the three known resource directories can select these cached assets.
+const RESOURCE_YFAMILY_ICONS = Object.freeze({
+  "1blocker": [
+    "assets/icons/yfamily-538553753dc6586d.png",
+    "1blocker"
+  ],
+  "7dong": [
+    "assets/icons/yfamily-3448f753a3b038c6.png",
+    "7动"
+  ],
+  "absqgs": [
+    "assets/icons/yfamily-fcadca06c5087b68.png",
+    "阿布睡前故事"
+  ],
+  "accu": [
+    "assets/icons/yfamily-627dd0437a6d1e1f.png",
+    "accuweather解锁"
+  ],
+  "adblock": [
+    "assets/icons/yfamily-ed4566a4a01e56c4.png",
+    "AdBlock"
+  ],
+  "adguard": [
+    "assets/icons/yfamily-0032fc4f67619597.png",
+    "AdGuard"
+  ],
+  "adlite": [
+    "assets/icons/yfamily-e4c05fdd88c03f29.png",
+    "去广告轻量版"
+  ],
+  "adultra": [
+    "assets/icons/yfamily-e4c05fdd88c03f29.png",
+    "去广告融合版ultra"
+  ],
+  "adultramax": [
+    "assets/icons/yfamily-e4c05fdd88c03f29.png",
+    "去广告融合版ultra max"
+  ],
+  "adultraplus": [
+    "assets/icons/yfamily-e4c05fdd88c03f29.png",
+    "去广告融合版ultra+"
+  ],
+  "agenda": [
+    "assets/icons/yfamily-579389fbefdadf73.png",
+    "Agenda"
+  ],
+  "ai": [
+    "assets/icons/yfamily-22f73942edd20145.png",
+    "AI换脸秀"
+  ],
+  "alarmy": [
+    "assets/icons/yfamily-8019bf2edeb6f8b8.png",
+    "alarmy"
+  ],
+  "aliyun": [
+    "assets/icons/yfamily-b682790aec82ec43.png",
+    "阿里云盘签到"
+  ],
+  "aloha": [
+    "assets/icons/yfamily-ce6385748eb432c2.png",
+    "aloha"
+  ],
+  "amj": [
+    "assets/icons/yfamily-c8d9cca80fb5d7d9.png",
+    "爱美剧"
+  ],
+  "apowersoft": [
+    "assets/icons/yfamily-557f4b0af18b97aa.png",
+    "傲软抠图会员"
+  ],
+  "appraven": [
+    "assets/icons/yfamily-1fd0c0956791b477.png",
+    "appraven"
+  ],
+  "aptv": [
+    "assets/icons/yfamily-0a1d7b068401039d.png",
+    "APTV"
+  ],
+  "aqc": [
+    "assets/icons/yfamily-32335771309f8ce2.png",
+    "爱企查"
+  ],
+  "arpdfbj": [
+    "assets/icons/yfamily-57cf69845051b5e9.png",
+    "傲软PDF编辑"
+  ],
+  "artp": [
+    "assets/icons/yfamily-8cadf04317cf386e.png",
+    "傲软投屏"
+  ],
+  "atc": [
+    "assets/icons/yfamily-56ade35ff387773d.png",
+    "爱提词"
+  ],
+  "atlcz": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "凹凸啦查妆"
+  ],
+  "audiomack": [
+    "assets/icons/yfamily-b8c17342bb0e6ffc.png",
+    "audiomack"
+  ],
+  "axtq": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "安心天气"
+  ],
+  "azj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "爱证件"
+  ],
+  "b612": [
+    "assets/icons/yfamily-3dbe3818d867be46.png",
+    "b612相机"
+  ],
+  "baiducloud": [
+    "assets/icons/yfamily-87c3abf18bce4263.png",
+    "百度云倍速"
+  ],
+  "baimiao": [
+    "assets/icons/yfamily-22e5e648ef4dd6e1.png",
+    "白描"
+  ],
+  "bazaart": [
+    "assets/icons/yfamily-f127d0973071832a.png",
+    "bazaart"
+  ],
+  "bdsp": [
+    "assets/icons/yfamily-3291c009039201fe.png",
+    "布丁锁屏"
+  ],
+  "bdwk": [
+    "assets/icons/yfamily-d420554a674106c2.png",
+    "百度文库"
+  ],
+  "bedtime-fan": [
+    "assets/icons/yfamily-41582116830c42e1.png",
+    "bedtime fan"
+  ],
+  "bedtimefan": [
+    "assets/icons/yfamily-41582116830c42e1.png",
+    "BedtimeFan助眠风扇"
+  ],
+  "beelinguapp": [
+    "assets/icons/yfamily-59c765e534302323.png",
+    "Beelinguapp"
+  ],
+  "bfs": [
+    "assets/icons/yfamily-3266a55a9618de07.png",
+    "BingAI for Safari"
+  ],
+  "bgds": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "表格大师"
+  ],
+  "bili": [
+    "assets/icons/yfamily-3085196f1a36cc5d.png",
+    "bilibili HD"
+  ],
+  "biliad": [
+    "assets/icons/yfamily-df3e40b95cf5407b.png",
+    "bilibili NoAD"
+  ],
+  "bodian": [
+    "assets/icons/yfamily-0dd003ab41f21abe.png",
+    "波点音乐"
+  ],
+  "boom": [
+    "assets/icons/yfamily-2b0639609d140d8e.png",
+    "BOOM"
+  ],
+  "bsxm": [
+    "assets/icons/yfamily-01d92122e9b7da53.png",
+    "博商小麦"
+  ],
+  "caixin": [
+    "assets/icons/yfamily-64a00d8f0bb974d5.png",
+    "财新文章解锁"
+  ],
+  "caiyun": [
+    "assets/icons/yfamily-c1b46e7b15031c2a.png",
+    "彩云天气"
+  ],
+  "calculator": [
+    "assets/icons/yfamily-70425ca3e5c19e8f.png",
+    "计算器HD"
+  ],
+  "calm": [
+    "assets/icons/yfamily-02548b44d83a8e2e.png",
+    "Calm解锁"
+  ],
+  "camscanner": [
+    "assets/icons/yfamily-327adb29379ec83b.png",
+    "扫描全能王"
+  ],
+  "cdzs": [
+    "assets/icons/yfamily-402056c3dcc73053.png",
+    "充电助手"
+  ],
+  "ceo": [
+    "assets/icons/yfamily-a586c7b09dc00150.png",
+    "CEO周课"
+  ],
+  "chic": [
+    "assets/icons/yfamily-734e7a4f09903e01.png",
+    "chic"
+  ],
+  "cjjl": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "超级简历"
+  ],
+  "clarity": [
+    "assets/icons/yfamily-da5c846120f02842.png",
+    "克拉壁纸"
+  ],
+  "clica": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Clica"
+  ],
+  "collart": [
+    "assets/icons/yfamily-6028814a598dc6ef.png",
+    "collart"
+  ],
+  "colorwidgets": [
+    "assets/icons/yfamily-3787cb55422010d6.png",
+    "colorwidgets"
+  ],
+  "cp": [
+    "assets/icons/yfamily-51305fe991f0bb71.png",
+    "香哈菜谱大全"
+  ],
+  "cpp": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "车票票"
+  ],
+  "craft": [
+    "assets/icons/yfamily-171d566d919463b5.png",
+    "Craft"
+  ],
+  "cubox": [
+    "assets/icons/yfamily-0cb8e3b4e603b9c6.png",
+    "CUBOX"
+  ],
+  "currency": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Currency"
+  ],
+  "cxs": [
+    "assets/icons/yfamily-d21988625b69e609.png",
+    "长相思"
+  ],
+  "czz": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "查妆妆"
+  ],
+  "daily-yoga": [
+    "assets/icons/yfamily-e97b12e8dc5deca3.png",
+    "DailyYoga解锁"
+  ],
+  "dailyyoga": [
+    "assets/icons/yfamily-e97b12e8dc5deca3.png",
+    "dailyyoga"
+  ],
+  "dalanjing": [
+    "assets/icons/yfamily-646c33c4e304156d.png",
+    "大蓝鲸"
+  ],
+  "danbo": [
+    "assets/icons/yfamily-e56aa98324784e2d.png",
+    "蛋啵"
+  ],
+  "darkroom": [
+    "assets/icons/yfamily-bebfa2a5976612a6.png",
+    "darkroom"
+  ],
+  "dayone": [
+    "assets/icons/yfamily-1c056db184d720bf.png",
+    "Day One"
+  ],
+  "ddsyxj": [
+    "assets/icons/yfamily-5844eac8ebc58964.png",
+    "叮叮水印相机"
+  ],
+  "dftz": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "倒放挑战"
+  ],
+  "dgjsj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "电工计算器"
+  ],
+  "doc": [
+    "assets/icons/yfamily-2e164b8f05ba4c24.png",
+    "WPS稻壳会员"
+  ],
+  "documents": [
+    "assets/icons/yfamily-09b842457b93f5e9.png",
+    "Documents"
+  ],
+  "dofm": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Dofm"
+  ],
+  "drafts": [
+    "assets/icons/yfamily-4f4c95be1f17a7b0.png",
+    "Drafts"
+  ],
+  "dsbj": [
+    "assets/icons/yfamily-7fe7a6b20ef1aff0.png",
+    "读书笔记"
+  ],
+  "dsj": [
+    "assets/icons/yfamily-16fcb92dad573a17.png",
+    "电视家"
+  ],
+  "duitang": [
+    "assets/icons/yfamily-df80e2dd95d9a44c.png",
+    "堆糖"
+  ],
+  "duoman": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "多漫"
+  ],
+  "dvd": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "DVD相机"
+  ],
+  "dyd": [
+    "assets/icons/yfamily-7a8a16409505354a.png",
+    "第一弹"
+  ],
+  "dzqj": [
+    "assets/icons/yfamily-591a85171994d6e3.png",
+    "电子请柬制作"
+  ],
+  "egdd": [
+    "assets/icons/yfamily-2ea97a3908b54c66.png",
+    "儿哥点点"
+  ],
+  "ego": [
+    "assets/icons/yfamily-f128f5ecb151e195.png",
+    "Ego Reader"
+  ],
+  "ellabook": [
+    "assets/icons/yfamily-18461c4677d9cdd0.png",
+    "ellabook"
+  ],
+  "emby": [
+    "assets/icons/yfamily-66266e2e3f0725d8.png",
+    "emby"
+  ],
+  "emmo": [
+    "assets/icons/yfamily-31f83ce5ea657c92.png",
+    "emmo"
+  ],
+  "emote": [
+    "assets/icons/yfamily-98b5c7c59839f809.png",
+    "Emote"
+  ],
+  "endel": [
+    "assets/icons/yfamily-b536022943dc9e30.png",
+    "Endel"
+  ],
+  "fabulous": [
+    "assets/icons/yfamily-ff67cec06b92760b.png",
+    "fabulous"
+  ],
+  "faintv": [
+    "assets/icons/yfamily-c9ca1b05aa2ec534.png",
+    "Faintv"
+  ],
+  "fanqie": [
+    "assets/icons/yfamily-417e35e223583af5.png",
+    "番茄小说"
+  ],
+  "fantastical": [
+    "assets/icons/yfamily-772319b92328a4bf.png",
+    "fantastical"
+  ],
+  "fileball": [
+    "assets/icons/yfamily-a46485f36ccebb65.png",
+    "Fileball"
+  ],
+  "fimo": [
+    "assets/icons/yfamily-28fd881944c71955.png",
+    "fimo"
+  ],
+  "flomo": [
+    "assets/icons/yfamily-e3293a398ec62abf.png",
+    "Flomo"
+  ],
+  "flowkey": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Flowkey钢琴"
+  ],
+  "fnv": [
+    "assets/icons/yfamily-b6498e9ce7be6c9f.png",
+    "FitnessView"
+  ],
+  "fomz": [
+    "assets/icons/yfamily-f096df6bee2ec552.png",
+    "FoMz"
+  ],
+  "fyjh": [
+    "assets/icons/yfamily-586283600d3e62e4.png",
+    "飞鱼计划"
+  ],
+  "fyqnw": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "翻译全能王"
+  ],
+  "gddt": [
+    "assets/icons/yfamily-269e23bf184c8a25.png",
+    "高德地图去广告"
+  ],
+  "gdrj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "工地记工"
+  ],
+  "gglqm": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "瓜瓜龙启蒙"
+  ],
+  "giftr": [
+    "assets/icons/yfamily-07787acb449da6a8.png",
+    "忆飞Gif解锁"
+  ],
+  "gql": [
+    "assets/icons/yfamily-5a9eeac1d79c04b0.png",
+    "过期啦"
+  ],
+  "grammarly": [
+    "assets/icons/yfamily-f1679401e94744d0.png",
+    "grammarly"
+  ],
+  "grow": [
+    "assets/icons/yfamily-25d37ff0df45fe16.png",
+    "grow"
+  ],
+  "gscdq": [
+    "assets/icons/yfamily-04a0c5a46fef9574.png",
+    "古诗词大全"
+  ],
+  "gsfc": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "故事飞船"
+  ],
+  "guga": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "GUGA一超级白板"
+  ],
+  "gzrj": [
+    "assets/icons/yfamily-b1a21d9c54068d21.png",
+    "格至日记"
+  ],
+  "happydays": [
+    "assets/icons/yfamily-99527ce08d2c6bb2.png",
+    "Happy:Days"
+  ],
+  "hbetgs": [
+    "assets/icons/yfamily-18743b36fa829672.png",
+    "汉堡儿童故事"
+  ],
+  "hbgc": [
+    "assets/icons/yfamily-66b3e16cd9689df7.png",
+    "海报工厂"
+  ],
+  "hbxw": [
+    "assets/icons/yfamily-82718ceaa202fbea.png",
+    "烘焙小屋"
+  ],
+  "histoday": [
+    "assets/icons/yfamily-730e02fa09f1d723.png",
+    "🎨磁贴·历史上的今天"
+  ],
+  "hkzx": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "慧考智学"
+  ],
+  "hsfs": [
+    "assets/icons/yfamily-299ec4013fda4c18.png",
+    "好事发生"
+  ],
+  "htetyy": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "海豚儿童英语"
+  ],
+  "htjzb": [
+    "assets/icons/yfamily-36f1e2fe79526854.png",
+    "海豚记账本"
+  ],
+  "https": [
+    "assets/icons/yfamily-61d0eaf54fb47e16.png",
+    "HTTPS抓包"
+  ],
+  "hx": [
+    "assets/icons/yfamily-210c314d041f799b.png",
+    "幻休"
+  ],
+  "hyperweb": [
+    "assets/icons/yfamily-f2c6585bb32ee4f1.png",
+    "hyperweb"
+  ],
+  "hyxc": [
+    "assets/icons/yfamily-a7c7204668292201.png",
+    "幻影相册"
+  ],
+  "hyxj": [
+    "assets/icons/yfamily-fd106b4ab51924b6.png",
+    "黄油相机"
+  ],
+  "hyzm": [
+    "assets/icons/yfamily-3fcc027c363f3754.png",
+    "绘影字幕"
+  ],
+  "hzk": [
+    "assets/icons/yfamily-2cc0b8b9a6cff68f.png",
+    "汇中考"
+  ],
+  "iconkiller": [
+    "assets/icons/yfamily-52638017f2cbdba8.png",
+    "iconKiller"
+  ],
+  "ilovepdf": [
+    "assets/icons/yfamily-5fddb01280b7339b.png",
+    "ilovepdf"
+  ],
+  "imuseum": [
+    "assets/icons/yfamily-fae30db49c4ebecd.png",
+    "imuseum"
+  ],
+  "invideo": [
+    "assets/icons/yfamily-6ca3692116c15ce1.png",
+    "invideo"
+  ],
+  "iscreen": [
+    "assets/icons/yfamily-5be4f3d589ec31b1.png",
+    "iScreen"
+  ],
+  "jfsp": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "减脂食谱"
+  ],
+  "jgjsq": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "建工计算器"
+  ],
+  "jianxun": [
+    "assets/icons/yfamily-e9c3cb47e230bb8d.png",
+    "简讯"
+  ],
+  "jibjab": [
+    "assets/icons/yfamily-ff33af9c74794939.png",
+    "jibjab"
+  ],
+  "jihu": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "记乎"
+  ],
+  "jjrj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "极简日记"
+  ],
+  "jjsz": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "极简时钟"
+  ],
+  "jjyc": [
+    "assets/icons/yfamily-efd53b0c7dab7661.png",
+    "尽简衣橱"
+  ],
+  "jkyd": [
+    "assets/icons/yfamily-de69582354891a38.png",
+    "即刻运动"
+  ],
+  "jsgx": [
+    "assets/icons/yfamily-82d3c0b20c1adfee.png",
+    "精塾国学"
+  ],
+  "jssmy": [
+    "assets/icons/yfamily-ac1658511bd4c204.png",
+    "极速扫描仪"
+  ],
+  "judou": [
+    "assets/icons/yfamily-89b92b4840bfab48.png",
+    "句读"
+  ],
+  "jybg": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "简易表格"
+  ],
+  "jzdj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "九州短剧"
+  ],
+  "keep": [
+    "assets/icons/yfamily-f5c764370884b9e4.png",
+    "Keep"
+  ],
+  "kepai": [
+    "assets/icons/yfamily-95b024fbc2ea1c6d.png",
+    "可拍"
+  ],
+  "kika": [
+    "assets/icons/yfamily-2967e943bd9f7be6.png",
+    "kika"
+  ],
+  "klx": [
+    "assets/icons/yfamily-6a470b79cdc35664.png",
+    "看理想"
+  ],
+  "kprj": [
+    "assets/icons/yfamily-6b24825fb3152c90.png",
+    "卡片日记"
+  ],
+  "kuaiying": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "快影"
+  ],
+  "kuwo-unlock": [
+    "assets/icons/yfamily-ad7bbee7697fe742.png",
+    "酷我音乐"
+  ],
+  "ky": [
+    "assets/icons/yfamily-e34a40e34a2d74db.png",
+    "咖映"
+  ],
+  "laika": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "徕卡水印相机"
+  ],
+  "lgtcq": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "灵敢提词器"
+  ],
+  "lgzj": [
+    "assets/icons/yfamily-763b24f3e205c7be.png",
+    "灵敢足迹"
+  ],
+  "lifeindex": [
+    "assets/icons/yfamily-730e02fa09f1d723.png",
+    "🎨磁贴·生活指数"
+  ],
+  "lifeviewer": [
+    "assets/icons/yfamily-95efc6503c27a5b8.png",
+    "Lifeviewer"
+  ],
+  "lightroom": [
+    "assets/icons/yfamily-6fdfe3ea669c2d71.png",
+    "lightroom"
+  ],
+  "lingokids": [
+    "assets/icons/yfamily-d8e4629cc65b0717.png",
+    "Lingokids"
+  ],
+  "ljtq": [
+    "assets/icons/yfamily-85257820e4e570bf.png",
+    "莉景天气"
+  ],
+  "ljy": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "蓝基因"
+  ],
+  "lls": [
+    "assets/icons/yfamily-b07624a1b31ed7f4.png",
+    "流利说·阅读"
+  ],
+  "lsdj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "乐刷短剧"
+  ],
+  "ly": [
+    "assets/icons/yfamily-6d972d3398decbd2.png",
+    "来音智能陪练"
+  ],
+  "lyj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "录音机"
+  ],
+  "lyzyb": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "录音专业版"
+  ],
+  "mbdt": [
+    "assets/icons/yfamily-d68f1581d8dc8761.png",
+    "目标地图"
+  ],
+  "mdsz": [
+    "assets/icons/yfamily-7c3df48dbba89a20.png",
+    "谜底时钟"
+  ],
+  "meipian": [
+    "assets/icons/yfamily-a0c66f8a6cb0fd84.png",
+    "美篇"
+  ],
+  "meistertask": [
+    "assets/icons/yfamily-79773e34e46fb534.png",
+    "meistertask"
+  ],
+  "meituxx": [
+    "assets/icons/yfamily-b3e2b1721622a830.png",
+    "美图秀秀"
+  ],
+  "memrise": [
+    "assets/icons/yfamily-6c74d0c0cc6fa9df.png",
+    "MEMRISE"
+  ],
+  "mht": [
+    "assets/icons/yfamily-41c82b82a28a8cca.png",
+    "漫画台"
+  ],
+  "mix": [
+    "assets/icons/yfamily-dc254a07c8de09e7.png",
+    "Mix Camera"
+  ],
+  "mjc": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "梦剧场"
+  ],
+  "mklwt": [
+    "assets/icons/yfamily-6787eb7e8becc004.png",
+    "马卡龙玩图"
+  ],
+  "mksp": [
+    "assets/icons/yfamily-74d39a2a0a13cca7.png",
+    "米克锁屏"
+  ],
+  "mojo": [
+    "assets/icons/yfamily-2132e39010699c55.png",
+    "mojo"
+  ],
+  "molycam": [
+    "assets/icons/yfamily-d3eae14b96b3fb16.png",
+    "molycam"
+  ],
+  "mondly": [
+    "assets/icons/yfamily-5d3ae74a1dd390f7.png",
+    "Mondly"
+  ],
+  "moneythings": [
+    "assets/icons/yfamily-2aaf3ebef83055b4.png",
+    "MoneyThings"
+  ],
+  "motivation": [
+    "assets/icons/yfamily-4de1a54278cdd970.png",
+    "Motivation"
+  ],
+  "movie": [
+    "assets/icons/yfamily-29603059d282956a.png",
+    "🎨磁贴·热映电影"
+  ],
+  "mtywj": [
+    "assets/icons/yfamily-9d6750bf109a1b9b.png",
+    "猫头鹰文件"
+  ],
+  "multisearch": [
+    "assets/icons/yfamily-abec858cceef996e.png",
+    "多重搜索"
+  ],
+  "musixmatch": [
+    "assets/icons/yfamily-fda2751641f89d39.png",
+    "musixmatch"
+  ],
+  "myfitnesspal": [
+    "assets/icons/yfamily-584b372556298b56.png",
+    "myfitnesspal"
+  ],
+  "myplate": [
+    "assets/icons/yfamily-f8dabdbe8778eda7.png",
+    "myplate"
+  ],
+  "netflix_rating": [
+    "assets/icons/yfamily-a190c314b964c6e2.png",
+    "奈飞评分+双字幕"
+  ],
+  "nfc": [
+    "assets/icons/yfamily-8ff9cef5e36a0a7c.png",
+    "NFC门禁卡公交卡"
+  ],
+  "nicegram": [
+    "assets/icons/yfamily-07ea2ff39f71119e.png",
+    "nicegram"
+  ],
+  "notability": [
+    "assets/icons/yfamily-5c944c5fbf89e879.png",
+    "notability"
+  ],
+  "now": [
+    "assets/icons/yfamily-c72b9727f3eaa1c8.png",
+    "Now冥想"
+  ],
+  "nt": [
+    "assets/icons/yfamily-53fa0bd0efdc7cc6.png",
+    "乃糖小组件"
+  ],
+  "nybz": [
+    "assets/icons/yfamily-d5e34cb57015d099.png",
+    "奶由壁纸"
+  ],
+  "oldroll": [
+    "assets/icons/yfamily-63ec440d1f82028e.png",
+    "oldroll"
+  ],
+  "onetodo": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "OneTodo"
+  ],
+  "paike": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "派客"
+  ],
+  "panda": [
+    "assets/icons/yfamily-907272718b6b5f82.png",
+    "Panda小组件"
+  ],
+  "pandora": [
+    "assets/icons/yfamily-7a367634a9d95478.png",
+    "pandora"
+  ],
+  "pdfviewer": [
+    "assets/icons/yfamily-a43a8a04bd5f59a0.png",
+    "PDF Viewer"
+  ],
+  "peak": [
+    "assets/icons/yfamily-144da877ef97c7b8.png",
+    "peak"
+  ],
+  "peiyin": [
+    "assets/icons/yfamily-b5ed26d8fe910bfa.png",
+    "配音"
+  ],
+  "peiyinxiu": [
+    "assets/icons/yfamily-aa5b0502f2f5a398.png",
+    "配音秀"
+  ],
+  "percento": [
+    "assets/icons/yfamily-def37570945cf2e2.png",
+    "Percento"
+  ],
+  "photomath": [
+    "assets/icons/yfamily-1c9b8845de5d5b1c.png",
+    "photomath"
+  ],
+  "photoroom": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "PhotoRoom"
+  ],
+  "photoshop": [
+    "assets/icons/yfamily-206a015fb091f631.png",
+    "photoshop Express"
+  ],
+  "piccollage": [
+    "assets/icons/yfamily-e76743456c038e43.png",
+    "piccollage"
+  ],
+  "picsart": [
+    "assets/icons/yfamily-8dd88074a90ebe34.png",
+    "picsart"
+  ],
+  "pillow": [
+    "assets/icons/yfamily-e605db6278dcbbc7.png",
+    "pillow"
+  ],
+  "pixelance": [
+    "assets/icons/yfamily-66df0e4e3335f415.png",
+    "Pixelance"
+  ],
+  "pixelcut": [
+    "assets/icons/yfamily-cc20f7e140008884.png",
+    "pixelcut"
+  ],
+  "planny": [
+    "assets/icons/yfamily-3174dd18b60a2641.png",
+    "Planny"
+  ],
+  "pocketlists": [
+    "assets/icons/yfamily-c6d0e66dc107ddc8.png",
+    "pocket lists"
+  ],
+  "polarr": [
+    "assets/icons/yfamily-f3ad9660f2aac61d.png",
+    "polarr"
+  ],
+  "ppx": [
+    "assets/icons/yfamily-9e5f657c9c4e6fa5.png",
+    "皮皮虾"
+  ],
+  "prettyup": [
+    "assets/icons/yfamily-d69fcca5e719a55e.png",
+    "PrettyUp"
+  ],
+  "price": [
+    "assets/icons/yfamily-7dbb3f7686232c96.png",
+    "历史价格"
+  ],
+  "proknockout": [
+    "assets/icons/yfamily-61d7b3b4926f3302.png",
+    "proknockout"
+  ],
+  "pthcs": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "普通话测试"
+  ],
+  "ptj": [
+    "assets/icons/yfamily-7dff5ef8a177a63a.png",
+    "拼图酱"
+  ],
+  "pure": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Pure记账"
+  ],
+  "qbbj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "千本笔记"
+  ],
+  "qifu": [
+    "assets/icons/yfamily-2c9c3eec5c31bdb8.png",
+    "起伏"
+  ],
+  "qj": [
+    "assets/icons/yfamily-0990b63bf2d314a1.png",
+    "钱迹"
+  ],
+  "qlfxq": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "情侣飞行棋"
+  ],
+  "qmxfs": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "全民幸福社"
+  ],
+  "qmxs": [
+    "assets/icons/yfamily-2f409f33308c6cf5.png",
+    "七猫小说"
+  ],
+  "qnhb": [
+    "assets/icons/yfamily-d5b254c41a05bd1c.png",
+    "青柠海报"
+  ],
+  "relens": [
+    "assets/icons/yfamily-51436548e2639d81.png",
+    "Relens"
+  ],
+  "retake": [
+    "assets/icons/yfamily-ed55ec01a6f8b9b4.png",
+    "Retake"
+  ],
+  "rmrb": [
+    "assets/icons/yfamily-bcf1a5cce4b494e5.png",
+    "人民日报去广告"
+  ],
+  "rq": [
+    "assets/icons/yfamily-71393dad9aa3c7b2.png",
+    "如期"
+  ],
+  "rrsp": [
+    "assets/icons/yfamily-a99c9d0bffee3a06.png",
+    "人人视频"
+  ],
+  "rsm": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "软眠眠"
+  ],
+  "rwws": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "瑞网微视"
+  ],
+  "rzxj": [
+    "assets/icons/yfamily-cb87f21045ffec4e.png",
+    "日杂相机"
+  ],
+  "sc": [
+    "assets/icons/yfamily-eb2df34c10d4b369.png",
+    "色采"
+  ],
+  "seven": [
+    "assets/icons/yfamily-a6dbfe64a6d6fbf5.png",
+    "7分钟HIIT运动"
+  ],
+  "sgsz": [
+    "assets/icons/yfamily-06941aa3a45f4796.png",
+    "时光手账"
+  ],
+  "sgx": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "时光序"
+  ],
+  "shadowlinkvpn": [
+    "assets/icons/yfamily-61fe725e67b75e8f.png",
+    "shadowlinkVPN"
+  ],
+  "sharp": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Sharp Al"
+  ],
+  "sjsmy": [
+    "assets/icons/yfamily-23d884ae0c1cb271.png",
+    "手机扫描仪"
+  ],
+  "sjthly": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "手机通话录音机"
+  ],
+  "sketchar": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Sketchar"
+  ],
+  "smallpdf": [
+    "assets/icons/yfamily-791fbf22946fe213.png",
+    "smallpdf"
+  ],
+  "smartai": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Smart Al"
+  ],
+  "smbq": [
+    "assets/icons/yfamily-7e3a453d28dd6144.png",
+    "闪萌表情"
+  ],
+  "smwd": [
+    "assets/icons/yfamily-39109a16303e569b.png",
+    "石墨文档"
+  ],
+  "smxcgj": [
+    "assets/icons/yfamily-a5574badba992dde.png",
+    "私密相册管家"
+  ],
+  "sndd": [
+    "assets/icons/yfamily-9b6a20646ba8c26e.png",
+    "少年得到"
+  ],
+  "soda": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "SODA相机"
+  ],
+  "sorted": [
+    "assets/icons/yfamily-12cf4b8844c85b8f.png",
+    "Sorted"
+  ],
+  "soul": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Soul"
+  ],
+  "soundcloud": [
+    "assets/icons/yfamily-2039b2ecbbddcf6b.png",
+    "soundcloud"
+  ],
+  "spark": [
+    "assets/icons/yfamily-7e55027d3a76f36c.png",
+    "Spark Mail"
+  ],
+  "spbj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "视频编辑"
+  ],
+  "spjjsq": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "视频剪辑神器"
+  ],
+  "spotifyvip": [
+    "assets/icons/yfamily-af656084c22d2409.png",
+    "spotify"
+  ],
+  "ssa": [
+    "assets/icons/yfamily-743b548a1da48a68.png",
+    "SSA丝社"
+  ],
+  "ssti": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "刷刷题"
+  ],
+  "startingad": [
+    "assets/icons/yfamily-e4c05fdd88c03f29.png",
+    "去广告融合版"
+  ],
+  "stsq": [
+    "assets/icons/yfamily-be745339cc6e4765.png",
+    "搜图神器"
+  ],
+  "styleart": [
+    "assets/icons/yfamily-83241626b2505973.png",
+    "Styleart"
+  ],
+  "symbolab": [
+    "assets/icons/yfamily-969e44856496b0de.png",
+    "symbolab"
+  ],
+  "tangerine": [
+    "assets/icons/yfamily-3af3c666040927f4.png",
+    "tangerine"
+  ],
+  "tenpercent": [
+    "assets/icons/yfamily-60c15fc0b71a9563.png",
+    "tenpercent"
+  ],
+  "thly": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "通话录音"
+  ],
+  "thunder": [
+    "assets/icons/yfamily-02dafbe015edab34.png",
+    "迅雷"
+  ],
+  "tianqi": [
+    "assets/icons/yfamily-730e02fa09f1d723.png",
+    "🎨磁贴·天气"
+  ],
+  "tljp": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "套路键盘"
+  ],
+  "todo": [
+    "assets/icons/yfamily-befc019435ae7592.png",
+    "TODO清单"
+  ],
+  "tokcam": [
+    "assets/icons/yfamily-ae05730b91b29ebe.png",
+    "tok cam"
+  ],
+  "toonme": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "ToonMe卡通头像"
+  ],
+  "tpp": [
+    "assets/icons/yfamily-7bea6caa64ee8037.png",
+    "淘票票评分"
+  ],
+  "ttd": [
+    "assets/icons/yfamily-b5e157613a8b516e.png",
+    "天天豆"
+  ],
+  "ttts": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "天天跳绳"
+  ],
+  "tutu": [
+    "assets/icons/yfamily-8b936335f1dac663.png",
+    "图图记账"
+  ],
+  "usage": [
+    "assets/icons/yfamily-c5d488a0d469ac13.png",
+    "Usage"
+  ],
+  "varlens": [
+    "assets/icons/yfamily-76308927feac4f8b.png",
+    "Varlens"
+  ],
+  "vcus": [
+    "assets/icons/yfamily-68fefc7f0091146b.png",
+    "VCUS"
+  ],
+  "vista": [
+    "assets/icons/yfamily-d7deb846ec470e8f.png",
+    "vista看天下"
+  ],
+  "vivacut": [
+    "assets/icons/yfamily-904d2cb979c87094.png",
+    "Vivacut"
+  ],
+  "vn": [
+    "assets/icons/yfamily-8adcfd98be7986ec.png",
+    "VN视频剪辑"
+  ],
+  "vsco": [
+    "assets/icons/yfamily-3badb01550e77a13.png",
+    "vsco"
+  ],
+  "wakeyj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "Wake瑜伽"
+  ],
+  "wallcraft": [
+    "assets/icons/yfamily-e422ecb7c5ed859d.png",
+    "wallcraft"
+  ],
+  "watchout": [
+    "assets/icons/yfamily-f5c75c5305fb90bd.png",
+    "Watchout"
+  ],
+  "wdfq": [
+    "assets/icons/yfamily-def9798e3b87b894.png",
+    "我的番茄"
+  ],
+  "wdqd": [
+    "assets/icons/yfamily-53b625c40ece7f61.png",
+    "豌豆清单"
+  ],
+  "wechatad": [
+    "assets/icons/yfamily-776447676768a2b0.png",
+    "微信公众号去广告"
+  ],
+  "wechatread": [
+    "assets/icons/yfamily-c7d43d7784ca2649.png",
+    "微信阅读积分兑换"
+  ],
+  "weiboad": [
+    "assets/icons/yfamily-d2069bb0bac8a3b6.png",
+    "微博去广告"
+  ],
+  "wfw": [
+    "assets/icons/yfamily-ed59a152e155b0b0.png",
+    "workout for women"
+  ],
+  "whqsy": [
+    "assets/icons/yfamily-1ec7d9b3d0457a1a.png",
+    "无痕去水印"
+  ],
+  "widgetsmith": [
+    "assets/icons/yfamily-3e38ed91010af6ad.png",
+    "widgetsmith"
+  ],
+  "wnbsq": [
+    "assets/icons/yfamily-6ceeac177391e84d.png",
+    "万能变声器"
+  ],
+  "wnds": [
+    "assets/icons/yfamily-c010f6d173d97fd1.png",
+    "网易蜗牛读书"
+  ],
+  "wnrjb": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "五年日记本"
+  ],
+  "wnyd": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "万源阅读"
+  ],
+  "wozi": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "喔知wozi背单词"
+  ],
+  "wps": [
+    "assets/icons/yfamily-6e58abb96b25534b.png",
+    "WPS"
+  ],
+  "wpzn": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "物品指南"
+  ],
+  "wscsds": [
+    "assets/icons/yfamily-93f54f2e41355010.png",
+    "网速测试大师"
+  ],
+  "wsgj": [
+    "assets/icons/yfamily-b0fc0464e3416877.png",
+    "网速管家"
+  ],
+  "wxts": [
+    "assets/icons/yfamily-adbed9cea9ea3396.png",
+    "微信听书"
+  ],
+  "xblxsx": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "小伴龙学数学"
+  ],
+  "xbst": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "小包搜题"
+  ],
+  "xcz": [
+    "assets/icons/yfamily-01f97240d21b0678.png",
+    "西窗烛"
+  ],
+  "xiaoying": [
+    "assets/icons/yfamily-7e21ed33d33c8836.png",
+    "小影"
+  ],
+  "xjd": [
+    "assets/icons/yfamily-d1ec8ad874968fc1.png",
+    "小决定"
+  ],
+  "xjsp": [
+    "assets/icons/yfamily-8574a10d30dd5d4a.png",
+    "香蕉视频"
+  ],
+  "xmind": [
+    "assets/icons/yfamily-8cc9075c870e05b9.png",
+    "xmind思维导图"
+  ],
+  "xmlyad": [
+    "assets/icons/yfamily-d96dc48029ea2a6c.png",
+    "喜马拉雅去广告"
+  ],
+  "xrk": [
+    "assets/icons/yfamily-6acfae638ae70ead.png",
+    "向日葵阅读"
+  ],
+  "xxg": [
+    "assets/icons/yfamily-1285c526421e233a.png",
+    "小习惯"
+  ],
+  "xxyh": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "小熊油耗"
+  ],
+  "xxyq": [
+    "assets/icons/yfamily-49e60186d6189284.png",
+    "小小优趣"
+  ],
+  "xykk": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "小鹦看看"
+  ],
+  "xyts": [
+    "assets/icons/yfamily-29aaabbc1c739ecb.png",
+    "新语听书"
+  ],
+  "xzj": [
+    "assets/icons/yfamily-968e7e1a7bd1a9d2.png",
+    "熊掌记"
+  ],
+  "xzjhz": [
+    "assets/icons/yfamily-e1570e8bb6794b81.png",
+    "小组件盒子"
+  ],
+  "xzwsdt": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "新知卫星地图"
+  ],
+  "yase": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "亚瑟浏览器"
+  ],
+  "yczjz": [
+    "assets/icons/yfamily-b36c1ad76c5a68ba.png",
+    "一寸证件照"
+  ],
+  "ydcd": [
+    "assets/icons/yfamily-a526028bf5261976.png",
+    "有道词典"
+  ],
+  "ydybj": [
+    "assets/icons/yfamily-eb1f62132eba1fe3.png",
+    "有道云笔记"
+  ],
+  "yitian": [
+    "assets/icons/yfamily-2bbe8bfaad1b57c6.png",
+    "一甜相机"
+  ],
+  "yiyan": [
+    "assets/icons/yfamily-f39cc3af14c48576.png",
+    "一言"
+  ],
+  "yjhl": [
+    "assets/icons/yfamily-5e2de0a6f96aa24b.png",
+    "一键换脸"
+  ],
+  "yjt2": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "易截图2"
+  ],
+  "ykb": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "医考帮"
+  ],
+  "ymjz": [
+    "assets/icons/yfamily-6ba9790e54667b4a.png",
+    "一木记账"
+  ],
+  "youshi": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "有诗"
+  ],
+  "ypjj": [
+    "assets/icons/yfamily-86e236dcb6e0c582.png",
+    "音频剪辑"
+  ],
+  "yqqc": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "一起欺词"
+  ],
+  "ysyk": [
+    "assets/icons/yfamily-ea48b604fba0de70.png",
+    "一书一课"
+  ],
+  "yunting": [
+    "assets/icons/yfamily-e161d88901e21bc0.png",
+    "云听"
+  ],
+  "ywnrj": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "一万年日记"
+  ],
+  "ywqpy": [
+    "assets/icons/yfamily-f50e0f38baa2dfeb.png",
+    "语文趣配音"
+  ],
+  "yzqds": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "柚子轻断食"
+  ],
+  "zebra": [
+    "assets/icons/yfamily-71e96285e0ce5163.png",
+    "斑马海报"
+  ],
+  "zhitiao": [
+    "assets/icons/yfamily-de4ab33650247fda.png",
+    "纸条"
+  ],
+  "zhsck": [
+    "assets/icons/yfamily-04a0c5a46fef9574.png",
+    "中华诗词库"
+  ],
+  "zjbj": [
+    "assets/icons/yfamily-676785b8e58b1b1c.png",
+    "指尖笔记"
+  ],
+  "zjsg": [
+    "assets/icons/yfamily-f9cffe8c66ce65b5.png",
+    "指尖时光"
+  ],
+  "zjzgqb": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "证件照高清版"
+  ],
+  "zmjh": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "朝暮计划"
+  ],
+  "znspkt": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "智能视频抠图"
+  ],
+  "znz": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "指南针GPS"
+  ],
+  "znzdw": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "指南针定位"
+  ],
+  "zt": [
+    "assets/icons/yfamily-6ca5b51b9ef43dcb.png",
+    "佐糖"
+  ],
+  "ztbl": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "真题伴侣"
+  ],
+  "ztc": [
+    "assets/icons/yfamily-387f6ae04a6cd8bd.png",
+    "字体册"
+  ],
+  "zxhdmx": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "真心话大冒险"
+  ],
+  "zymk": [
+    "assets/icons/yfamily-49d105617220f812.png",
+    "知音漫客"
+  ],
+  "zztx": [
+    "assets/icons/yfamily-74fee3f877664f28.png",
+    "杂志天下"
+  ]
+});
+
 const resourceBrandCache = new Map();
 
 /** Resolve an app's brand; null means the existing semantic glyph is correct. */
 function getResourceBrand(resource) {
   if (!resource || typeof resource !== "object") return null;
+  const yfamilyStem = resource.type === "module" && resource.sourceUrl?.match(
+    /^https:\/\/yfamilys\.com\/(?:module|rewrite|stoverride)\/([^/?#]+)\.(?:module|sgmodule|conf|stoverride)$/i,
+  )?.[1].toLowerCase();
+  const nativeIcon = yfamilyStem && RESOURCE_YFAMILY_ICONS[yfamilyStem];
+  if (nativeIcon) return { src: nativeIcon[0], label: nativeIcon[1], fallbackSrc: null };
   const name = normalizeResourceBrandText(resource.name);
   const identity = normalizeResourceBrandText(resource.upstreamName);
   const cacheKey = `${resource.type || ""}\n${identity}\n${name}`;

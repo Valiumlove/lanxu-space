@@ -52,6 +52,7 @@ function createResourceContentLoader({
     return JSON.stringify([
       resource.updatedAt || "",
       resource.snapshotUrl || "",
+      resource.contentUrl || "",
     ]);
   }
 
@@ -192,7 +193,7 @@ function createResourceContentLoader({
         let content;
         let source = "live";
         try {
-          content = await download(url, resource.snapshotUrl ? 8000 : 30000);
+          content = await download(resource.contentUrl || url, resource.snapshotUrl ? 8000 : 30000);
         } catch (error) {
           if (!resource.snapshotUrl) throw error;
           content = await download(resource.snapshotUrl, 8000);

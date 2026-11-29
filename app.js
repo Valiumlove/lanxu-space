@@ -80,6 +80,10 @@ let mihomoRuleResources = [];
 const additionalRuleResources = Object.fromEntries(additionalProxyClientIds.map((client) => [client, []]));
 const additionalCatalogLoading = Object.fromEntries(additionalProxyClientIds.map((client) => [client, false]));
 const additionalCatalogModes = Object.fromEntries(additionalProxyClientIds.map((client) => [client, "loading"]));
+const yfamilyClientIds = Object.keys(YFAMILY_SOURCE.clients);
+const yfamilyResources = Object.fromEntries(yfamilyClientIds.map((client) => [client, []]));
+const yfamilyCatalogLoading = Object.fromEntries(yfamilyClientIds.map((client) => [client, false]));
+const yfamilyCatalogModes = Object.fromEntries(yfamilyClientIds.map((client) => [client, "loading"]));
 let egernHubResources = [];
 let importedModules = [];
 let saved = new Set();
@@ -213,7 +217,8 @@ function hasReference(resource) {
 function resourceInstallUrl(resource) {
   const client = resourceClient(resource);
   const supported = (client === "surge" && resource.type === "module") ||
-    (client === "egern" && ["module", "widget"].includes(resource.type));
+    (client === "egern" && ["module", "widget"].includes(resource.type)) ||
+    (resource.catalogSource === "yfamily" && yfamilyClientIds.includes(client) && resource.type === "module");
   if (!supported) return "";
   let source;
   try {
@@ -225,12 +230,16 @@ function resourceInstallUrl(resource) {
     return "";
   }
   if (client === "surge") return `surge:///install-module?url=${encodeURIComponent(source)}`;
+  if (client === "shadowrocket") return `shadowrocket://install?module=${encodeURIComponent(source)}`;
+  if (client === "quantumultx") return `quantumult-x:///add-resource?remote-resource=${encodeURIComponent(JSON.stringify({ rewrite_remote: [source] }))}`;
+  if (client === "stash") return `https://link.stash.ws/install-override/${source.replace(/^https?:\/\//, "")}`;
   return `egern:/modules/new?name=${encodeURIComponent(resource.name)}&url=${encodeURIComponent(source)}`;
 }
 
 function typeName(resource) {
   const client = resource.client || state.client;
   if (resource.type === "module" && client === "quantumultx") return tr("重写", "Rewrites");
+  if (resource.type === "module" && client === "stash") return tr("覆写", "Overrides");
   if (resource.type === "module" && client === "loon") return tr("插件", "Plugins");
   return {
     rule: tr("规则集", "Rule sets"),
@@ -242,6 +251,7 @@ function typeName(resource) {
 function typeLabel(resource) {
   const client = resource.client || state.client;
   if (resource.type === "module" && client === "quantumultx") return "REWRITE";
+  if (resource.type === "module" && client === "stash") return "OVERRIDE";
   if (resource.type === "module" && client === "loon") return "PLUGIN";
   return { rule: "RULE SET", module: "MODULE", widget: "WIDGET" }[resource.type] || "RESOURCE";
 }
@@ -338,7 +348,7 @@ function resourceSearchText(resource) {
   const english = resourceI18n(resource, "en");
   const typeTerms = {
     rule: "rules rule sets 规则集",
-    module: resourceClient(resource) === "quantumultx" ? "rewrites 重写" : resourceClient(resource) === "loon" ? "plugins 插件" : "modules 功能模块",
+    module: resourceClient(resource) === "quantumultx" ? "rewrites 重写" : resourceClient(resource) === "stash" ? "overrides 覆写 模块" : resourceClient(resource) === "loon" ? "plugins 插件" : "modules 功能模块",
     widget: "widgets 小组件",
   };
   return [clientName(resource), resource.name, resource.description, ...resource.tags,
@@ -392,7 +402,7 @@ function renderResources() {
       ? mihomoCatalogLoading
       : state.client === "surge"
         ? catalogLoading || moduleCatalogLoading
-        : additionalCatalogLoading[state.client];
+        : additionalCatalogLoading[state.client] || yfamilyCatalogLoading[state.client];
   const loading = refreshing && !resources.some((resource) => matchesClient(resource) &&
     (state.type === "all" || resource.type === state.type));
   const visible = resources.filter(
@@ -433,8 +443,10 @@ function renderResources() {
         ? tr("Mihomo 规则目录暂时无法加载，请稍后重试。", "The Mihomo rule catalog is unavailable. Please try again later.")
       : state.client === "mihomo" && state.type === "module"
         ? tr("Mihomo 当前收录规则集，切换「规则集」查看。", "Mihomo currently offers rule sets. Select Rule sets to browse them.")
-      : ["loon", "quantumultx", "shadowrocket", "stash"].includes(state.client) && state.type === "module"
+      : state.client === "loon" && state.type === "module"
         ? tr("当前尚未收录{type}资源；规则集可在「规则集」中查看。", "No {type} resources are cataloged yet. Browse rule sets under Rule sets.", { type: typeName({ type: "module", client: state.client }) })
+      : yfamilyClientIds.includes(state.client) && state.type === "module" && !yfamilyResources[state.client].length
+        ? tr("{client} {type}目录暂时无法加载，请稍后重试。", "The {client} {type} catalog is unavailable. Please try again later.", { client: clientName({ client: state.client }), type: typeName({ type: "module", client: state.client }) })
       : state.client !== "egern" && state.type === "widget"
         ? tr("小组件收录于 Egern，切换客户端查看。", "Widgets are available for Egern. Switch clients to browse them.")
       : tr("换个关键词，或看看其他分类。", "Try another keyword or browse a different category.");
@@ -460,6 +472,8 @@ function renderResources() {
     if (button.dataset.type === "module") {
       const label = button.querySelector("[data-i18n]");
       if (label) label.textContent = typeName({ type: "module", client: state.client });
+      const glyph = button.querySelector("[data-icon]");
+      if (glyph) glyph.innerHTML = icon(state.client === "quantumultx" ? "repeat" : state.client === "stash" ? "sliders" : "box");
     }
     const active = button.dataset.type === state.type;
     button.classList.toggle("active", active);
@@ -470,6 +484,8 @@ function renderResources() {
     if (button.dataset.nav === "module") {
       const label = button.querySelector(".nav-label");
       if (label) label.textContent = typeName({ type: "module", client: state.client });
+      const glyph = button.querySelector("[data-icon]");
+      if (glyph) glyph.innerHTML = icon(state.client === "quantumultx" ? "repeat" : state.client === "stash" ? "sliders" : "box");
     }
     const active = state.savedOnly
         ? button.dataset.nav === "saved"
@@ -533,6 +549,7 @@ function rebuildResources() {
     ...mihomoRuleResources.slice(0, 3),
     ...additionalProxyClientIds.flatMap((client) => additionalRuleResources[client].slice(0, 3)),
     ...importedModules.slice(0, 3),
+    ...yfamilyClientIds.flatMap((client) => yfamilyResources[client].slice(0, 3)),
     ...additionalEgernResources.filter((resource) => resource.type === "module").slice(0, 3),
     ...egernHubResources.filter((resource) => resource.type === "module").slice(0, 3),
     ...additionalEgernResources.filter((resource) => resource.type === "widget").slice(3),
@@ -544,6 +561,7 @@ function rebuildResources() {
     ...egernHubResources.filter((resource) => resource.type === "module").slice(3),
     ...ruleResources.slice(3),
     ...importedModules.slice(3),
+    ...yfamilyClientIds.flatMap((client) => yfamilyResources[client].slice(3)),
     ...moduleExamples,
   ];
   renderResources();
@@ -598,6 +616,28 @@ async function loadAdditionalProxyCatalog(clientId) {
     return false;
   } finally {
     additionalCatalogLoading[clientId] = false;
+    rebuildResources();
+  }
+}
+
+async function loadYfamilyCatalog(clientId) {
+  if (!yfamilyClientIds.includes(clientId) || yfamilyCatalogLoading[clientId]) return false;
+  yfamilyCatalogLoading[clientId] = true;
+  renderResources();
+  try {
+    // The source website does not expose CORS headers. The sync job publishes
+    // its validated native links here so every browser can read the catalog.
+    const { resources: entries, mode } = await fetchYfamilyCatalog(clientId);
+    if (mode === "live" || yfamilyCatalogModes[clientId] !== "live") {
+      yfamilyResources[clientId] = entries;
+      yfamilyCatalogModes[clientId] = mode;
+    }
+    return mode === "live";
+  } catch {
+    if (!yfamilyResources[clientId].length) yfamilyCatalogModes[clientId] = "error";
+    return false;
+  } finally {
+    yfamilyCatalogLoading[clientId] = false;
     rebuildResources();
   }
 }
@@ -973,7 +1013,29 @@ function setDetailTab(tab, reloadRaw = true) {
   updateDialogControls();
 }
 
+function yfamilyResourceInstructions(resource) {
+  const instructions = {
+    shadowrocket: [
+      "在已安装 Shadowrocket 的设备上点击「一键导入」，或复制资源链接添加到模块列表中，按作者说明启用模块。下载时保留原始 .module 或 .sgmodule 格式。",
+      "On a device with Shadowrocket installed, choose Import or copy the resource URL into its module list. Enable it following the author's instructions. Downloads keep the original .module or .sgmodule format.",
+    ],
+    quantumultx: [
+      "在已安装 Quantumult X 的设备上点击「一键导入」，或复制资源链接添加到远程重写（[rewrite_remote]），然后启用对应重写。下载文件保留原始 .conf 格式。",
+      "On a device with Quantumult X installed, choose Import or copy the resource URL into remote rewrites ([rewrite_remote]) and enable it. Downloads keep the original .conf format.",
+    ],
+    stash: [
+      "在已安装 Stash 的设备上点击「一键导入」，或复制资源链接到覆写列表中添加并启用。下载文件保留原始 .stoverride 格式。",
+      "On a device with Stash installed, choose Import or copy the resource URL into its override list and enable it. Downloads keep the original .stoverride format.",
+    ],
+  }[resourceClient(resource)];
+  return `<h3>${escapeHtml(tr("在 {client} 中使用{type}", "Use {type} in {client}", { client: clientName(resource), type: typeName(resource) }))}</h3>
+    <p>${escapeHtml(tr(...instructions))}</p>
+    <p>${escapeHtml(tr("使用前请阅读原作者说明，按需配置参数、脚本及 MITM。内容预览、复制原文和下载保留上游文件正文。", "Read the author's instructions and configure parameters, scripts and MITM as needed. Source previews, copying and downloads preserve the original file content."))}</p>
+    <p class="source-line"><a href="${escapeHtml(resource.originPageUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr("资源目录", "Resource catalog"))} ↗</a> · <a href="${escapeHtml(resource.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr("上游原文", "Original source"))} ↗</a></p>`;
+}
+
 function englishResourceInstructions(resource, view) {
+  if (resource.catalogSource === "yfamily") return yfamilyResourceInstructions(resource);
   if (resourceClient(resource) === "mihomo") {
     return `<h3>Use remote rule sets in Mihomo</h3>
       <p>Enter an existing policy or group, then copy the YAML from Reference config.
@@ -1098,6 +1160,8 @@ function openResource(id, preserveState = false) {
     !resource.sourceUrl;
   document.querySelector('[data-detail-tab="raw"]').textContent = isRule
     ? tr("原始规则", "Rule source")
+    : resourceClient(resource) === "quantumultx" ? tr("重写内容", "Rewrite source")
+    : resourceClient(resource) === "stash" ? tr("覆写内容", "Override source")
     : resource.type === "widget" ? tr("组件内容", "Widget source") : tr("模块内容", "Module source");
   document.querySelector('[data-detail-tab="code"]').textContent = reference
     ? tr("引用配置", "Reference config")
@@ -1122,6 +1186,8 @@ function openResource(id, preserveState = false) {
       : `Egern · ${resource.sourceUrl ? tr("使用前请阅读作者说明，模块可能需要设置参数。", "Read the author's instructions before use; modules may require parameters.") : tr("本地 YAML 配置示例，请按说明合并配置。", "Local YAML example. Follow the instructions to merge it into your configuration.")}`
     : additionalProxyClient && isRule
       ? tr("{client} 原生规则集 · 引用指向原始规则文件。请将配置片段合并到当前客户端设置。", "Native {client} rule set · The reference points to the original rule file. Merge the snippet into your current client configuration.", { client: clientName(resource) })
+    : resource.catalogSource === "yfamily"
+      ? tr("{client} {type} · 使用前请阅读原作者说明并配置所需参数。", "{client} {type} · Read the author's instructions and configure any required parameters.", { client: clientName(resource), type: typeName(resource) })
     : isRule
     ? tr("引用直接指向上游。策略或策略组名称需与 Surge 当前配置一致。", "References point to the original source. Use a policy or group that exists in your current Surge configuration.")
     : resource.sourceUrl
@@ -1186,7 +1252,9 @@ function openResource(id, preserveState = false) {
       <p>这是本地示例模块，可按你的网络环境修改配置。</p>
       <p class="source-line">格式参考
       <a href="https://manual.nssurge.com/profile/module.html" target="_blank" rel="noopener noreferrer">Surge 模块文档 ↗</a></p>`;
-  if (siteI18n.locale === "en") {
+  if (resource.catalogSource === "yfamily") {
+    document.getElementById("detail-instructions-panel").innerHTML = yfamilyResourceInstructions(resource);
+  } else if (siteI18n.locale === "en") {
     document.getElementById("detail-instructions-panel").innerHTML = englishResourceInstructions(resource, view);
   }
   setDetailTab(preserveState ? selectedDetailTab : "code", !preserveState);
@@ -1480,6 +1548,13 @@ async function primeBundledCatalogs() {
       additionalCatalogModes[clientId] = "snapshot";
       showCatalog();
     }),
+    ...yfamilyClientIds.map((clientId) => async () => {
+      const snapshot = await yfamilyFetchSnapshot();
+      if (!canSeed(yfamilyCatalogModes[clientId])) return;
+      yfamilyResources[clientId] = createYfamilyResources(snapshot.clients[clientId], clientId);
+      yfamilyCatalogModes[clientId] = "snapshot";
+      showCatalog();
+    }),
     async () => {
       const modules = await fetchModuleResources("data/modules-source.json");
       if (!canSeed(moduleCatalogMode)) return;
@@ -1507,6 +1582,7 @@ const upstreamRefreshSources = [
   loadEgernCatalog,
   loadMihomoCatalog,
   ...additionalProxyClientIds.map((clientId) => () => loadAdditionalProxyCatalog(clientId)),
+  ...yfamilyClientIds.map((clientId) => () => loadYfamilyCatalog(clientId)),
   loadEgernHub,
   loadModules,
 ]
