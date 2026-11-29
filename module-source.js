@@ -16,6 +16,7 @@ const moduleCategoryMap = new Map([
 ]);
 
 const moduleCategoryStyles = {
+  ...ResourceMetadata.styles,
   privacy: { icon: "shield", background: "#f7efe5", color: "#FF9500" },
   purify: { icon: "sparkles", background: "#edf3e6", color: "#34C759" },
   unlock: { icon: "lock", background: "#f4ede5", color: "#FF9500" },
@@ -28,6 +29,7 @@ const moduleCategoryStyles = {
 };
 
 function validateModuleCatalog(entries) {
+  globalThis.CatalogPolicy?.assertCatalogCount("surge-modules", entries?.length);
   if (!Array.isArray(entries) || entries.length === 0) {
     throw new Error("模块目录为空或格式不正确。");
   }
@@ -67,8 +69,9 @@ function createModuleResources(entries) {
   );
   return entries
     .map((entry) => {
-      const mappedCategory =
-        moduleCategoryMap.get(entry.category?.slug) || "other";
+      const classification = ResourceMetadata.classify(entry);
+      const sourceCategory = moduleCategoryMap.get(entry.category?.slug);
+      const mappedCategory = sourceCategory || classification.category;
       const category = availableCategories.has(mappedCategory)
         ? mappedCategory
         : "other";
@@ -86,11 +89,14 @@ function createModuleResources(entries) {
         name: entry.name,
         type: "module",
         category,
+        categorySource: sourceCategory ? "catalog" : classification.source,
+        categoryEvidence: sourceCategory ? (entry.category?.name || entry.category?.slug) : classification.evidence,
+        descriptionSource: entry.description?.trim() ? "catalog" : "name",
         ...moduleCategoryStyles[category],
         description:
           typeof entry.description === "string" && entry.description.trim()
             ? entry.description
-            : "暂无模块描述。",
+            : ResourceMetadata.fallbackDescription({ name: entry.name, type: "module" }),
         tags: tags.slice(0, 3),
         filename: `${entry.slug}.sgmodule`,
         sourceUrl: entry.rawUrl,

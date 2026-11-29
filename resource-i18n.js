@@ -15,6 +15,10 @@
     purify: ["应用净化", "App cleanup"],
     unlock: ["应用解锁", "App unlocking"],
     translation: ["字幕翻译", "Subtitle translation"],
+    productivity: ["效率工具", "Productivity"],
+    education: ["学习教育", "Education"],
+    lifestyle: ["生活服务", "Lifestyle"],
+    finance: ["金融服务", "Finance"],
     other: ["其他资源", "Other resources"],
   };
 
@@ -195,6 +199,9 @@
       ].filter(Boolean).join("\n\n");
     }
 
+    if (resource.descriptionSource === "name" && typeof ResourceMetadata !== "undefined") {
+      result.description = ResourceMetadata.fallbackDescription(resource, locale);
+    }
     result.description = label(result.description);
     if (Array.isArray(resource.tags)) result.tags = resource.tags.map(label);
     if (typeof resource.sourceName === "string") result.sourceName = label(resource.sourceName);

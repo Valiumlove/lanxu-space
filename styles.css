@@ -2656,3 +2656,65 @@ html[lang="en"] .hero-description {
     gap: 6px;
   }
 }
+
+/* Resource facts stay readable, including long author and MITM values. */
+.resource-metadata {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--grouped);
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.resource-metadata dl { margin: 0; }
+.resource-metadata .metadata-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 5px;
+}
+.resource-metadata dt { color: var(--secondary); }
+.resource-metadata dd { margin: 0; white-space: pre-line; }
+.dialog-actions { flex-wrap: wrap; }
+.dialog-actions .button { min-height: 44px; }
+
+/* Keep client choice, search and the first resources close on small screens. */
+@media(max-width:720px) {
+  .site-header { height: 64px; }
+  .hero { padding-top: 10px; padding-bottom: 22px; }
+  .hero-copy { padding: 0; }
+  .hero .eyebrow, .hero-actions, .hero-note { display: none; }
+  .hero h1 { font-size: clamp(29px, 6.8vw, 40px); line-height: 1.22; letter-spacing: -1px; }
+  .hero-description, html[lang="en"] .hero-description { margin-top: 10px; font-size: 12px; line-height: 1.6; }
+  .client-switch { margin-top: 14px; padding: 4px; border-radius: 22px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .client-switch button { min-height: 56px; padding: 7px 2px; font-size: 10px; flex-direction: column; gap: 4px; white-space: normal; }
+  .client-switch .new-badge { display: none; }
+  .section-heading { margin-bottom: 14px; }
+  .section-eyebrow { display: none; }
+  .section-heading h2 { font-size: 21px; }
+  .resource-toolbar { gap: 10px; margin-bottom: 12px; }
+  .search-box { order: -1; min-height: 46px; }
+  .resource-tab { min-height: 44px; }
+  .category-button { min-height: 44px; padding-block: 10px; }
+  .collection-layout { gap: 10px; }
+  .results-bar { margin-bottom: 10px; }
+  .resource-grid { gap: 12px; }
+  .resource-card { border-radius: 22px; }
+  .card-body { padding: 16px 18px 14px; }
+  .card-top { margin-bottom: 9px; }
+  .card-description { margin-top: 6px; min-height: 0; line-height: 1.65; }
+  .card-tags { margin-top: 9px; }
+  .card-tag { padding: 3px 6px; }
+  .card-provenance { margin-top: 8px; }
+  .card-footer { padding: 7px 14px; }
+  .preview-button, .copy-button, .card-import-button, .favorite-button { min-height: 44px; }
+  .favorite-button { min-width: 44px; }
+  .guide-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .resource-metadata { padding: 10px 12px; }
+  .resource-metadata .metadata-row { grid-template-columns: 64px minmax(0, 1fr); gap: 8px; }
+}
+@media(min-width:480px) and (max-width:720px) {
+  .client-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+}

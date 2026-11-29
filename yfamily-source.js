@@ -50,6 +50,7 @@ function yfamilyResourceUrl(value, clientId) {
 }
 
 function validateYfamilyClientCatalog(entries, clientId) {
+  globalThis.CatalogPolicy?.assertCatalogCount(`yfamily-${clientId}`, entries?.length);
   const source = yfamilyClientSource(clientId);
   if (!Array.isArray(entries) || !entries.length) {
     throw new Error(`${source.name} yfamily 目录为空或格式不正确。`);
@@ -129,17 +130,11 @@ function parseYfamilyCatalog(html, clientId) {
 }
 
 function yfamilyCategory(entry) {
-  const text = `${entry.name} ${entry.description || ""}`;
-  if (/去广告|屏蔽|adblock|adguard|1blocker/i.test(text)) return "privacy";
-  if (/字幕|翻译/i.test(text)) return "translation";
-  if (/解锁|会员|\bVIP\b|\bPro\b/i.test(text)) return "unlock";
-  if (/音乐|电影|电视|视频|bili|spotify|netflix|soundcloud|billboard/i.test(text)) return "media";
-  if (/boxjs|sub.?store|抓包|脚本/i.test(text)) return "development";
-  if (/代理|节点|网络|网速|搜索|bingai/i.test(text)) return "network";
-  return "other";
+  return ResourceMetadata.classify(entry).category;
 }
 
 const yfamilyCategoryStyles = Object.freeze({
+  ...ResourceMetadata.styles,
   privacy: { icon: "shield", background: "#f7efe5", color: "#FF9500" },
   translation: { icon: "message", background: "#f1eef7", color: "#AF52DE" },
   unlock: { icon: "lock", background: "#f4ede5", color: "#FF9500" },
@@ -154,7 +149,8 @@ function createYfamilyResources(entries, clientId) {
   const source = yfamilyClientSource(clientId);
   return entries.map((entry) => {
     const filename = new URL(entry.sourceUrl).pathname.split("/").pop();
-    const category = yfamilyCategory(entry);
+    const classification = ResourceMetadata.classify(entry);
+    const category = classification.category;
     return {
       id: `yfamily:${clientId}:${filename}`,
       client: clientId,
@@ -162,8 +158,11 @@ function createYfamilyResources(entries, clientId) {
       name: entry.name,
       type: "module",
       category,
+      categorySource: classification.source,
+      categoryEvidence: classification.evidence,
+      descriptionSource: entry.description?.trim() ? "catalog" : "name",
       ...yfamilyCategoryStyles[category],
-      description: entry.description?.trim() || `${source.name} 原生${source.label}，由 yfamily 收录。`,
+      description: entry.description?.trim() || ResourceMetadata.fallbackDescription({ name: entry.name, type: "module" }),
       tags: [source.name, source.label, "yfamily"],
       filename,
       sourceUrl: entry.sourceUrl,
@@ -180,7 +179,7 @@ function createYfamilyResources(entries, clientId) {
   });
 }
 
-let yfamilyCatalogCache = null;
+const yfamilyCatalogCaches = new Map();
 const yfamilyLiveCatalogCaches = new Map();
 
 async function yfamilyFetch(url, type) {
@@ -197,18 +196,28 @@ async function yfamilyFetch(url, type) {
   }
 }
 
-async function yfamilyFetchSnapshot() {
+async function yfamilyFetchSnapshot(clientId) {
+  yfamilyClientSource(clientId);
   const cacheLifetime = 24 * 60 * 60 * 1000;
-  if (!yfamilyCatalogCache || yfamilyCatalogCache.expiresAt <= Date.now()) {
-    const cache = { expiresAt: Date.now() + cacheLifetime, promise: null };
-    cache.promise = yfamilyFetch(YFAMILY_SOURCE.snapshotUrl, "json")
-      .then(validateYfamilyCatalog).catch((error) => {
-      if (yfamilyCatalogCache === cache) yfamilyCatalogCache = null;
-      throw new Error(`yfamily 目录快照加载失败，请稍后重试。${error instanceof Error ? ` ${error.message}` : ""}`);
-    });
-    yfamilyCatalogCache = cache;
+  let cache = yfamilyCatalogCaches.get(clientId);
+  if (!cache || cache.expiresAt <= Date.now()) {
+    cache = { expiresAt: Date.now() + cacheLifetime, promise: null };
+    const pendingCache = cache;
+    cache.promise = yfamilyFetch(`data/yfamily-${clientId}.json`, "json")
+      .then((catalog) => {
+        if (!catalog || catalog.source !== YFAMILY_SOURCE.siteUrl || catalog.client !== clientId ||
+            typeof catalog.updated !== "string" || !Number.isFinite(Date.parse(catalog.updated))) {
+          throw new Error("yfamily 客户端目录快照格式不正确。");
+        }
+        validateYfamilyClientCatalog(catalog.resources, clientId);
+        return catalog;
+      }).catch((error) => {
+        if (yfamilyCatalogCaches.get(clientId) === pendingCache) yfamilyCatalogCaches.delete(clientId);
+        throw new Error(`yfamily 目录快照加载失败，请稍后重试。${error instanceof Error ? ` ${error.message}` : ""}`);
+      });
+    yfamilyCatalogCaches.set(clientId, cache);
   }
-  return yfamilyCatalogCache.promise;
+  return cache.promise;
 }
 
 async function fetchYfamilyCatalog(clientId) {
@@ -227,7 +236,7 @@ async function fetchYfamilyCatalog(clientId) {
   try {
     return { resources: createYfamilyResources(await liveCache.promise, clientId), mode: "live" };
   } catch {
-    const catalog = await yfamilyFetchSnapshot();
-    return { resources: createYfamilyResources(catalog.clients[clientId], clientId), mode: "snapshot" };
+    const catalog = await yfamilyFetchSnapshot(clientId);
+    return { resources: createYfamilyResources(catalog.resources, clientId), mode: "snapshot" };
   }
 }

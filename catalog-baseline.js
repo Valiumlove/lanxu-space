@@ -1,0 +1,2 @@
+// Generated from the published snapshots; no catalog download is needed to reject a truncated live response.
+globalThis.CatalogPublishedCounts = Object.freeze({"surge-rules":1185,"egern-rules":1185,"mihomo-rules":1186,"loon-rules":1186,"quantumultx-rules":1186,"shadowrocket-rules":1186,"singbox-rules":1186,"stash-rules":1186,"surge-modules":1528,"egern-modules":1398,"egern-widgets":64,"yfamily-shadowrocket":455,"yfamily-quantumultx":434,"yfamily-stash":459});

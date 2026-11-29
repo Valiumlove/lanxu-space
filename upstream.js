@@ -79,6 +79,7 @@ const proxyRuleClientNames = Object.freeze({
 });
 
 function validateProxyRuleIndex(index, clientId) {
+  globalThis.CatalogPolicy?.assertCatalogCount(`${clientId}-rules`, index?.rules?.length);
   const source = PROXY_RULE_UPSTREAMS[clientId];
   if (!source || !index || index.client !== source.client || !Array.isArray(index.rules) || !index.rules.length) {
     throw new Error(`${source?.client || "客户端"} 规则索引格式不正确。`);
@@ -216,10 +217,15 @@ const categories = [
   { id: "purify", name: "应用净化", icon: "sparkles" },
   { id: "unlock", name: "应用解锁", icon: "lock" },
   { id: "translation", name: "字幕翻译", icon: "message" },
+  { id: "productivity", name: "效率工具", icon: "sliders" },
+  { id: "education", name: "学习教育", icon: "book" },
+  { id: "lifestyle", name: "生活服务", icon: "calendar" },
+  { id: "finance", name: "金融服务", icon: "currency" },
   { id: "other", name: "其他资源", icon: "layers" },
 ];
 
 const ruleCategoryStyles = {
+  ...ResourceMetadata.styles,
   network: { background: "#edf3e8", color: "#007AFF" },
   system: { background: "#eff1ed", color: "#8E8E93" },
   development: { background: "#edf0f7", color: "#007AFF" },
@@ -247,6 +253,7 @@ const recommendedRuleNames = [
 ];
 
 function validateSurgeIndex(index) {
+  globalThis.CatalogPolicy?.assertCatalogCount("surge-rules", index?.rules?.length);
   if (!index || index.client !== "Surge" || !Array.isArray(index.rules)) {
     throw new Error("Surge 规则索引格式不正确。");
   }
@@ -300,39 +307,21 @@ async function fetchCatalog() {
 }
 
 function classifyRuleResource(entry) {
-  const text = `${entry.name} ${entry.chinese_name || ""}`;
-  const groups = [
-    ["privacy", /Advertising|Privacy|Tracking|AdGuard|广告|隐私|追踪|拦截/i],
-    [
-      "ai",
-      /OpenAI|Anthropic|ChatGPT|Claude|Gemini|Copilot|人工智能|智能助手|AI[ -]?编程|(?:^|[\s_-])AI(?:$|[\s_-])/i,
-    ],
-    [
-      "games",
-      /游戏|电竞|Games|Gaming|Steam|Xbox|PlayStation|Nintendo|Blizzard/i,
-    ],
-    [
-      "communication",
-      /通讯|通信|聊天|社交|微博|邮箱|邮件|Telegram|WhatsApp|WeChat|Discord|Slack|Twitter|Facebook|Instagram/i,
-    ],
-    [
-      "media",
-      /媒体|影音|视频|影视|直播|音乐|流媒体|电台|电视|新闻|阅读|书籍|Netflix|YouTube|Spotify|Hulu|Disney|Twitch|TikTok|Music|Video/i,
-    ],
-    [
-      "development",
-      /开发|编程|代码|开源|软件仓库|镜像|云计算|云服务|GitHub|GitLab|StackOverflow|Docker|Python|JetBrains|Atlassian/i,
-    ],
-    [
-      "network",
-      /网络|局域网|运营商|路由|测速|(?:^|[\s_-])(?:Lan|DNS|CDN|VPN|IP)(?:$|[\s_-])/i,
-    ],
-    [
-      "system",
-      /Apple|iCloud|Microsoft|Windows|Office|OneDrive|Android|系统|固件|驱动|证书/i,
-    ],
-  ];
-  return groups.find(([, pattern]) => pattern.test(text))?.[0] || "other";
+  return ResourceMetadata.classify(entry).category;
+}
+
+function ruleResourceMetadata(entry) {
+  const classification = ResourceMetadata.classify(entry);
+  return {
+    categorySource: classification.source,
+    categoryEvidence: classification.evidence,
+    descriptionSource: "index",
+    author: "Valiumlove",
+    authorRole: "maintainer",
+    sourceName: "MultiClientProxyCore",
+    ruleTypes: Array.isArray(entry.types) ? entry.types.filter((type) => typeof type === "string") : [],
+    mitmKnown: false,
+  };
 }
 
 function createProxyRuleReference(resource, policy = "{policy}") {
@@ -405,6 +394,7 @@ function createProxyRuleResources(index, clientId) {
       client: clientId,
       name: entry.name,
       type: "rule",
+      ...ruleResourceMetadata(entry),
       category,
       icon: commonIcons.get(entry.name) || categoryInfo.icon,
       description: `${displayName}相关的 ${clientName} 原生规则集。`,
@@ -477,6 +467,7 @@ function createRuleResources(index) {
         id: `surge:${entry.name}`,
         name: entry.name,
         type: "rule",
+        ...ruleResourceMetadata(entry),
         category,
         icon: commonIcons.get(entry.name) || categoryInfo.icon,
         description: `${displayName}相关的 Surge 规则集。`,
@@ -516,6 +507,7 @@ function createRuleResources(index) {
 }
 
 function validateEgernIndex(index) {
+  globalThis.CatalogPolicy?.assertCatalogCount("egern-rules", index?.rules?.length);
   if (!index || index.client !== "Egern" || !Array.isArray(index.rules)) {
     throw new Error("Egern 规则索引格式不正确。");
   }
@@ -594,6 +586,7 @@ function createEgernRuleResources(index) {
         client: "egern",
         name: entry.name,
         type: "rule",
+        ...ruleResourceMetadata(entry),
         category,
         icon: commonIcons.get(entry.name) || categoryInfo.icon,
         description: `${displayName}相关的 Egern 原生规则集。`,
@@ -631,6 +624,7 @@ function createEgernRuleResources(index) {
 }
 
 function validateMihomoIndex(index) {
+  globalThis.CatalogPolicy?.assertCatalogCount("mihomo-rules", index?.rules?.length);
   if (!index || index.client !== "Mihomo" || !Array.isArray(index.rules) || !index.rules.length) {
     throw new Error("Mihomo 规则索引格式不正确。");
   }
@@ -732,6 +726,7 @@ function createMihomoRuleResources(index) {
         client: "mihomo",
         name: entry.name,
         type: "rule",
+        ...ruleResourceMetadata(entry),
         category,
         icon: commonIcons.get(entry.name) || categoryInfo.icon,
         description: `${displayName}相关的 Mihomo 规则集，适用于使用 Mihomo 内核的客户端。`,
@@ -783,6 +778,8 @@ function validateEgernHubCatalog(catalog) {
         ["egern", "derived"].includes(entry.format)),
   );
   if (!resources.length) throw new Error("Egern Hub 目录未找到模块或小组件。");
+  globalThis.CatalogPolicy?.assertCatalogCount("egern-modules", resources.filter((entry) => entry.kind === "modules").length);
+  globalThis.CatalogPolicy?.assertCatalogCount("egern-widgets", resources.filter((entry) => entry.kind === "widgets").length);
   for (const entry of resources) {
     if (
       typeof entry.id !== "string" ||
@@ -806,11 +803,8 @@ function mapEgernHubResources(catalog) {
     "telegram-inline": "频道收录",
   };
   return entries.map((entry) => {
-    const categoryInput = {
-      name: `${entry.category || ""} ${entry.name}`,
-      chinese_name: entry.description || "",
-    };
-    const category = classifyRuleResource(categoryInput);
+    const classification = ResourceMetadata.classify(entry);
+    const category = classification.category;
     const categoryInfo = categories.find((item) => item.id === category);
     const style = ruleCategoryStyles[category] || {
       background: "#e8f3ff",
@@ -845,11 +839,14 @@ function mapEgernHubResources(catalog) {
       name: entry.name,
       type,
       category,
+      categorySource: classification.source,
+      categoryEvidence: classification.evidence,
+      descriptionSource: entry.description?.trim() ? "catalog" : "name",
       icon: type === "widget" ? "grid" : categoryInfo.icon,
       thumbnailUrl: encodedIcon
         ? new URL(encodedIcon, EGERN_HUB_UPSTREAM.homeUrl).href
         : "",
-      description: entry.description || `${entry.name} 的 Egern YAML ${type === "widget" ? "小组件" : "模块"}。`,
+      description: entry.description?.trim() || ResourceMetadata.fallbackDescription({ name: entry.name, type }),
       tags,
       ...style,
       filename: entry.file.split("/").pop(),
@@ -866,15 +863,17 @@ function mapEgernHubResources(catalog) {
             EGERN_HUB_UPSTREAM.homeUrl,
           ).href
         : "",
-      author: entry.author || entry.source || "Egern Hub",
+      author: typeof entry.author === "string" ? entry.author.trim() : "",
       sourceName: entry.source_label || entry.source || "Egern Hub",
       updatedAt:
         typeof entry.updated_at === "string" &&
         Number.isFinite(Date.parse(entry.updated_at))
           ? entry.updated_at
           : "",
-      version: entry.license || "",
+      version: "",
+      license: entry.license || "",
       mitm: entry.mitm === true,
+      mitmKnown: typeof entry.mitm === "boolean",
       warnings,
       featured: false,
       installUrl:

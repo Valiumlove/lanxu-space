@@ -121,6 +121,63 @@ const state = {
   sort: "recommended",
   page: 1,
 };
+const defaultViewState = { ...state };
+const clientIds = ["surge", "egern", "mihomo", ...additionalProxyClientIds];
+const visitedClients = new Set();
+const clientInitialLoads = new Map();
+const clientInitialLoading = new Set();
+let pendingResourceId = null;
+let missingResourceNotified = false;
+let restoringUrl = false;
+
+function readViewUrl() {
+  const params = new URLSearchParams(location.search);
+  const resourceId = params.get("resource");
+  const inferredClient = resourceId?.startsWith("yfamily:") ? resourceId.split(":")[1]
+    : resourceId?.startsWith("egern-hub:") ? "egern" : resourceId?.split(":")[0];
+  const client = params.get("client") || inferredClient;
+  const page = Number(params.get("page"));
+  Object.assign(state, defaultViewState, {
+    client: clientIds.includes(client) ? client : "surge",
+    type: ["all", "rule", "module", "widget"].includes(params.get("type")) ? params.get("type") : "all",
+    category: categories.some((category) => category.id === params.get("category")) ? params.get("category") : "all",
+    query: params.get("q") || "",
+    sort: ["recommended", "name", "type", "latest"].includes(params.get("sort")) ? params.get("sort") : "recommended",
+    savedOnly: params.get("saved") === "1",
+    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
+  });
+  pendingResourceId = resourceId && resourceId.length <= 2048 ? resourceId : null;
+  missingResourceNotified = false;
+}
+
+function viewUrl(resourceId = resourceDialog.open ? selectedResource?.id : pendingResourceId) {
+  const url = new URL(location.href);
+  for (const key of ["client", "type", "category", "q", "sort", "saved", "page", "resource"]) url.searchParams.delete(key);
+  url.searchParams.set("client", state.client);
+  if (state.type !== "all") url.searchParams.set("type", state.type);
+  if (state.category !== "all") url.searchParams.set("category", state.category);
+  if (state.query) url.searchParams.set("q", state.query);
+  if (state.sort !== "recommended") url.searchParams.set("sort", state.sort);
+  if (state.savedOnly) url.searchParams.set("saved", "1");
+  if (state.page > 1) url.searchParams.set("page", state.page);
+  if (resourceId) url.searchParams.set("resource", resourceId);
+  return url;
+}
+
+function writeViewUrl(mode = "push", resourceId) {
+  if (restoringUrl) return;
+  const url = viewUrl(resourceId);
+  if (url.href === location.href) return;
+  history[mode === "replace" ? "replaceState" : "pushState"]({ lanxu: true }, "", url.href);
+}
+
+function commitViewChange(mode = "push") {
+  // An explicit list action cancels any still-pending deep-link lookup.
+  pendingResourceId = null;
+  missingResourceNotified = false;
+  renderResources();
+  writeViewUrl(mode);
+}
 const legacyFavorites = {
   apple: "surge:Apple",
   github: "surge:GitHub",
@@ -337,6 +394,7 @@ function renderCategories() {
           (category.id === "all" || resource.category === category.id) &&
           (state.type === "all" || resource.type === state.type),
       ).length;
+      if (!count && category.id !== "all" && category.id !== state.category) return "";
       return `<button class="category-button ${state.category === category.id && !state.savedOnly ? "active" : ""}" data-category="${category.id}" aria-pressed="${state.category === category.id && !state.savedOnly}">
       <span class="category-glyph" aria-hidden="true">${icon(category.icon)}</span><span>${escapeHtml(localizedCategoryName(category))}</span><span class="category-count">${formatNumber(count)}</span>
     </button>`;
@@ -396,13 +454,13 @@ function renderResources() {
     state.page = 1;
   }
   const query = state.query.trim().toLocaleLowerCase();
-  const refreshing = state.client === "egern"
+  const refreshing = clientInitialLoading.has(state.client) || (state.client === "egern"
     ? egernCatalogLoading || egernHubLoading
     : state.client === "mihomo"
       ? mihomoCatalogLoading
       : state.client === "surge"
         ? catalogLoading || moduleCatalogLoading
-        : additionalCatalogLoading[state.client] || yfamilyCatalogLoading[state.client];
+        : additionalCatalogLoading[state.client] || yfamilyCatalogLoading[state.client]);
   const loading = refreshing && !resources.some((resource) => matchesClient(resource) &&
     (state.type === "all" || resource.type === state.type));
   const visible = resources.filter(
@@ -422,8 +480,10 @@ function renderResources() {
       (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     );
   const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
-  state.page = Math.min(state.page, pageCount);
-  const offset = (state.page - 1) * PAGE_SIZE;
+  // A partial snapshot must not erase a page restored from a shared URL.
+  if (!refreshing) state.page = Math.min(state.page, pageCount);
+  const displayPage = Math.min(state.page, pageCount);
+  const offset = (displayPage - 1) * PAGE_SIZE;
   siteMotion.release(resourceGrid);
   resourceGrid.innerHTML = visible
     .slice(offset, offset + PAGE_SIZE)
@@ -464,7 +524,7 @@ function renderResources() {
     !query;
   document.getElementById("pagination").hidden = pageCount <= 1;
   document.getElementById("page-summary").textContent =
-    tr("第 {page} / {total} 页", "Page {page} / {total}", { page: state.page, total: pageCount });
+    tr("第 {page} / {total} 页", "Page {page} / {total}", { page: displayPage, total: pageCount });
   document.getElementById("previous-page").disabled = state.page <= 1;
   document.getElementById("next-page").disabled = state.page >= pageCount;
   document.querySelectorAll("[data-type]").forEach((button) => {
@@ -565,6 +625,14 @@ function rebuildResources() {
     ...moduleExamples,
   ];
   renderResources();
+  resolveResourceUrl();
+}
+
+function assertReplacementCount(key, count, previous = 0) {
+  // The tiny published baseline protects even when live JSON beats its
+  // bundled snapshot to the browser; the loaded count also guards later syncs.
+  const baseline = Math.max(previous, globalThis.CatalogPublishedCounts?.[key] || 0);
+  globalThis.CatalogPolicy?.assertCatalogCount(key, count, baseline || undefined);
 }
 
 async function loadCatalog() {
@@ -578,6 +646,7 @@ async function loadCatalog() {
   try {
     const { index, mode } = await fetchCatalog();
     if (mode === "live" || catalogMode !== "live") {
+      assertReplacementCount("surge-rules", index.rules.length, ruleResources.length);
       ruleResources = createRuleResources(index);
       catalogMode = mode;
     }
@@ -607,6 +676,7 @@ async function loadAdditionalProxyCatalog(clientId) {
   try {
     const { index, mode } = await fetchProxyRuleCatalog(clientId);
     if (mode === "live" || additionalCatalogModes[clientId] !== "live") {
+      assertReplacementCount(`${clientId}-rules`, index.rules.length, additionalRuleResources[clientId].length);
       additionalRuleResources[clientId] = createProxyRuleResources(index, clientId);
       additionalCatalogModes[clientId] = mode;
     }
@@ -629,6 +699,7 @@ async function loadYfamilyCatalog(clientId) {
     // its validated native links here so every browser can read the catalog.
     const { resources: entries, mode } = await fetchYfamilyCatalog(clientId);
     if (mode === "live" || yfamilyCatalogModes[clientId] !== "live") {
+      assertReplacementCount(`yfamily-${clientId}`, entries.length, yfamilyResources[clientId].length);
       yfamilyResources[clientId] = entries;
       yfamilyCatalogModes[clientId] = mode;
     }
@@ -653,6 +724,7 @@ async function loadMihomoCatalog() {
   try {
     const { index, mode } = await fetchMihomoCatalog();
     if (mode === "live" || mihomoCatalogMode !== "live") {
+      assertReplacementCount("mihomo-rules", index.rules.length, mihomoRuleResources.length);
       mihomoRuleResources = createMihomoRuleResources(index);
       mihomoCatalogMode = mode;
     }
@@ -684,6 +756,7 @@ async function loadEgernCatalog() {
   try {
     const { index, mode } = await fetchEgernCatalog();
     if (mode === "live" || egernCatalogMode !== "live") {
+      assertReplacementCount("egern-rules", index.rules.length, egernRuleResources.length);
       egernRuleResources = createEgernRuleResources(index);
       egernCatalogMode = mode;
     }
@@ -721,6 +794,10 @@ async function loadEgernHub() {
     const { resources: hubResources, mode, updatedAt } =
       await fetchEgernHubCollection();
     if (mode === "live" || egernHubMode !== "live") {
+      for (const [type, key] of [["module", "egern-modules"], ["widget", "egern-widgets"]]) {
+        assertReplacementCount(key, hubResources.filter((item) => item.type === type).length,
+          egernHubResources.filter((item) => item.type === type).length);
+      }
       egernHubResources = hubResources;
       egernHubMode = mode;
       egernHubUpdatedAt = updatedAt;
@@ -747,6 +824,7 @@ async function loadModules() {
   try {
     const { modules, mode } = await fetchModuleCatalog();
     if (mode === "live" || moduleCatalogMode !== "live") {
+      assertReplacementCount("surge-modules", modules.length, importedModules.length);
       importedModules = modules;
       moduleCatalogMode = mode;
     }
@@ -767,7 +845,7 @@ async function loadModules() {
   }
 }
 
-function resetFilters() {
+function resetFilters(commit = true) {
   Object.assign(state, {
     type: "all",
     category: "all",
@@ -776,7 +854,7 @@ function resetFilters() {
     page: 1,
   });
   searchInput.value = "";
-  renderResources();
+  if (commit) commitViewChange();
 }
 
 function toast(message) {
@@ -930,7 +1008,10 @@ function prefetchResourceContent(resource, opened = false) {
   if (!opened && (document.hidden || navigator.connection?.saveData ||
       pendingContentPrefetches.size >= 2)) return;
   pendingContentPrefetches.add(resource.sourceUrl);
-  void fetchResourceContent(resource).catch(() => {
+  void fetchResourceContent(resource).then((content) => {
+    if (resourceDialog.open && selectedResource?.id === resource.id)
+      renderResourceMetadata(resource, content);
+  }).catch(() => {
     // Intent prefetching is optional; the content tab retains its normal retry.
   }).finally(() => pendingContentPrefetches.delete(resource.sourceUrl));
 }
@@ -970,6 +1051,13 @@ function updateRawPreviewLabels() {
   }
 }
 
+function renderResourceMetadata(resource, content) {
+  const metadata = document.getElementById("resource-metadata");
+  if (!metadata || typeof ResourceMetadata === "undefined") return;
+  metadata.innerHTML = ResourceMetadata.detailRows(resourceI18n(resource), content, siteI18n.locale)
+    .map((row) => `<div class="metadata-row"><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd></div>`).join("");
+}
+
 async function loadRawPreview(resource) {
   const request = ++rawPreviewRequest;
   const status = document.getElementById("raw-status");
@@ -984,6 +1072,7 @@ async function loadRawPreview(resource) {
     const content = await fetchResourceContent(resource);
     if (request !== rawPreviewRequest || selectedResource?.id !== resource.id || !resourceDialog.open) return;
     selectedRawContent = content;
+    renderResourceMetadata(resource, content);
     const lines = content.split(/\r?\n/, 201);
     rawCode.textContent = lines.slice(0, 200).join("\n");
     updateRawPreviewLabels();
@@ -1095,10 +1184,11 @@ function englishResourceInstructions(resource, view) {
       <p class="source-line"><a href="https://manual.nssurge.com/profile/module.html" target="_blank" rel="noopener noreferrer">Surge module documentation ↗</a></p>`;
 }
 
-function openResource(id, preserveState = false) {
+function openResource(id, preserveState = false, historyMode = "push") {
   selectedResource = resources.find((resource) => resource.id === id);
   if (!selectedResource) return;
   const resource = selectedResource;
+  pendingResourceId = null;
   const view = resourceI18n(resource);
   const isRule = resource.type === "rule";
   const egern = resourceClient(resource) === "egern";
@@ -1118,6 +1208,7 @@ function openResource(id, preserveState = false) {
   document.getElementById("dialog-title").textContent = view.name;
   document.getElementById("dialog-description").textContent =
     view.description;
+  renderResourceMetadata(resource, preserveState ? selectedRawContent : undefined);
   const typeLabel = document.getElementById("dialog-type");
   typeLabel.className = `type-label ${resource.type}`;
   typeLabel.textContent = `${clientName(resource).toUpperCase()} · ${typeName(resource)}`;
@@ -1264,6 +1355,25 @@ function openResource(id, preserveState = false) {
     siteMotion.revealDialog(resourceDialog);
   }
   if (!preserveState) prefetchResourceContent(resource, true);
+  let shareButton = document.getElementById("share-resource");
+  if (!shareButton) {
+    shareButton = document.createElement("button");
+    shareButton.id = "share-resource";
+    shareButton.className = "button button-outline";
+    shareButton.type = "button";
+    document.querySelector("#resource-dialog .dialog-actions").prepend(shareButton);
+    shareButton.addEventListener("click", async () => {
+      if (!selectedResource) return;
+      try {
+        await writeClipboard(viewUrl(selectedResource.id).href);
+        toast(tr("资源分享链接已复制", "Resource share link copied"));
+      } catch {
+        toast(tr("复制失败，可从地址栏复制分享链接", "Copy failed. Copy the share link from the address bar."));
+      }
+    });
+  }
+  shareButton.innerHTML = `${icon("link")} ${tr("分享资源", "Share resource")}`;
+  if (!preserveState) writeViewUrl(historyMode, resource.id);
 }
 
 async function downloadResource() {
@@ -1328,25 +1438,27 @@ document.addEventListener("click", (event) => {
       savedOnly: false,
       page: 1,
     });
-    renderResources();
+    commitViewChange();
   }
   const typeButton = event.target.closest("[data-type]");
   if (typeButton && supportsResourceType(typeButton.dataset.type)) {
     state.type = typeButton.dataset.type;
     state.page = 1;
-    renderResources();
+    commitViewChange();
   }
   const clientButton = event.target.closest("[data-client]");
   if (clientButton) {
     state.client = clientButton.dataset.client;
+    pendingResourceId = null;
+    void ensureClientCatalogs(state.client);
     resetFilters();
   }
   const navButton = event.target.closest("[data-nav]");
   if (navButton && (navButton.dataset.nav === "saved" || supportsResourceType(navButton.dataset.nav))) {
-    resetFilters();
+    resetFilters(false);
     if (navButton.dataset.nav === "saved") state.savedOnly = true;
     else state.type = navButton.dataset.nav;
-    renderResources();
+    commitViewChange();
     siteMotion.scrollTo(document.getElementById("explore"));
   }
   if (event.target.closest("[data-guide]")) {
@@ -1362,18 +1474,18 @@ document.addEventListener("click", (event) => {
 searchInput.addEventListener("input", () => {
   state.query = searchInput.value;
   state.page = 1;
-  renderResources();
+  commitViewChange("replace");
 });
 document.getElementById("sort-select").addEventListener("change", (event) => {
   state.sort = event.target.value;
   state.page = 1;
-  renderResources();
+  commitViewChange();
 });
 document.getElementById("saved-filter").addEventListener("click", () => {
   state.savedOnly = !state.savedOnly;
   state.category = "all";
   state.page = 1;
-  renderResources();
+  commitViewChange();
 });
 document
   .getElementById("clear-filters")
@@ -1424,7 +1536,7 @@ for (const [id, step] of [
 ]) {
   document.getElementById(id).addEventListener("click", () => {
     state.page += step;
-    renderResources();
+    commitViewChange();
     siteMotion.scrollTo(document.querySelector(".resource-toolbar"));
   });
 }
@@ -1501,14 +1613,9 @@ window.addEventListener("site-language-change", () => {
   clearTimeout(toastTimer);
   document.getElementById("toast").classList.remove("show");
 });
-renderIcons();
-rebuildResources();
-updateThemeButton();
-siteMotion.observe();
-
-// Show bundled catalogs without waiting for remote timeouts. Each source remains
-// independent, and a late local response must never replace a live catalog.
-async function primeBundledCatalogs() {
+// Load only the chosen client's snapshots. A late bundled response never
+// replaces a live response, and independent sources can appear immediately.
+async function primeBundledCatalogs(clientId = state.client) {
   let renderQueued = false;
   const showCatalog = () => {
     if (renderQueued) return;
@@ -1519,7 +1626,8 @@ async function primeBundledCatalogs() {
     });
   };
   const canSeed = (mode) => mode !== "live" && mode !== "snapshot";
-  return Promise.allSettled([
+  const seeds = [];
+  if (clientId === "surge") seeds.push(
     async () => {
       const index = await fetchSurgeIndex("data/surge-index.json");
       if (!canSeed(catalogMode)) return;
@@ -1528,38 +1636,19 @@ async function primeBundledCatalogs() {
       showCatalog();
     },
     async () => {
-      const index = await fetchEgernIndex("data/egern-index.json");
-      if (!canSeed(egernCatalogMode)) return;
-      egernRuleResources = createEgernRuleResources(index);
-      egernCatalogMode = "snapshot";
-      showCatalog();
-    },
-    async () => {
-      const index = await fetchMihomoIndex("data/mihomo-index.json");
-      if (!canSeed(mihomoCatalogMode)) return;
-      mihomoRuleResources = createMihomoRuleResources(index);
-      mihomoCatalogMode = "snapshot";
-      showCatalog();
-    },
-    ...additionalProxyClientIds.map((clientId) => async () => {
-      const index = await fetchProxyRuleIndex(clientId, `data/${clientId}-index.json`);
-      if (!canSeed(additionalCatalogModes[clientId])) return;
-      additionalRuleResources[clientId] = createProxyRuleResources(index, clientId);
-      additionalCatalogModes[clientId] = "snapshot";
-      showCatalog();
-    }),
-    ...yfamilyClientIds.map((clientId) => async () => {
-      const snapshot = await yfamilyFetchSnapshot();
-      if (!canSeed(yfamilyCatalogModes[clientId])) return;
-      yfamilyResources[clientId] = createYfamilyResources(snapshot.clients[clientId], clientId);
-      yfamilyCatalogModes[clientId] = "snapshot";
-      showCatalog();
-    }),
-    async () => {
       const modules = await fetchModuleResources("data/modules-source.json");
       if (!canSeed(moduleCatalogMode)) return;
       importedModules = modules;
       moduleCatalogMode = "snapshot";
+      showCatalog();
+    },
+  );
+  if (clientId === "egern") seeds.push(
+    async () => {
+      const index = await fetchEgernIndex("data/egern-index.json");
+      if (!canSeed(egernCatalogMode)) return;
+      egernRuleResources = createEgernRuleResources(index);
+      egernCatalogMode = "snapshot";
       showCatalog();
     },
     async () => {
@@ -1570,52 +1659,137 @@ async function primeBundledCatalogs() {
       egernHubMode = "snapshot";
       showCatalog();
     },
-  ].map((seed) => seed()));
+  );
+  if (clientId === "mihomo") seeds.push(async () => {
+    const index = await fetchMihomoIndex("data/mihomo-index.json");
+    if (!canSeed(mihomoCatalogMode)) return;
+    mihomoRuleResources = createMihomoRuleResources(index);
+    mihomoCatalogMode = "snapshot";
+    showCatalog();
+  });
+  if (additionalProxyClientIds.includes(clientId)) seeds.push(async () => {
+    const index = await fetchProxyRuleIndex(clientId, `data/${clientId}-index.json`);
+    if (!canSeed(additionalCatalogModes[clientId])) return;
+    additionalRuleResources[clientId] = createProxyRuleResources(index, clientId);
+    additionalCatalogModes[clientId] = "snapshot";
+    showCatalog();
+  });
+  if (yfamilyClientIds.includes(clientId)) seeds.push(async () => {
+    const snapshot = await yfamilyFetchSnapshot(clientId);
+    if (!canSeed(yfamilyCatalogModes[clientId])) return;
+    yfamilyResources[clientId] = createYfamilyResources(snapshot.resources, clientId);
+    yfamilyCatalogModes[clientId] = "snapshot";
+    showCatalog();
+  });
+  return Promise.allSettled(seeds.map((seed) => seed()));
 }
 
-// Every visit checks for updates in the background. Long-lived tabs refresh
-// after 24 hours; sleeping/offline tabs catch up when visible and connected.
 const CATALOG_REFRESH_INTERVAL = 24 * 60 * 60 * 1000;
 const CATALOG_RETRY_INTERVAL = 15 * 60 * 1000;
 const upstreamRefreshSources = [
-  loadCatalog,
-  loadEgernCatalog,
-  loadMihomoCatalog,
-  ...additionalProxyClientIds.map((clientId) => () => loadAdditionalProxyCatalog(clientId)),
-  ...yfamilyClientIds.map((clientId) => () => loadYfamilyCatalog(clientId)),
-  loadEgernHub,
-  loadModules,
-]
-  .map((load) => ({ load, nextRefreshAt: 0 }));
+  { client: "surge", load: loadCatalog },
+  { client: "surge", load: loadModules },
+  { client: "egern", load: loadEgernCatalog },
+  { client: "egern", load: loadEgernHub },
+  { client: "mihomo", load: loadMihomoCatalog },
+  ...additionalProxyClientIds.map((client) => ({ client, load: () => loadAdditionalProxyCatalog(client) })),
+  ...yfamilyClientIds.map((client) => ({ client, load: () => loadYfamilyCatalog(client) })),
+].map((source) => ({ ...source, nextRefreshAt: 0, inFlight: null }));
 let upstreamRefreshInFlight = null;
 
-function refreshUpstreamCatalogs(force = false) {
-  if (upstreamRefreshInFlight) return upstreamRefreshInFlight;
-  if (!force && (document.hidden || navigator.onLine === false))
-    return Promise.resolve([]);
-  const due = upstreamRefreshSources.filter(
-    (source) => force || Date.now() >= source.nextRefreshAt,
-  );
-  if (!due.length) return Promise.resolve([]);
-  upstreamRefreshInFlight = Promise.allSettled(due.map(async (source) => {
-    let live = false;
-    try {
-      live = await source.load();
-      // Content entries expire by age/version; a slower catalog must not evict
-      // another catalog's warm preview or its in-flight request.
-      if (live) resourceContentLoader.clearExpired();
-      return live;
-    } finally {
-      source.nextRefreshAt = Date.now() +
-        (live ? CATALOG_REFRESH_INTERVAL : CATALOG_RETRY_INTERVAL);
-    }
-  })).finally(() => { upstreamRefreshInFlight = null; });
-  return upstreamRefreshInFlight;
+function refreshUpstreamCatalogs(force = false, clientId = null) {
+  if (!force && (document.hidden || navigator.onLine === false)) return Promise.resolve([]);
+  const active = upstreamRefreshSources.filter((source) => visitedClients.has(source.client) &&
+    (!clientId || source.client === clientId));
+  const requests = active.map((source) => {
+    if (source.inFlight) return source.inFlight;
+    if (!force && Date.now() < source.nextRefreshAt) return null;
+    source.inFlight = (async () => {
+      let live = false;
+      try {
+        live = await source.load();
+        if (live) resourceContentLoader.clearExpired();
+        return live;
+      } finally {
+        source.nextRefreshAt = Date.now() + (live ? CATALOG_REFRESH_INTERVAL : CATALOG_RETRY_INTERVAL);
+      }
+    })().finally(() => { source.inFlight = null; });
+    return source.inFlight;
+  }).filter(Boolean);
+  if (!requests.length) return Promise.resolve([]);
+  // Each source owns its request, so opening a second client can begin while
+  // the previous client's network is still pending.
+  const allPending = upstreamRefreshSources.map((source) => source.inFlight).filter(Boolean);
+  const batch = Promise.allSettled(allPending);
+  upstreamRefreshInFlight = batch;
+  void batch.finally(() => {
+    if (upstreamRefreshInFlight === batch) upstreamRefreshInFlight = null;
+  });
+  return Promise.allSettled(requests);
 }
+
+function ensureClientCatalogs(clientId) {
+  if (!clientIds.includes(clientId)) return Promise.resolve([]);
+  visitedClients.add(clientId);
+  if (clientInitialLoads.has(clientId)) {
+    void refreshUpstreamCatalogs(false, clientId);
+    return clientInitialLoads.get(clientId);
+  }
+  clientInitialLoading.add(clientId);
+  const pending = Promise.allSettled([
+    primeBundledCatalogs(clientId),
+    refreshUpstreamCatalogs(true, clientId),
+  ]).finally(() => {
+    clientInitialLoading.delete(clientId);
+    rebuildResources();
+    if (state.client === clientId) writeViewUrl("replace");
+  });
+  clientInitialLoads.set(clientId, pending);
+  return pending;
+}
+
+function resolveResourceUrl() {
+  if (!pendingResourceId) return;
+  const resource = resources.find((item) => item.id === pendingResourceId && resourceClient(item) === state.client);
+  if (resource) {
+    openResource(resource.id, false, "replace");
+  } else if (!clientInitialLoading.has(state.client) && visitedClients.has(state.client) && !missingResourceNotified) {
+    missingResourceNotified = true;
+    toast(tr("暂未找到此资源，目录可能尚未更新。可浏览其他资源。", "This resource is currently unavailable. The catalog may need an update; browse other resources."));
+  }
+}
+
+resourceDialog.addEventListener("close", () => {
+  if (resourceDialog.open) return;
+  ++rawPreviewRequest;
+  selectedResource = null;
+  if (!pendingResourceId) writeViewUrl("push", null);
+});
+
+window.addEventListener("popstate", () => {
+  restoringUrl = true;
+  try {
+    readViewUrl();
+    if (resourceDialog.open && selectedResource?.id !== pendingResourceId) resourceDialog.close();
+    searchInput.value = state.query;
+    document.getElementById("sort-select").value = state.sort;
+    void ensureClientCatalogs(state.client);
+    renderResources();
+    resolveResourceUrl();
+  } finally {
+    restoringUrl = false;
+  }
+});
 
 setInterval(() => { void refreshUpstreamCatalogs(); }, 60 * 1000);
 document.addEventListener("visibilitychange", () => { void refreshUpstreamCatalogs(); });
 window.addEventListener("online", () => { void refreshUpstreamCatalogs(); });
 window.addEventListener("pageshow", () => { void refreshUpstreamCatalogs(); });
-const bundledCatalogsReady = primeBundledCatalogs();
-void refreshUpstreamCatalogs(true);
+readViewUrl();
+searchInput.value = state.query;
+document.getElementById("sort-select").value = state.sort;
+renderIcons();
+const bundledCatalogsReady = ensureClientCatalogs(state.client);
+rebuildResources();
+updateThemeButton();
+siteMotion.observe();

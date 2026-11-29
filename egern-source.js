@@ -56,7 +56,7 @@ const EGERN_RESOURCES = [
     id: "egern:life-progress-widget",
     client: "egern",
     type: "widget",
-    category: "other",
+    category: "lifestyle",
     name: "人生进度",
     description: "用简洁的天数与进度显示时间流逝，自定义出生日期、标题及渐变配色。",
     tags: ["桌面小组件", "时间管理", "自定义"],

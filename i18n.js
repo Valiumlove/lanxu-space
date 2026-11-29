@@ -13,6 +13,7 @@
     "hero.title": ["让连接世界，<br />变得<span class=\"highlight\">从容一点<span class=\"highlight-dot\">.</span></span>", "Connect your world.<br /><span class=\"highlight\">A little easier<span class=\"highlight-dot\">.</span></span>"],
     "hero.description": ["好用的规则、实用的模块、恰到好处的小组件。<br />为八款代理客户端，整理你的每一种连接。", "Useful rules, thoughtful modules and handy widgets.<br />Resources organized for eight proxy clients."],
     "client.choose": ["选择客户端", "Choose a client"],
+    "detail.metadata": ["资源信息", "Resource information"],
     "hero.explore": ["发现好资源", "Explore resources"],
     "hero.how": ["如何使用", "How to use"],
     "hero.open": ["开源可追溯", "Traceable sources"],

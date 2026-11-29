@@ -52,6 +52,7 @@ function createResourceContentLoader({
     return JSON.stringify([
       resource.updatedAt || "",
       resource.snapshotUrl || "",
+      resource.mirrorUrl || "",
       resource.contentUrl || "",
     ]);
   }
@@ -193,10 +194,11 @@ function createResourceContentLoader({
         let content;
         let source = "live";
         try {
-          content = await download(resource.contentUrl || url, resource.snapshotUrl ? 8000 : 30000);
+          content = await download(resource.contentUrl || url, resource.snapshotUrl || resource.mirrorUrl ? 8000 : 30000);
         } catch (error) {
-          if (!resource.snapshotUrl) throw error;
-          content = await download(resource.snapshotUrl, 8000);
+          const fallbackUrl = resource.snapshotUrl || resource.mirrorUrl;
+          if (!fallbackUrl) throw error;
+          content = await download(fallbackUrl, 8000);
           source = "snapshot";
         }
         const savedAt = now();
