@@ -194,6 +194,7 @@ const YFAMILY_CLIENTS = {
   shadowrocket: { page: "https://yfamilys.com/shadowrocket", dir: "module", exts: ["module", "sgmodule"] },
   quantumultx: { page: "https://yfamilys.com/quantumultx", dir: "rewrite", exts: ["conf"] },
   stash: { page: "https://yfamilys.com/stash", dir: "stoverride", exts: ["stoverride"] },
+  loon: { page: "https://yfamilys.com/loon", dir: "plugin", exts: ["plugin"] },
 };
 function decodeHtmlEntities(value) {
   const named = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
