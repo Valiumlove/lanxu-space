@@ -73,13 +73,13 @@ export function createYfamilyWorker({
       try {
         const upstream = await fetchImpl(`https://yfamilys.com${upstreamPath}`, {
           method: "GET",
-          redirect: "error",
+          redirect: "manual",
           credentials: "omit",
           signal: AbortSignal.timeout(timeoutMs),
         });
         if (!upstream.ok) {
           const status = upstream.status === 429 ? 429 : 502;
-          return headResponse(failure(status, `DEBUG upstream status ${upstream.status}`), request.method);
+          return headResponse(failure(status, "The source is temporarily unavailable."), request.method);
         }
         const advertisedSize = Number(upstream.headers.get("content-length"));
         if (advertisedSize > MAX_BYTES) {
@@ -105,7 +105,7 @@ export function createYfamilyWorker({
         return headResponse(response, request.method);
       } catch (error) {
         const status = error?.name === "TimeoutError" || error?.name === "AbortError" ? 504 : 502;
-        return headResponse(failure(status, `DEBUG fetch error ${error?.name}: ${error?.message}`), request.method);
+        return headResponse(failure(status, "The source is temporarily unavailable."), request.method);
       }
     },
   };
