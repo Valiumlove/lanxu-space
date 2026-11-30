@@ -279,9 +279,11 @@ function parseYfamilyPage(html, clientId) {
     status.sources.push({ id: "yfamily-catalog", status: "ok", via: "yfamilys.com", count: total });
     console.log(`ok   yfamily-catalog: ${total} 条（分客户端快照）`);
   } else {
-    failed = true;
+    // yfamily 失败只警告、不拖垮整场：网站平时实时抓 yfamily，快照只是兜底；
+    // 且该站对抓取并不稳定（GitHub 直连 403、经本站 Worker 也会间歇 502），
+    // 为一个兜底源把整场标失败只会让真正的失败被淹没。状态照实记 failed。
     status.sources.push({ id: "yfamily-catalog", status: "failed", error: errors.join("; ") });
-    console.error(`FAIL yfamily-catalog: ${errors.join("; ")}（成功 ${okClients}/4，失败的保留旧快照）`);
+    console.error(`WARN yfamily-catalog: ${errors.join("; ")}（成功 ${okClients}/4，失败的保留旧快照，不影响整场结果）`);
   }
 }
 
