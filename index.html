@@ -38,6 +38,7 @@
     <script src="egern-source.js?v=optimized-2" defer></script>
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
+    <script src="icon-source.js?v=icons-collection-1" defer></script>
     <script src="app.js?v=optimized-4" defer></script>
   </head>
   <body>
@@ -290,6 +291,23 @@
         </div>
       </section>
 
+      <section class="icons-view page-width" id="icons-view" aria-labelledby="icons-title" hidden>
+        <div class="section-heading icons-heading">
+          <div>
+            <div class="section-eyebrow" data-i18n="icons.eyebrow">A LITTLE COLOR FOR YOUR HOME SCREEN</div>
+            <h2 id="icons-title" data-i18n="icons.title">图标集</h2>
+          </div>
+          <p data-icon-stats aria-live="polite" data-i18n="icons.loading">正在读取图标集目录…</p>
+        </div>
+        <div class="icons-toolbar">
+          <label class="search-box icons-search">
+            <span data-icon="search"></span>
+            <input type="search" data-icon-search placeholder="搜索图标集或作者…" data-i18n-placeholder="icons.search" aria-label="搜索图标集名称或作者" data-i18n-aria-label="icons.searchLabel" autocomplete="off" />
+          </label>
+        </div>
+        <div class="resource-grid icons-grid" data-icon-grid aria-live="polite" aria-busy="true"></div>
+      </section>
+
       <section class="bottom-banner page-width">
         <div class="banner-symbol"><span data-icon="command"></span></div>
         <div>
@@ -479,12 +497,14 @@
         ><span data-i18n="docs.readSurge">阅读 Surge 官方文档</span> <span data-icon="arrow-up-right"></span
       ></a>
     </dialog>
+    <dialog id="icons-dialog" class="resource-dialog icons-dialog" aria-labelledby="icons-dialog-title"></dialog>
     <nav class="main-nav floating-nav" aria-label="主导航" data-i18n-aria-label="nav.main">
       <button class="nav-item active" data-nav="all" aria-current="page"><span data-icon="grid"></span><span class="nav-label" data-i18n="nav.discover">发现</span></button>
       <button class="nav-item" data-nav="widget" hidden><span data-icon="window"></span><span class="nav-label" data-i18n="nav.widgets">小组件</span></button>
       <button class="nav-item" data-nav="rule"><span data-icon="layers"></span><span class="nav-label" data-i18n="nav.rules">规则</span></button>
       <button class="nav-item" data-nav="module"><span data-icon="box"></span><span class="nav-label" data-i18n="nav.modules">模块</span></button>
       <button class="nav-item saved-nav" data-nav="saved"><span data-icon="bookmark"></span><span class="nav-label" data-i18n="nav.saved">收藏</span><span id="nav-saved-count" hidden>0</span></button>
+      <button class="nav-item" data-nav="icons"><span data-icon="image-stack"></span><span class="nav-label" data-i18n="nav.icons">图标集</span></button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite">
       <span data-icon="check-circle"></span><span id="toast-message"></span>

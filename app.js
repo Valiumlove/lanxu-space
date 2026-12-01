@@ -16,6 +16,8 @@ const icons = {
     '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   bookmark: '<path d="M6 3h12v18l-6-4-6 4V3Z"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  "image-stack": '<rect x="3" y="3" width="15" height="15" rx="2"/><path d="M7 14l3-3 3 3 2-2 5 5m-5-8h.01M7 21h12a2 2 0 0 0 2-2V7"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
   network:
     '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/>',
   command:
@@ -122,6 +124,8 @@ const state = {
   page: 1,
 };
 const defaultViewState = { ...state };
+let activeMainView = "resources";
+let iconSource = null;
 const clientIds = ["surge", "egern", "mihomo", ...additionalProxyClientIds];
 const visitedClients = new Set();
 const clientInitialLoads = new Map();
@@ -177,6 +181,29 @@ function commitViewChange(mode = "push") {
   missingResourceNotified = false;
   renderResources();
   writeViewUrl(mode);
+}
+
+function setMainView(view, scroll = true) {
+  activeMainView = view === "icons" ? "icons" : "resources";
+  const iconsView = activeMainView === "icons";
+  document.getElementById("explore").hidden = iconsView;
+  document.getElementById("icons-view").hidden = !iconsView;
+  document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
+    const active = iconsView
+      ? button.dataset.nav === "icons"
+      : state.savedOnly
+        ? button.dataset.nav === "saved"
+        : button.dataset.nav === state.type;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  if (iconsView) {
+    iconSource?.render();
+    if (scroll) siteMotion.scrollTo(document.getElementById("icons-view"));
+  } else if (scroll) {
+    siteMotion.scrollTo(document.getElementById("explore"));
+  }
 }
 const legacyFavorites = {
   apple: "surge:Apple",
@@ -545,14 +572,16 @@ function renderResources() {
     button.setAttribute("aria-selected", String(active));
   });
   document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
-    button.hidden = button.dataset.nav !== "saved" && !supportsResourceType(button.dataset.nav);
+    button.hidden = button.dataset.nav !== "saved" && button.dataset.nav !== "icons" && !supportsResourceType(button.dataset.nav);
     if (button.dataset.nav === "module") {
       const label = button.querySelector(".nav-label");
       if (label) label.textContent = typeName({ type: "module", client: state.client });
       const glyph = button.querySelector("[data-icon]");
       if (glyph) glyph.innerHTML = icon(state.client === "quantumultx" ? "repeat" : state.client === "stash" ? "sliders" : "box");
     }
-    const active = state.savedOnly
+    const active = activeMainView === "icons"
+      ? button.dataset.nav === "icons"
+      : state.savedOnly
         ? button.dataset.nav === "saved"
         : button.dataset.nav === state.type;
     button.classList.toggle("active", active);
@@ -1464,7 +1493,12 @@ document.addEventListener("click", (event) => {
     resetFilters();
   }
   const navButton = event.target.closest("[data-nav]");
+  if (navButton?.dataset.nav === "icons") {
+    setMainView("icons");
+    return;
+  }
   if (navButton && (navButton.dataset.nav === "saved" || supportsResourceType(navButton.dataset.nav))) {
+    setMainView("resources", false);
     resetFilters(false);
     if (navButton.dataset.nav === "saved") state.savedOnly = true;
     else state.type = navButton.dataset.nav;
@@ -1601,10 +1635,15 @@ document.querySelectorAll('[role="tablist"]').forEach((tablist) => {
 
 document.addEventListener("keydown", (event) => {
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-    if (resourceDialog.open || guideDialog.open) return;
+    if (resourceDialog.open || guideDialog.open || document.getElementById("icons-dialog").open) return;
     event.preventDefault();
-    searchInput.focus();
-    siteMotion.scrollTo(document.getElementById("explore"));
+    if (activeMainView === "icons") {
+      document.querySelector("[data-icon-search]").focus();
+      siteMotion.scrollTo(document.getElementById("icons-view"));
+    } else {
+      searchInput.focus();
+      siteMotion.scrollTo(document.getElementById("explore"));
+    }
   }
 });
 
@@ -1616,6 +1655,7 @@ document.getElementById("shortcut-key").textContent = /Mac|iPhone|iPad/.test(
 window.addEventListener("site-language-change", () => {
   cancelContentPrefetch();
   renderIcons();
+  iconSource?.render();
   renderResources();
   updateThemeButton();
   if (resourceDialog.open && selectedResource) openResource(selectedResource.id, true);
@@ -1799,6 +1839,14 @@ readViewUrl();
 searchInput.value = state.query;
 document.getElementById("sort-select").value = state.sort;
 renderIcons();
+iconSource = window.IconSource?.init({
+  root: document.getElementById("icons-view"),
+  dialog: document.getElementById("icons-dialog"),
+  onToast: toast,
+  text: tr,
+  formatNumber,
+  icon,
+}) || null;
 const bundledCatalogsReady = ensureClientCatalogs(state.client);
 
 // Icon long-tail data (resource-icons-extra.js) is not needed for first paint:
