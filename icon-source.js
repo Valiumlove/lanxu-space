@@ -1,5 +1,7 @@
 (() => {
-  const INDEX_URLS = ["https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/index.json", "https://cdn.jsdelivr.net/gh/Valiumlove/lanxu-icons@main/index.json"];
+  const RAW_PREFIX = "https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/";
+  const CDN_PREFIX = "https://cdn.jsdelivr.net/gh/Valiumlove/lanxu-icons@main/";
+  const INDEX_URLS = [CDN_PREFIX + "index.json", RAW_PREFIX + "index.json"];
   const INDEX_CACHE_MS = 600000, SET_CACHE_MS = 3600000, PREVIEW_SIZE = 8;
   const setCache = new Map();
   let indexCache = null, indexRequest = null, root = null, dialog = null;
@@ -44,12 +46,11 @@
     if (indexCache && indexCache.expiresAt > Date.now()) return indexCache.value;
     if (indexRequest) return indexRequest;
     indexRequest = (async () => {
-      let lastError;
-      for (const url of INDEX_URLS) {
-        try { const value = normalizeIndex(await fetchJson(url)); indexCache = { value, expiresAt: Date.now() + INDEX_CACHE_MS }; return value; }
-        catch (error) { lastError = error; }
-      }
-      throw new Error(localized("图标集目录暂时无法加载，请稍后重试。", "The icon collection is temporarily unavailable. Please try again.") + (lastError instanceof Error ? " " + lastError.message : ""));
+      try {
+        const value = normalizeIndex(await Promise.any(INDEX_URLS.map((url) => fetchJson(url))));
+        indexCache = { value, expiresAt: Date.now() + INDEX_CACHE_MS };
+        return value;
+      } catch { throw new Error(localized("图标集目录暂时无法加载，请稍后重试。", "The icon collection is temporarily unavailable. Please try again.")); }
     })().finally(() => { indexRequest = null; });
     return indexRequest;
   }
@@ -68,7 +69,8 @@
     const cached = setCache.get(set.id);
     if (cached && cached.expiresAt > Date.now()) return cached.promise;
     const record = { expiresAt: Date.now() + SET_CACHE_MS, promise: null };
-    record.promise = fetchJson(set.subscribeUrl).then((data) => normalizeSet(data, set.name)).catch((error) => { if (setCache.get(set.id) === record) setCache.delete(set.id); throw error; });
+    const setUrls = [CDN_PREFIX + "sets/" + set.id + ".json", set.subscribeUrl];
+    record.promise = Promise.any(setUrls.map((url) => fetchJson(url))).then((data) => normalizeSet(data, set.name)).catch((error) => { if (setCache.get(set.id) === record) setCache.delete(set.id); throw error; });
     setCache.set(set.id, record);
     return record.promise;
   }
@@ -76,6 +78,7 @@
     if (!statsElement) return;
     statsElement.textContent = localized("共 " + formatNumber(index.totalSets) + " 套 · " + formatNumber(index.totalIcons) + " 个图标", formatNumber(index.totalSets) + " sets · " + formatNumber(index.totalIcons) + " icons", { sets: formatNumber(index.totalSets), icons: formatNumber(index.totalIcons) });
   }
+  function displayUrl(url) { return typeof url === "string" && url.startsWith(RAW_PREFIX) ? CDN_PREFIX + url.slice(RAW_PREFIX.length) : url; }
   function setPreviewMessage(card, message) {
     const preview = card.querySelector("[data-icon-preview]");
     if (preview) preview.innerHTML = '<span class="icon-set-preview-message">' + escapeHtml(message) + "</span>";
@@ -85,7 +88,7 @@
     if (!preview) return;
     preview.innerHTML = data.icons.slice(0, PREVIEW_SIZE).map((entry) => `
       <span class="icon-set-preview-item" title="${escapeHtml(entry.name)}">
-        <img class="icon-preview-image" src="${escapeHtml(entry.url)}" alt="" loading="lazy" width="40" height="40">
+        <img class="icon-preview-image" src="${escapeHtml(displayUrl(entry.url))}" alt="" loading="lazy" width="40" height="40">
       </span>`).join("") || '<span class="icon-set-preview-message">' + escapeHtml(localized("暂无预览图标", "No preview icons")) + "</span>";
     card.dataset.previewLoaded = "true";
   }
@@ -176,7 +179,7 @@
     if (!dialog) return;
     activeSetId = set.id;
     const images = data.icons.map((entry) => `
-      <figure class="icon-detail-item" title="${escapeHtml(entry.name)}"><img class="icon-detail-image" src="${escapeHtml(entry.url)}" alt="${escapeHtml(entry.name)}" loading="lazy" width="56" height="56"><figcaption class="icon-detail-name">${escapeHtml(entry.name)}</figcaption></figure>`).join("");
+      <figure class="icon-detail-item" title="${escapeHtml(entry.name)}"><img class="icon-detail-image" src="${escapeHtml(displayUrl(entry.url))}" alt="${escapeHtml(entry.name)}" loading="lazy" width="56" height="56"><figcaption class="icon-detail-name">${escapeHtml(entry.name)}</figcaption></figure>`).join("");
     const author = set.repositoryUrl
       ? `<a class="guide-link icon-set-detail-author" href="${escapeHtml(set.repositoryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(set.author || localized("查看作者仓库", "Author repository"))} ↗</a>`
       : `<span class="icon-set-detail-author">${escapeHtml(set.author)}</span>`;
