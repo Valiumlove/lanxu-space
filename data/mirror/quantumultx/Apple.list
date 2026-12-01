@@ -2,14 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:07
-# HOST: 263
-# HOST-SUFFIX: 1628
+# UPDATED: 2026-12-01 00:37:48
+# HOST: 260
+# HOST-SUFFIX: 1630
 # HOST-WILDCARD: 15
 # HOST-KEYWORD: 4
 # IP-CIDR: 10
 # IP6-CIDR: 3
 
+HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,Apple
 HOST,a1.mzstatic.com,Apple
 HOST,a2.mzstatic.com,Apple
 HOST,a3.mzstatic.com,Apple
@@ -35,7 +36,6 @@ HOST,app-site-association.cdn-apple.com,Apple
 HOST,appldnld.apple.com,Apple
 HOST,appldnld.g.aaplimg.com,Apple
 HOST,apple-tv-plus-press.apple.com,Apple
-HOST,apple.com.akadns.net,Apple
 HOST,apple.comscoreresearch.com,Apple
 HOST,appleid.cdn-apple.com,Apple
 HOST,appleworldwidedeveloper.hb-api.omtrdc.net,Apple
@@ -82,7 +82,6 @@ HOST,clientflow.apple.com.akadns.net,Apple
 HOST,cma.itunes.apple.com,Apple
 HOST,cn-smp-paymentservices.apple.com,Apple
 HOST,communities.apple.com,Apple
-HOST,configuration-lb.ls-apple.com.akadns.net,Apple
 HOST,configuration.apple.com,Apple
 HOST,configuration.apple.com.akadns.net,Apple
 HOST,configuration.ls.apple.com,Apple
@@ -202,7 +201,6 @@ HOST,podcasts.itunes.apple.com,Apple
 HOST,probe.siri.apple.com,Apple
 HOST,prod-support.apple-support.akadns.net,Apple
 HOST,publicassets.cdn-apple.com,Apple
-HOST,push-apple.com.akadns.net,Apple
 HOST,radio.itunes.apple.com,Apple
 HOST,s.mzstatic.com,Apple
 HOST,s1.mzstatic.com,Apple
@@ -268,7 +266,6 @@ HOST,weather-data.apple.com.akadns.net,Apple
 HOST,weather-map.apple.com,Apple
 HOST,weather-map2.apple.com,Apple
 HOST,weatherkit.apple.com,Apple
-HOST,www-cdn.icloud.com.akadns.net,Apple
 HOST,www.apple.com,Apple
 HOST,www.apple.com.edgekey.net.globalredir.akadns.net,Apple
 HOST,www.support.apple.com,Apple
@@ -413,6 +410,7 @@ HOST-SUFFIX,apple.com.cn,Apple
 HOST-SUFFIX,apple.com.co,Apple
 HOST-SUFFIX,apple.com.de,Apple
 HOST-SUFFIX,apple.com.do,Apple
+HOST-SUFFIX,apple.com.edgekey.net,Apple
 HOST-SUFFIX,apple.com.edgekey.net.globalredir.akadns.net,Apple
 HOST-SUFFIX,apple.com.gr,Apple
 HOST-SUFFIX,apple.com.gy,Apple
@@ -480,8 +478,8 @@ HOST-SUFFIX,apple.tt,Apple
 HOST-SUFFIX,apple.tw,Apple
 HOST-SUFFIX,apple.uk,Apple
 HOST-SUFFIX,apple.us,Apple
-HOST-SUFFIX,apple.xn--czr694b # apple.商标,Apple
-HOST-SUFFIX,apple.xn--fiqs8s # apple.中国,Apple
+HOST-SUFFIX,apple.xn--czr694b,Apple
+HOST-SUFFIX,apple.xn--fiqs8s,Apple
 HOST-SUFFIX,apple.xyz,Apple
 HOST-SUFFIX,appleaccount.net,Apple
 HOST-SUFFIX,appleafrica.com,Apple
@@ -1313,6 +1311,7 @@ HOST-SUFFIX,icloud.ch,Apple
 HOST-SUFFIX,icloud.com,Apple
 HOST-SUFFIX,icloud.com.akadns.net,Apple
 HOST-SUFFIX,icloud.com.cn,Apple
+HOST-SUFFIX,icloud.com.edgekey.net,Apple
 HOST-SUFFIX,icloud.de,Apple
 HOST-SUFFIX,icloud.ee,Apple
 HOST-SUFFIX,icloud.fi,Apple
@@ -1891,14 +1890,14 @@ HOST-SUFFIX,wwwlapple.com,Apple
 HOST-SUFFIX,wwwmacbookair.com,Apple
 HOST-SUFFIX,xn--czrs0t4phtr3a.cn,Apple
 HOST-SUFFIX,xn--fiqs8sxootzz.cn,Apple
-HOST-SUFFIX,xn--fiqs8sxootzz.xn--hxt814e # 苹果中国.网店,Apple
-HOST-SUFFIX,xn--gtvq61aiijy0b.xn--hxt814e # 苹果电脑.网店,Apple
-HOST-SUFFIX,xn--gtvz22d.wang # 苹果.wang,Apple
-HOST-SUFFIX,xn--gtvz22d.xn--hxt814e # 苹果.网店,Apple
-HOST-SUFFIX,xn--hxtr4rozx.xn--czr694b # 苹果店.商标,Apple
-HOST-SUFFIX,xn--kput3imi374g.xn--hxt814e # 苹果手机.网店,Apple
+HOST-SUFFIX,xn--fiqs8sxootzz.xn--hxt814e,Apple
+HOST-SUFFIX,xn--gtvq61aiijy0b.xn--hxt814e,Apple
+HOST-SUFFIX,xn--gtvz22d.wang,Apple
+HOST-SUFFIX,xn--gtvz22d.xn--hxt814e,Apple
+HOST-SUFFIX,xn--hxtr4rozx.xn--czr694b,Apple
+HOST-SUFFIX,xn--kput3imi374g.xn--hxt814e,Apple
 HOST-SUFFIX,xn--ohq11k7pl25iyo8a.cn,Apple
-HOST-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e # 苹果保修.网店,Apple
+HOST-SUFFIX,xn--ruq8a011kt6y.xn--hxt814e,Apple
 HOST-SUFFIX,xp.apple.com,Apple
 HOST-SUFFIX,yourmonsterbeats.com,Apple
 HOST-WILDCARD,*-content.icloud.com.cn,Apple

@@ -2,9 +2,10 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:12
+# UPDATED: 2026-12-01 00:37:54
 no_resolve: true
 domain_set:
+  - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
   - a1.mzstatic.com
   - a2.mzstatic.com
   - a3.mzstatic.com
@@ -30,7 +31,6 @@ domain_set:
   - appldnld.apple.com
   - appldnld.g.aaplimg.com
   - apple-tv-plus-press.apple.com
-  - apple.com.akadns.net
   - apple.comscoreresearch.com
   - appleid.cdn-apple.com
   - appleworldwidedeveloper.hb-api.omtrdc.net
@@ -77,7 +77,6 @@ domain_set:
   - cma.itunes.apple.com
   - cn-smp-paymentservices.apple.com
   - communities.apple.com
-  - configuration-lb.ls-apple.com.akadns.net
   - configuration.apple.com
   - configuration.apple.com.akadns.net
   - configuration.ls.apple.com
@@ -197,7 +196,6 @@ domain_set:
   - probe.siri.apple.com
   - prod-support.apple-support.akadns.net
   - publicassets.cdn-apple.com
-  - push-apple.com.akadns.net
   - radio.itunes.apple.com
   - s.mzstatic.com
   - s1.mzstatic.com
@@ -263,7 +261,6 @@ domain_set:
   - weather-map.apple.com
   - weather-map2.apple.com
   - weatherkit.apple.com
-  - www-cdn.icloud.com.akadns.net
   - www.apple.com
   - www.apple.com.edgekey.net.globalredir.akadns.net
   - www.support.apple.com
@@ -409,6 +406,7 @@ domain_suffix_set:
   - apple.com.co
   - apple.com.de
   - apple.com.do
+  - apple.com.edgekey.net
   - apple.com.edgekey.net.globalredir.akadns.net
   - apple.com.gr
   - apple.com.gy
@@ -476,8 +474,8 @@ domain_suffix_set:
   - apple.tw
   - apple.uk
   - apple.us
-  - apple.xn--czr694b # apple.商标
-  - apple.xn--fiqs8s # apple.中国
+  - apple.xn--czr694b
+  - apple.xn--fiqs8s
   - apple.xyz
   - appleaccount.net
   - appleafrica.com
@@ -1309,6 +1307,7 @@ domain_suffix_set:
   - icloud.com
   - icloud.com.akadns.net
   - icloud.com.cn
+  - icloud.com.edgekey.net
   - icloud.de
   - icloud.ee
   - icloud.fi
@@ -1887,14 +1886,14 @@ domain_suffix_set:
   - wwwmacbookair.com
   - xn--czrs0t4phtr3a.cn
   - xn--fiqs8sxootzz.cn
-  - xn--fiqs8sxootzz.xn--hxt814e # 苹果中国.网店
-  - xn--gtvq61aiijy0b.xn--hxt814e # 苹果电脑.网店
-  - xn--gtvz22d.wang # 苹果.wang
-  - xn--gtvz22d.xn--hxt814e # 苹果.网店
-  - xn--hxtr4rozx.xn--czr694b # 苹果店.商标
-  - xn--kput3imi374g.xn--hxt814e # 苹果手机.网店
+  - xn--fiqs8sxootzz.xn--hxt814e
+  - xn--gtvq61aiijy0b.xn--hxt814e
+  - xn--gtvz22d.wang
+  - xn--gtvz22d.xn--hxt814e
+  - xn--hxtr4rozx.xn--czr694b
+  - xn--kput3imi374g.xn--hxt814e
   - xn--ohq11k7pl25iyo8a.cn
-  - xn--ruq8a011kt6y.xn--hxt814e # 苹果保修.网店
+  - xn--ruq8a011kt6y.xn--hxt814e
   - xp.apple.com
   - yourmonsterbeats.com
 domain_keyword_set:

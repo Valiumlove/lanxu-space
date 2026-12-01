@@ -2,8 +2,9 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:06
+# UPDATED: 2026-12-01 00:37:47
 # BEHAVIOR: classical
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 24
 # DOMAIN-KEYWORD: 1
 # IP-CIDR: 25
@@ -11,6 +12,7 @@
 # IP-ASN: 5
 
 payload:
+- 'DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
 - 'DOMAIN-SUFFIX,cdn-telegram.org'
 - 'DOMAIN-SUFFIX,comments.app'
 - 'DOMAIN-SUFFIX,contest.com'

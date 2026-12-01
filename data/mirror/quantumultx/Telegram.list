@@ -2,13 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-17 22:13:20
+# UPDATED: 2026-12-01 00:37:49
+# HOST: 1
 # HOST-SUFFIX: 24
 # HOST-KEYWORD: 1
 # IP-CIDR: 25
 # IP6-CIDR: 7
 # IP-ASN: 5
 
+HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,Telegram
 HOST-SUFFIX,cdn-telegram.org,Telegram
 HOST-SUFFIX,comments.app,Telegram
 HOST-SUFFIX,contest.com,Telegram
