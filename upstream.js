@@ -1,11 +1,11 @@
 const UPSTREAM = {
   repoUrl: "https://github.com/Valiumlove/MultiClientProxyCore",
   rawBase:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release",
   indexUrl:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Surge.json",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Surge.json",
   readmeUrl:
-    "https://github.com/Valiumlove/MultiClientProxyCore/blob/main/README.md",
+    "https://github.com/Valiumlove/MultiClientProxyCore/blob/release/README.md",
 };
 
 // 第二通道：同一个 GitHub 文件的 jsDelivr 镜像。raw 挂了先切这里，
@@ -13,7 +13,7 @@ const UPSTREAM = {
 // 防不了"仓库被删"——删库的兜底是 data/mirror 里的置顶规则文件。
 // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
 const JSDELIVR_BASE =
-  "https://cdn.jsdelivr.net/gh/Valiumlove/MultiClientProxyCore@main";
+  "https://cdn.jsdelivr.net/gh/Valiumlove/MultiClientProxyCore@release";
 // 与 scripts/sync-upstream.mjs 里的 FEATURED_RULES 保持一致。
 const MIRRORED_RULES = new Set([
   "Apple", "GitHub", "YouTube", "OpenAI", "Telegram",
@@ -23,50 +23,50 @@ const MIRRORED_RULES = new Set([
 const EGERN_UPSTREAM = {
   repoUrl: "https://github.com/Valiumlove/MultiClientProxyCore",
   rawBase:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release",
   indexUrl:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Egern.json",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Egern.json",
   readmeUrl:
-    "https://github.com/Valiumlove/MultiClientProxyCore/blob/main/rules/Egern/README.md",
+    "https://github.com/Valiumlove/MultiClientProxyCore/blob/release/rules/Egern/README.md",
 };
 
 const MIHOMO_UPSTREAM = {
   repoUrl: "https://github.com/Valiumlove/MultiClientProxyCore",
   rawBase:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release",
   indexUrl:
-    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Mihomo.json",
+    "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Mihomo.json",
   readmeUrl:
-    "https://github.com/Valiumlove/MultiClientProxyCore/blob/main/rules/Mihomo/README.md",
+    "https://github.com/Valiumlove/MultiClientProxyCore/blob/release/rules/Mihomo/README.md",
   docsUrl: "https://wiki.metacubex.one/config/rule-providers/",
 };
 
 const PROXY_RULE_UPSTREAMS = Object.freeze({
   loon: {
     client: "Loon",
-    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Loon.json",
+    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Loon.json",
     extension: "list",
     tabName: "插件",
   },
   quantumultx: {
     client: "QuantumultX",
-    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/QuantumultX.json",
+    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/QuantumultX.json",
     extension: "list",
     tabName: "重写",
   },
   shadowrocket: {
     client: "Shadowrocket",
-    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Shadowrocket.json",
+    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Shadowrocket.json",
     extension: "list",
   },
   singbox: {
     client: "SingBox",
-    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/SingBox.json",
+    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/SingBox.json",
     extension: "json",
   },
   stash: {
     client: "Stash",
-    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main/index/Stash.json",
+    indexUrl: "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release/index/Stash.json",
     extension: "yaml",
   },
 });
@@ -406,7 +406,7 @@ function createProxyRuleResources(index, clientId) {
       featured: preferredRanks.has(entry.name),
       filename: entry.file.split("/").pop(),
       sourceUrl,
-      repositoryUrl: `${UPSTREAM.repoUrl}/blob/main/${encodedPath}`,
+      repositoryUrl: `${UPSTREAM.repoUrl}/blob/release/${encodedPath}`,
       lineCount: entry.total_line_count,
       updatedAt: typeof entry.rule_updated_at === "string" && Number.isFinite(Date.parse(entry.rule_updated_at))
         ? entry.rule_updated_at
@@ -483,7 +483,7 @@ function createRuleResources(index) {
         featured: preferredRanks.has(entry.name),
         filename: entry.file.split("/").pop(),
         sourceUrl: `${UPSTREAM.rawBase}/${encodedPath}`,
-        repositoryUrl: `${UPSTREAM.repoUrl}/blob/main/${encodedPath}`,
+        repositoryUrl: `${UPSTREAM.repoUrl}/blob/release/${encodedPath}`,
         // 本站镜像（仅置顶规则有）：上游删库时详情页可改链到这里。
         // 三通道兜底（源站→jsDelivr→本站快照）与本站镜像是上游失效时的保命通道，禁止删除
         mirrorUrl: MIRRORED_RULES.has(entry.name)
