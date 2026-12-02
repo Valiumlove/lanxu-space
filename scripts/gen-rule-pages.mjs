@@ -10,7 +10,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CLIENTS = ["Surge", "Mihomo", "QuantumultX", "Loon", "Shadowrocket", "Stash", "SingBox", "Egern"];
 const EXT = { Surge: "list", Mihomo: "yaml", QuantumultX: "list", Loon: "list", Shadowrocket: "list", Stash: "yaml", SingBox: "json", Egern: "yaml" };
 const SITE = "https://lanxu-space.pages.dev";
-const RAW = "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/main";
+const RAW = "https://raw.githubusercontent.com/Valiumlove/MultiClientProxyCore/release";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const today = new Date().toISOString().slice(0, 10);
@@ -23,7 +23,7 @@ async function fetchJson(url) {
 async function fetchIndex(client) {
   // 构建期脚本跑在 CI 里，raw 是权威且实时的（jsDelivr 的 @main 缓存可能滞后数小时，只作兜底）
   try { return await fetchJson(`${RAW}/index/${client}.json`); }
-  catch { return await fetchJson(`https://cdn.jsdelivr.net/gh/Valiumlove/MultiClientProxyCore@main/index/${client}.json`); }
+  catch { return await fetchJson(`https://cdn.jsdelivr.net/gh/Valiumlove/MultiClientProxyCore@release/index/${client}.json`); }
 }
 
 const STYLE = `body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f5f7;color:#1d1d1f;line-height:1.6}
