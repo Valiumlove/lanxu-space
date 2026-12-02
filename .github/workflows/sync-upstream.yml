@@ -32,12 +32,17 @@ jobs:
         run: node scripts/sync-upstream.mjs
         continue-on-error: true
 
+      - name: 生成规则静态页（SEO）
+        if: always()
+        continue-on-error: true
+        run: node scripts/gen-rule-pages.mjs
+
       - name: 提交有变化的快照
         if: always()
         run: |
           git config user.name "lanxu-sync"
           git config user.email "lanxu-sync@users.noreply.github.com"
-          git add data/
+          git add data/ rules/ sitemap-rules.xml
           git diff --cached --quiet && echo "快照无变化" || git commit -m "chore(data): 同步上游目录 $(date -u +%F)"
           git push
 
