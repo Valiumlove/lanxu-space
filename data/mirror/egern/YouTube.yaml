@@ -2,14 +2,13 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:12
+# UPDATED: 2026-12-02 12:06:31
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/YouTube.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 no_resolve: true
 domain_set:
-  - youtubei.googleapis.com
-  - yt3.ggpht.com
   - yt3.googleusercontent.com
 domain_suffix_set:
-  - ads.youtube.com
   - ggpht.cn
   - ggpht.com
   - googlevideo.com
@@ -188,7 +187,6 @@ domain_suffix_set:
   - youtubekids.com
   - youtubemobilesupport.com
   - yt.be
-  - yt3.ggpht.com
   - ytimg.com
 domain_keyword_set:
   - youtube

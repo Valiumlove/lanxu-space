@@ -2,19 +2,18 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:07
-# HOST: 3
-# HOST-SUFFIX: 181
+# UPDATED: 2026-12-02 12:06:25
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/YouTube.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/YouTube.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/YouTube.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/YouTube.list
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+# HOST: 1
+# HOST-SUFFIX: 179
 # HOST-WILDCARD: 3
 # HOST-KEYWORD: 1
 # USER-AGENT: 2
 # IP-CIDR: 2
 # IP6-CIDR: 1
 
-HOST,youtubei.googleapis.com,YouTube
-HOST,yt3.ggpht.com,YouTube
 HOST,yt3.googleusercontent.com,YouTube
-HOST-SUFFIX,ads.youtube.com,YouTube
 HOST-SUFFIX,ggpht.cn,YouTube
 HOST-SUFFIX,ggpht.com,YouTube
 HOST-SUFFIX,googlevideo.com,YouTube
@@ -193,7 +192,6 @@ HOST-SUFFIX,youtubei.googleapis.com,YouTube
 HOST-SUFFIX,youtubekids.com,YouTube
 HOST-SUFFIX,youtubemobilesupport.com,YouTube
 HOST-SUFFIX,yt.be,YouTube
-HOST-SUFFIX,yt3.ggpht.com,YouTube
 HOST-SUFFIX,ytimg.com,YouTube
 HOST-WILDCARD,youtube.*,YouTube
 HOST-WILDCARD,youtube.*.*,YouTube

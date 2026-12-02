@@ -4,7 +4,6 @@
     {
       "domain": [
         "7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
-        "asusrouter.com",
         "aterm.me",
         "console.gl-inet.com",
         "homerouter.cpe",
@@ -12,20 +11,14 @@
         "local.adguard.org",
         "localhost.weixin.qq.com",
         "localhost.work.weixin.qq.com",
-        "miwifi.com",
         "mobile.hotspot",
         "ntt.setup",
         "oasisauth.h3c.com",
         "pi.hole",
         "repeater.asus.com",
         "router.asus.com",
-        "routerlogin.com",
         "setmeup.arubanetworks.com",
-        "tplogin.cn",
-        "unifi",
-        "www.asusrouter.com",
-        "www.miwifi.com",
-        "www.routerlogin.com"
+        "unifi"
       ],
       "domain_suffix": [
         "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa",
@@ -143,7 +136,6 @@
         "localhost.ptlogin2.qq.com",
         "localhost.sec.qq.com",
         "miwifi.com",
-        "my.router",
         "p.to",
         "peiluyou.com",
         "phicomm.me",
@@ -162,8 +154,7 @@
         "tplogin.cn",
         "ts.net",
         "ui.direct",
-        "wifi.cmcc",
-        "zte.home"
+        "wifi.cmcc"
       ],
       "ip_cidr": [
         "0.0.0.0/8",

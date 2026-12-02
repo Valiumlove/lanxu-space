@@ -2,34 +2,20 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:05
-# DOMAIN: 19
-# DOMAIN-SUFFIX: 64
+# UPDATED: 2026-12-02 12:06:23
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Steam.yaml
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+# DOMAIN: 6
+# DOMAIN-SUFFIX: 60
 # DOMAIN-KEYWORD: 3
 # IP-CIDR: 12
 
 DOMAIN,a4e8s8k3.map2.ssl.hwcdn.net
-DOMAIN,alibaba.cdn.steampipe.steamcontent.com
-DOMAIN,f3b7q2p3.ssl.hwcdn.net
 DOMAIN,lv.queniujq.cn
-DOMAIN,steambroadcast.akamaized.net
-DOMAIN,steamcdn-a.akamaihd.net
 DOMAIN,steamcloudsweden.blob.core.windows.net
-DOMAIN,steamcommunity-a.akamaihd.net
 DOMAIN,steamcommunity-a.akamaihd.net.edgesuite.net
-DOMAIN,steammobile.akamaized.net
-DOMAIN,steampipe-kr.akamaized.net
-DOMAIN,steampipe-partner.akamaized.net
-DOMAIN,steampipe.akamaized.net
-DOMAIN,steamstore-a.akamaihd.net
 DOMAIN,steamugcquincy.blob.core.windows.net
-DOMAIN,steamusercontent-a.akamaihd.net
-DOMAIN,steamuserimages-a.akamaihd.net
-DOMAIN,steamvideo-a.akamaihd.net
 DOMAIN,xz.pphimalayanrt.com
-DOMAIN-SUFFIX,cdn-ali.content.steamchina.com
-DOMAIN-SUFFIX,cdn-qc.content.steamchina.com
-DOMAIN-SUFFIX,cdn-ws.content.steamchina.com
 DOMAIN-SUFFIX,client-update.queniuqe.com
 DOMAIN-SUFFIX,csgo.com.cn
 DOMAIN-SUFFIX,csgo.wmsj.cn
@@ -74,7 +60,6 @@ DOMAIN-SUFFIX,steamos.cloud
 DOMAIN-SUFFIX,steampipe-kr.akamaized.net
 DOMAIN-SUFFIX,steampipe-partner.akamaized.net
 DOMAIN-SUFFIX,steampipe.akamaized.net
-DOMAIN-SUFFIX,steampipe.steamcontent.tnkjmec.com
 DOMAIN-SUFFIX,steampowered.com
 DOMAIN-SUFFIX,steampowered.com.8686c.com
 DOMAIN-SUFFIX,steamserver.net

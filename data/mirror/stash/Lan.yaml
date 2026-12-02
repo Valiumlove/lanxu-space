@@ -2,16 +2,17 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-01 00:37:52
+# UPDATED: 2026-12-02 12:06:29
+# SOURCES: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml https://ruleset.skk.moe/List/ip/lan.conf https://ruleset.skk.moe/List/non_ip/lan.conf
+# LICENSE: CC BY-SA 4.0; 未声明许可证; GPL-3.0; AGPL-3.0
 # BEHAVIOR: classical
-# DOMAIN: 23
-# DOMAIN-SUFFIX: 136
+# DOMAIN: 16
+# DOMAIN-SUFFIX: 134
 # IP-CIDR: 19
 # IP-CIDR6: 14
 
 payload:
 - 'DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe'
-- 'DOMAIN,asusrouter.com'
 - 'DOMAIN,aterm.me'
 - 'DOMAIN,console.gl-inet.com'
 - 'DOMAIN,homerouter.cpe'
@@ -19,20 +20,14 @@ payload:
 - 'DOMAIN,local.adguard.org'
 - 'DOMAIN,localhost.weixin.qq.com'
 - 'DOMAIN,localhost.work.weixin.qq.com'
-- 'DOMAIN,miwifi.com'
 - 'DOMAIN,mobile.hotspot'
 - 'DOMAIN,ntt.setup'
 - 'DOMAIN,oasisauth.h3c.com'
 - 'DOMAIN,pi.hole'
 - 'DOMAIN,repeater.asus.com'
 - 'DOMAIN,router.asus.com'
-- 'DOMAIN,routerlogin.com'
 - 'DOMAIN,setmeup.arubanetworks.com'
-- 'DOMAIN,tplogin.cn'
 - 'DOMAIN,unifi'
-- 'DOMAIN,www.asusrouter.com'
-- 'DOMAIN,www.miwifi.com'
-- 'DOMAIN,www.routerlogin.com'
 - 'DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa'
 - 'DOMAIN-SUFFIX,10.in-addr.arpa'
 - 'DOMAIN-SUFFIX,100.100.in-addr.arpa'
@@ -148,7 +143,6 @@ payload:
 - 'DOMAIN-SUFFIX,localhost.ptlogin2.qq.com'
 - 'DOMAIN-SUFFIX,localhost.sec.qq.com'
 - 'DOMAIN-SUFFIX,miwifi.com'
-- 'DOMAIN-SUFFIX,my.router'
 - 'DOMAIN-SUFFIX,p.to'
 - 'DOMAIN-SUFFIX,peiluyou.com'
 - 'DOMAIN-SUFFIX,phicomm.me'
@@ -168,7 +162,6 @@ payload:
 - 'DOMAIN-SUFFIX,ts.net'
 - 'DOMAIN-SUFFIX,ui.direct'
 - 'DOMAIN-SUFFIX,wifi.cmcc'
-- 'DOMAIN-SUFFIX,zte.home'
 - 'IP-CIDR,0.0.0.0/8,no-resolve'
 - 'IP-CIDR,10.0.0.0/8,no-resolve'
 - 'IP-CIDR,100.64.0.0/10,no-resolve'

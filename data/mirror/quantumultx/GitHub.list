@@ -2,18 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:07
-# HOST: 33
-# HOST-SUFFIX: 38
+# UPDATED: 2026-12-02 12:06:25
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Github.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Clash-RuleSet-Classical/PROXY/Github.yaml https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Github.list
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+# HOST: 28
+# HOST-SUFFIX: 36
 # HOST-KEYWORD: 1
 
-HOST,copilot-proxy.githubusercontent.com,GitHub
-HOST,copilot-telemetry-service.githubusercontent.com,GitHub
-HOST,copilot-telemetry.githubusercontent.com,GitHub
-HOST,copilot-workspace.githubnext.com,GitHub
 HOST,copilotprodattachments.blob.core.windows.net,GitHub
 HOST,github-api.arkoselabs.com,GitHub
-HOST,github-cloud.s3.amazonaws.com,GitHub
 HOST,github-production-release-asset-2e65be.s3.amazonaws.com,GitHub
 HOST,github-production-repository-file-5c1aeb.s3.amazonaws.com,GitHub
 HOST,github-production-repository-image-32fea6.s3.amazonaws.com,GitHub
@@ -41,8 +38,6 @@ HOST,productionresultssa7.blob.core.windows.net,GitHub
 HOST,productionresultssa8.blob.core.windows.net,GitHub
 HOST,productionresultssa9.blob.core.windows.net,GitHub
 HOST-SUFFIX,atom.io,GitHub
-HOST-SUFFIX,cafe.github.com,GitHub
-HOST-SUFFIX,collector.github.com,GitHub
 HOST-SUFFIX,dependabot.com,GitHub
 HOST-SUFFIX,gh.io,GitHub
 HOST-SUFFIX,ghcr.io,GitHub

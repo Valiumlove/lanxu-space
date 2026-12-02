@@ -2,9 +2,6 @@
   "version": 5,
   "rules": [
     {
-      "domain": [
-        "netflix.com.edgesuite.net"
-      ],
       "domain_suffix": [
         "fast.com",
         "flxvpn.net",

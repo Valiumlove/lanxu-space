@@ -2,14 +2,15 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-01 00:37:48
-# HOST: 23
-# HOST-SUFFIX: 136
+# UPDATED: 2026-12-02 12:06:25
+# SOURCES: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml https://ruleset.skk.moe/List/ip/lan.conf https://ruleset.skk.moe/List/non_ip/lan.conf
+# LICENSE: CC BY-SA 4.0; 未声明许可证; GPL-3.0; AGPL-3.0
+# HOST: 16
+# HOST-SUFFIX: 134
 # IP-CIDR: 19
 # IP6-CIDR: 14
 
 HOST,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,Lan
-HOST,asusrouter.com,Lan
 HOST,aterm.me,Lan
 HOST,console.gl-inet.com,Lan
 HOST,homerouter.cpe,Lan
@@ -17,20 +18,14 @@ HOST,instant.arubanetworks.com,Lan
 HOST,local.adguard.org,Lan
 HOST,localhost.weixin.qq.com,Lan
 HOST,localhost.work.weixin.qq.com,Lan
-HOST,miwifi.com,Lan
 HOST,mobile.hotspot,Lan
 HOST,ntt.setup,Lan
 HOST,oasisauth.h3c.com,Lan
 HOST,pi.hole,Lan
 HOST,repeater.asus.com,Lan
 HOST,router.asus.com,Lan
-HOST,routerlogin.com,Lan
 HOST,setmeup.arubanetworks.com,Lan
-HOST,tplogin.cn,Lan
 HOST,unifi,Lan
-HOST,www.asusrouter.com,Lan
-HOST,www.miwifi.com,Lan
-HOST,www.routerlogin.com,Lan
 HOST-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa,Lan
 HOST-SUFFIX,10.in-addr.arpa,Lan
 HOST-SUFFIX,100.100.in-addr.arpa,Lan
@@ -146,7 +141,6 @@ HOST-SUFFIX,localhost,Lan
 HOST-SUFFIX,localhost.ptlogin2.qq.com,Lan
 HOST-SUFFIX,localhost.sec.qq.com,Lan
 HOST-SUFFIX,miwifi.com,Lan
-HOST-SUFFIX,my.router,Lan
 HOST-SUFFIX,p.to,Lan
 HOST-SUFFIX,peiluyou.com,Lan
 HOST-SUFFIX,phicomm.me,Lan
@@ -166,7 +160,6 @@ HOST-SUFFIX,tplogin.cn,Lan
 HOST-SUFFIX,ts.net,Lan
 HOST-SUFFIX,ui.direct,Lan
 HOST-SUFFIX,wifi.cmcc,Lan
-HOST-SUFFIX,zte.home,Lan
 IP-CIDR,0.0.0.0/8,Lan
 IP-CIDR,10.0.0.0/8,Lan
 IP-CIDR,100.64.0.0/10,Lan

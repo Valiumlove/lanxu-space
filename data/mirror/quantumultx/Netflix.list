@@ -2,8 +2,9 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-10-29 10:53:31
-# HOST: 1
+# UPDATED: 2026-12-02 12:06:25
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetflixIP.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Netflix.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Netflix.list https://raw.githubusercontent.com/QiuSimons/Netflix_IP/master/getflix.txt
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 # HOST-SUFFIX: 28
 # HOST-WILDCARD: 1
 # HOST-KEYWORD: 4
@@ -11,7 +12,6 @@
 # IP-CIDR: 1386
 # IP6-CIDR: 199
 
-HOST,netflix.com.edgesuite.net,Netflix
 HOST-SUFFIX,fast.com,Netflix
 HOST-SUFFIX,flxvpn.net,Netflix
 HOST-SUFFIX,netflix.ca,Netflix

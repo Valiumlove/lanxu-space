@@ -2,11 +2,12 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-01 00:37:54
+# UPDATED: 2026-12-02 12:06:30
+# SOURCES: https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/LocalAreaNetwork.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/LAN.list https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/lancidr.txt https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/private.txt https://raw.githubusercontent.com/Loyalsoldier/surge-rules/release/ruleset/private.txt https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/LAN.yaml https://ruleset.skk.moe/List/ip/lan.conf https://ruleset.skk.moe/List/non_ip/lan.conf
+# LICENSE: CC BY-SA 4.0; 未声明许可证; GPL-3.0; AGPL-3.0
 no_resolve: true
 domain_set:
   - 7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe
-  - asusrouter.com
   - aterm.me
   - console.gl-inet.com
   - homerouter.cpe
@@ -14,20 +15,14 @@ domain_set:
   - local.adguard.org
   - localhost.weixin.qq.com
   - localhost.work.weixin.qq.com
-  - miwifi.com
   - mobile.hotspot
   - ntt.setup
   - oasisauth.h3c.com
   - pi.hole
   - repeater.asus.com
   - router.asus.com
-  - routerlogin.com
   - setmeup.arubanetworks.com
-  - tplogin.cn
   - unifi
-  - www.asusrouter.com
-  - www.miwifi.com
-  - www.routerlogin.com
 domain_suffix_set:
   - 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
   - 10.in-addr.arpa
@@ -144,7 +139,6 @@ domain_suffix_set:
   - localhost.ptlogin2.qq.com
   - localhost.sec.qq.com
   - miwifi.com
-  - my.router
   - p.to
   - peiluyou.com
   - phicomm.me
@@ -164,7 +158,6 @@ domain_suffix_set:
   - ts.net
   - ui.direct
   - wifi.cmcc
-  - zte.home
 ip_cidr_set:
   - 0.0.0.0/8
   - 10.0.0.0/8

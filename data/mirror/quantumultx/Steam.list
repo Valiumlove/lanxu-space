@@ -2,34 +2,20 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-28 16:51:07
-# HOST: 19
-# HOST-SUFFIX: 64
+# UPDATED: 2026-12-02 12:06:25
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Steam.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Steam.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Game/Steam.list https://raw.githubusercontent.com/dler-io/Rules/main/Clash/Provider/Steam.yaml
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
+# HOST: 6
+# HOST-SUFFIX: 60
 # HOST-KEYWORD: 3
 # IP-CIDR: 12
 
 HOST,a4e8s8k3.map2.ssl.hwcdn.net,Steam
-HOST,alibaba.cdn.steampipe.steamcontent.com,Steam
-HOST,f3b7q2p3.ssl.hwcdn.net,Steam
 HOST,lv.queniujq.cn,Steam
-HOST,steambroadcast.akamaized.net,Steam
-HOST,steamcdn-a.akamaihd.net,Steam
 HOST,steamcloudsweden.blob.core.windows.net,Steam
-HOST,steamcommunity-a.akamaihd.net,Steam
 HOST,steamcommunity-a.akamaihd.net.edgesuite.net,Steam
-HOST,steammobile.akamaized.net,Steam
-HOST,steampipe-kr.akamaized.net,Steam
-HOST,steampipe-partner.akamaized.net,Steam
-HOST,steampipe.akamaized.net,Steam
-HOST,steamstore-a.akamaihd.net,Steam
 HOST,steamugcquincy.blob.core.windows.net,Steam
-HOST,steamusercontent-a.akamaihd.net,Steam
-HOST,steamuserimages-a.akamaihd.net,Steam
-HOST,steamvideo-a.akamaihd.net,Steam
 HOST,xz.pphimalayanrt.com,Steam
-HOST-SUFFIX,cdn-ali.content.steamchina.com,Steam
-HOST-SUFFIX,cdn-qc.content.steamchina.com,Steam
-HOST-SUFFIX,cdn-ws.content.steamchina.com,Steam
 HOST-SUFFIX,client-update.queniuqe.com,Steam
 HOST-SUFFIX,csgo.com.cn,Steam
 HOST-SUFFIX,csgo.wmsj.cn,Steam
@@ -74,7 +60,6 @@ HOST-SUFFIX,steamos.cloud,Steam
 HOST-SUFFIX,steampipe-kr.akamaized.net,Steam
 HOST-SUFFIX,steampipe-partner.akamaized.net,Steam
 HOST-SUFFIX,steampipe.akamaized.net,Steam
-HOST-SUFFIX,steampipe.steamcontent.tnkjmec.com,Steam
 HOST-SUFFIX,steampowered.com,Steam
 HOST-SUFFIX,steampowered.com.8686c.com,Steam
 HOST-SUFFIX,steamserver.net,Steam

@@ -2,16 +2,17 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-11-17 20:32:15
-# DOMAIN: 1
+# UPDATED: 2026-12-02 12:06:27
+# SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetflixIP.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Netflix.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Netflix.list https://raw.githubusercontent.com/QiuSimons/Netflix_IP/master/getflix.txt
+# LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 # DOMAIN-SUFFIX: 28
 # DOMAIN-KEYWORD: 4
+# DOMAIN-WILDCARD: 1
 # USER-AGENT: 1
 # IP-CIDR: 1386
 # IP-CIDR6: 199
 # PROCESS-NAME: 1
 
-DOMAIN,netflix.com.edgesuite.net
 DOMAIN-SUFFIX,fast.com
 DOMAIN-SUFFIX,flxvpn.net
 DOMAIN-SUFFIX,netflix.ca
@@ -44,6 +45,7 @@ DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
 DOMAIN-KEYWORD,dualstack.apiproxy-
 DOMAIN-KEYWORD,dualstack.ichnaea-web-
 DOMAIN-KEYWORD,netflixdnstest
+DOMAIN-WILDCARD,netflixdnstest*.com
 USER-AGENT,Argo*
 IP-CIDR,103.87.204.0/22,no-resolve
 IP-CIDR,103.87.205.0/24,no-resolve
