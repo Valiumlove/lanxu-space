@@ -51,7 +51,7 @@ function rulePage(name, info) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(name)}${cn ? `（${esc(cn)}）` : ""} 规则集 · Lanxu Space</title>
 <meta name="description" content="${esc(name)}${cn ? ` ${esc(cn)}` : ""} 代理规则集，覆盖 Surge / Mihomo / Quantumult X / Loon / Shadowrocket / Stash / SingBox / Egern 八个客户端，每日自动更新。">
-<link rel="canonical" href="${SITE}/rules/${enc}.html">
+<link rel="canonical" href="${SITE}/rules/${enc}">
 <meta property="og:title" content="${esc(name)} 规则集 · Lanxu Space">
 <meta property="og:description" content="${esc(cn || name)} · 八客户端规则集，每日自动更新">
 <meta property="og:type" content="website">
@@ -95,7 +95,7 @@ async function main() {
     const info = merged.get(n);
     const stale = CLIENTS.some((c) => info.clients[c]?.stale);
     const cn = info.chinese_name && info.chinese_name !== n ? info.chinese_name : "";
-    return `<li><a href="/rules/${encodeURIComponent(n)}.html">${esc(n)}</a>${cn ? ` · ${esc(cn)}` : ""}${stale ? " · <span>冻结</span>" : ""}</li>`;
+    return `<li><a href="/rules/${encodeURIComponent(n)}">${esc(n)}</a>${cn ? ` · ${esc(cn)}` : ""}${stale ? " · <span>冻结</span>" : ""}</li>`;
   }).join("\n");
   await writeFile(join(stage, "index.html"), `<!DOCTYPE html>
 <html lang="zh-CN">
@@ -120,7 +120,7 @@ ${items}
 </body>
 </html>
 `);
-  const urls = [`${SITE}/rules/`, ...names.map((n) => `${SITE}/rules/${encodeURIComponent(n)}.html`)];
+  const urls = [`${SITE}/rules/`, ...names.map((n) => `${SITE}/rules/${encodeURIComponent(n)}`)];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n")}\n</urlset>\n`;
   const smTmp = join(ROOT, ".sitemap-rules.tmp");
   await writeFile(smTmp, sitemap);
