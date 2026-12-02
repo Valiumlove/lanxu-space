@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://lanxu-space.pages.dev/sitemap.xml
+Sitemap: https://lanxu-space.pages.dev/sitemap-rules.xml
