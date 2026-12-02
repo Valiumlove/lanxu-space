@@ -13,8 +13,8 @@ const DATA = join(ROOT, "data");
 const TIMEOUT_MS = 15000;
 
 const REPO = "Valiumlove/MultiClientProxyCore";
-const RAW = `https://raw.githubusercontent.com/${REPO}/main`;
-const JSDELIVR = `https://cdn.jsdelivr.net/gh/${REPO}@main`;
+const RAW = `https://raw.githubusercontent.com/${REPO}/release`;
+const JSDELIVR = `https://cdn.jsdelivr.net/gh/${REPO}@release`;
 
 // 上游死了也别全军覆没：目录只依赖这一个仓库 + 两个站。
 // 规则文件本身有 1185×3 个，全镜像不现实；只镜像置顶的 10 个常用规则 ×3 客户端，
