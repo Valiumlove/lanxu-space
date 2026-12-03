@@ -1536,6 +1536,12 @@ h1 {
   gap:3px
 }
 
+.footer-rules-link {
+  color: #007aff;
+  font-size: 12px;
+  font-weight: 600
+}
+
 .site-footer .icon {
   width: 11px;
   height:11px
