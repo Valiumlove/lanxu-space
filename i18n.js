@@ -50,6 +50,7 @@
     "banner.text": ["从一条规则开始，打造更合心意的连接体验。", "Start with a rule. Build connections that work for you."],
     "banner.start": ["开始使用", "Get started"],
     "footer.credit": ["内容归各作者所有", "Content belongs to its respective authors"],
+    "footer.rulesIndex": ["全部规则索引", "All rule sets"],
     "docs.surge": ["Surge 官方文档", "Surge documentation"],
     "docs.egern": ["Egern 官方文档", "Egern documentation"],
     "docs.mihomo": ["Mihomo 官方文档", "Mihomo documentation"],
