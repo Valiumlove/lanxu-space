@@ -2,7 +2,7 @@
 # AUTHOR: MultiClientProxyCore
 # REPO: https://github.com/Valiumlove/MultiClientProxyCore
 # SITE: https://lanxu-space.pages.dev
-# UPDATED: 2026-12-02 12:06:27
+# UPDATED: 2026-12-04 04:20:02
 # SOURCES: https://github.com/v2fly/domain-list-community https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Providers/Ruleset/Netflix.yaml https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Netflix.list https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/NetflixIP.list https://raw.githubusercontent.com/GeQ1an/Rules/master/QuantumultX/Filter/Optional/Netflix.list https://raw.githubusercontent.com/LM-Firefly/Rules/master/Global-Services/Netflix.list https://raw.githubusercontent.com/QiuSimons/Netflix_IP/master/getflix.txt
 # LICENSE: MIT; CC BY-SA 4.0; 未声明许可证
 # DOMAIN-SUFFIX: 28
@@ -1324,7 +1324,7 @@ IP-CIDR,52.61.193.0/24,no-resolve
 IP-CIDR,52.61.40.104/29,no-resolve
 IP-CIDR,52.66.194.128/26,no-resolve
 IP-CIDR,52.7.0.0/16,no-resolve
-IP-CIDR,52.71.40.0/16,no-resolve
+IP-CIDR,52.71.0.0/16,no-resolve
 IP-CIDR,52.72.0.0/16,no-resolve
 IP-CIDR,52.76.127.0/24,no-resolve
 IP-CIDR,52.78.247.128/26,no-resolve
