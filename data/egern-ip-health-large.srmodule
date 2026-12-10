@@ -1,4 +1,4 @@
-name: "IP 连通小组件（仅支持大组件）"
+name: "IP连通状态-大组件"
 description: "在Egern 主屏幕／锁屏小组件里显示当前出口IP的 健康分、原生/机房类型、ASN、AI和流媒体可用情况。有bug反馈尽量修 ！"
 author: "Muse for Candy"
 icon: "shield.checkered"
@@ -25,7 +25,7 @@ env_schema:
     default_value: "IP"
 scriptings:
   - generic:
-      name: "IP连通"
+      name: "IP连通状态-大组件"
       script_url: "https://raw.githubusercontent.com/kaifangshijie/Egern/main/ip-health-widget.js"
       timeout: 30
       update_interval: 3600
@@ -36,7 +36,7 @@ scriptings:
         REFRESH_MINUTES: "10"
         LABEL: "IP"
 widgets:
-  - name: "IP连通"
+  - name: "IP连通状态-大组件"
     env:
       POLICY: ""
       IP: ""
