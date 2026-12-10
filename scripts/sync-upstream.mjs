@@ -18,7 +18,7 @@ const JSDELIVR = `https://cdn.jsdelivr.net/gh/${REPO}@release`;
 
 // 上游死了也别全军覆没：目录只依赖这一个仓库 + 两个站。
 // 规则文件本身有 1185×3 个，全镜像不现实；只镜像置顶的 10 个常用规则 ×3 客户端，
-// 以及 egern-source.js 里写死的 6 个 Egern 文件。Advertising / Privacy 这类几十万行的
+// 以及 egern-source.js 里写死的 8 个 Egern 文件。Advertising / Privacy 这类几十万行的
 // 大表刻意排除——它们只走 jsDelivr 第二通道，不进仓库。
 const FEATURED_RULES = [
   "Apple", "GitHub", "YouTube", "OpenAI", "Telegram",
@@ -32,6 +32,8 @@ const EGERN_FILES = [
   { url: "https://raw.githubusercontent.com/sub-store-org/Sub-Store/master/config/Egern.yaml", out: "data/egern-sub-store.yaml" },
   { url: "https://raw.githubusercontent.com/chavyleung/scripts/master/box/rewrite/boxjs.rewrite.surge.sgmodule", out: "data/egern-boxjs.sgmodule" },
   { url: "https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/modules/script-hub.surge.sgmodule", out: "data/egern-script-hub.sgmodule" },
+  { url: "https://raw.githubusercontent.com/kaifangshijie/Egern2/main/ip-health.srmodule", out: "data/egern-ip-health-medium.srmodule" },
+  { url: "https://raw.githubusercontent.com/kaifangshijie/Egern/main/ip-health.srmodule", out: "data/egern-ip-health-large.srmodule" },
 ];
 
 // 浏览器标识：yfamily 在 GitHub Actions 上回 403（2026-11-29 手动补跑时），
