@@ -254,6 +254,11 @@ button:active:not(:disabled),.button:active {
   background:rgba(255,255,255,.6)
 }
 
+.github-link {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
 .theme-toggle .icon {
   width: 18px;
   height:18px
