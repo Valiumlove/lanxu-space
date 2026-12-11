@@ -70,7 +70,13 @@ function renderIcons(root = document) {
   });
 }
 
-const PAGE_SIZE = 12;
+const BATCH_SIZE = 36;
+const scrollSupported = "IntersectionObserver" in window;
+let currentVisible = [];
+let renderedCount = 0;
+let lastFilterKey = "";
+let scrollSentinel = null;
+let scrollObserver = null;
 const tr = (zh, en, params) => siteI18n.text(zh, en, params);
 const egernResources = typeof EGERN_RESOURCES === "undefined" ? [] : EGERN_RESOURCES;
 const egernNonRuleResources = egernResources.filter((resource) => resource.type !== "rule");
@@ -163,7 +169,6 @@ function viewUrl(resourceId = resourceDialog.open ? selectedResource?.id : pendi
   if (state.query) url.searchParams.set("q", state.query);
   if (state.sort !== "recommended") url.searchParams.set("sort", state.sort);
   if (state.savedOnly) url.searchParams.set("saved", "1");
-  if (state.page > 1) url.searchParams.set("page", state.page);
   if (resourceId) url.searchParams.set("resource", resourceId);
   return url;
 }
@@ -480,6 +485,31 @@ function renderCatalogStatuses() {
   hubStatus.dataset.mode = egernHubMode;
 }
 
+function updateScrollStatus() {
+  const status = document.getElementById("scroll-status");
+  if (!status) return;
+  const total = currentVisible.length;
+  const shown = Math.min(renderedCount, total);
+  status.hidden = total <= BATCH_SIZE;
+  status.textContent = shown >= total
+    ? tr("已全部显示 · 共 {total} 个", "All {total} shown", { total: formatNumber(total) })
+    : tr("已显示 {shown} / {total} · 继续下滑加载更多", "Showing {shown} of {total} · Keep scrolling for more", { shown: formatNumber(shown), total: formatNumber(total) });
+}
+
+function appendBatch() {
+  if (renderedCount >= currentVisible.length) return;
+  const next = currentVisible.slice(renderedCount, renderedCount + BATCH_SIZE);
+  renderedCount += next.length;
+  resourceGrid.insertAdjacentHTML("beforeend", next.map(resourceMarkup).join(""));
+  siteMotion.observe(resourceGrid);
+  updateScrollStatus();
+  // Re-arm so a still-visible sentinel keeps loading until the page fills.
+  if (scrollObserver && scrollSentinel) {
+    scrollObserver.unobserve(scrollSentinel);
+    if (renderedCount < currentVisible.length) scrollObserver.observe(scrollSentinel);
+  }
+}
+
 function renderResources() {
   if (!supportsResourceType(state.type)) {
     state.type = "all";
@@ -511,14 +541,18 @@ function renderResources() {
     visible.sort((a, b) =>
       (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     );
-  const pageCount = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
-  // A partial snapshot must not erase a page restored from a shared URL.
-  if (!refreshing) state.page = Math.min(state.page, pageCount);
-  const displayPage = Math.min(state.page, pageCount);
-  const offset = (displayPage - 1) * PAGE_SIZE;
+  const filterKey = [state.client, state.type, state.category, query, state.savedOnly, state.sort].join("|");
+  if (filterKey !== lastFilterKey) {
+    lastFilterKey = filterKey;
+    // A shared URL may carry a legacy page number; render at least that deep.
+    renderedCount = Math.max(BATCH_SIZE, state.page > 1 ? state.page * 12 : 0);
+  }
+  currentVisible = visible;
+  if (!scrollSupported) renderedCount = visible.length;
+  renderedCount = Math.max(renderedCount, Math.min(BATCH_SIZE, visible.length));
   siteMotion.release(resourceGrid);
   resourceGrid.innerHTML = visible
-    .slice(offset, offset + PAGE_SIZE)
+    .slice(0, renderedCount)
     .map(resourceMarkup)
     .join("");
   resourceGrid.hidden = !visible.length;
@@ -554,11 +588,7 @@ function renderResources() {
     state.category === "all" &&
     !state.savedOnly &&
     !query;
-  document.getElementById("pagination").hidden = pageCount <= 1;
-  document.getElementById("page-summary").textContent =
-    tr("第 {page} / {total} 页", "Page {page} / {total}", { page: displayPage, total: pageCount });
-  document.getElementById("previous-page").disabled = state.page <= 1;
-  document.getElementById("next-page").disabled = state.page >= pageCount;
+  updateScrollStatus();
   document.querySelectorAll("[data-type]").forEach((button) => {
     button.hidden = !supportsResourceType(button.dataset.type);
     if (button.dataset.type === "module") {
@@ -1574,15 +1604,12 @@ document
   .getElementById("download-resource")
   .addEventListener("click", downloadResource);
 
-for (const [id, step] of [
-  ["previous-page", -1],
-  ["next-page", 1],
-]) {
-  document.getElementById(id).addEventListener("click", () => {
-    state.page += step;
-    commitViewChange();
-    siteMotion.scrollTo(document.querySelector(".resource-toolbar"));
-  });
+scrollSentinel = document.getElementById("scroll-sentinel");
+if (scrollSupported && scrollSentinel) {
+  scrollObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) appendBatch();
+  }, { rootMargin: "800px 0px" });
+  scrollObserver.observe(scrollSentinel);
 }
 
 document.getElementById("theme-toggle").addEventListener("click", () => {

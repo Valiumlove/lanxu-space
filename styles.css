@@ -2923,3 +2923,15 @@ html[lang="en"] .hero-description {
 @media(min-width:480px) and (max-width:720px) {
   .client-switch { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
 }
+
+#scroll-sentinel {
+  height: 1px;
+}
+
+.scroll-status {
+  margin-top: 29px;
+  padding-top: 5px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}

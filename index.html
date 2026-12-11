@@ -25,7 +25,7 @@
     <link rel="icon" href="favicon.ico?v=bars-a1" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
-    <link rel="stylesheet" href="styles.css?v=optimized-2" />
+    <link rel="stylesheet" href="styles.css?v=optimized-3" />
     <script src="i18n.js?v=optimized-2" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
@@ -39,7 +39,7 @@
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
     <script src="icon-source.js?v=icons-collection-2" defer></script>
-    <script src="app.js?v=optimized-4" defer></script>
+    <script src="app.js?v=optimized-5" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -276,17 +276,8 @@
                 <span data-i18n="empty.reset">查看全部资源</span> <span data-icon="arrow-right"></span>
               </button>
             </div>
-            <nav
-              class="pagination"
-              id="pagination"
-              aria-label="资源分页"
-              data-i18n-aria-label="pagination.label"
-              hidden
-            >
-              <button id="previous-page" data-i18n="pagination.previous">← 上一页</button>
-              <p id="page-summary" aria-live="polite"></p>
-              <button id="next-page" data-i18n="pagination.next">下一页 →</button>
-            </nav>
+            <div id="scroll-sentinel" aria-hidden="true"></div>
+            <p class="scroll-status" id="scroll-status" aria-live="polite" hidden></p>
           </div>
         </div>
       </section>
