@@ -4,14 +4,14 @@
 
   const STORAGE_KEY = "lanxu-space-language";
   const messages = {
-    "page.title": ["Lanxu Space · 让连接更从容", "Lanxu Space · Better connections"],
-    "page.description": ["整理 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 规则及资源。发现、预览、收藏，让每一次连接更从容。", "Explore rules and resources for Surge, Egern, Mihomo, Quantumult X, Loon, Shadowrocket, Stash and Sing-box."],
+    "page.title": ["Lanxu Space · 连接世界，不必折腾", "Lanxu Space · Connect without the fuss"],
+    "page.description": ["一站收录 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 八款代理软件的规则、模块与小组件。搜到，导入，就这么简单。", "Rules, modules and widgets for Surge, Egern, Mihomo, Quantumult X, Loon, Shadowrocket, Stash and Sing-box. Find it, import it — that's it."],
     "brand.home": ["Lanxu Space 首页", "Lanxu Space home"],
     "header.guide": ["使用指南", "Guide"],
     "header.clients": ["八款客户端", "8 proxy clients"],
     "header.language": ["选择网站语言", "Choose site language"],
-    "hero.title": ["让连接世界，<br />变得<span class=\"highlight\">从容一点<span class=\"highlight-dot\">.</span></span>", "Connect your world.<br /><span class=\"highlight\">A little easier<span class=\"highlight-dot\">.</span></span>"],
-    "hero.description": ["好用的规则、实用的模块、恰到好处的小组件。<br />为八款代理客户端，整理你的每一种连接。", "Useful rules, thoughtful modules and handy widgets.<br />Resources organized for eight proxy clients."],
+    "hero.title": ["连接世界，<br /><span class=\"highlight\">不必折腾<span class=\"highlight-dot\">.</span></span>", "Connect your world.<br /><span class=\"highlight\">No fuss<span class=\"highlight-dot\">.</span></span>"],
+    "hero.description": ["规则、模块、小组件与图标集，为八款代理客户端整理成册。<br />搜到，导入，就这么简单。", "Rules, modules, widgets and icon packs, organized for eight proxy clients.<br />Find it, import it — that's it."],
     "client.choose": ["选择客户端", "Choose a client"],
     "detail.metadata": ["资源信息", "Resource information"],
     "hero.explore": ["发现好资源", "Explore resources"],
