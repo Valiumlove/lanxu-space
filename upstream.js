@@ -830,6 +830,12 @@ function mapEgernHubResources(catalog) {
       ? entry.warnings.filter((warning) => typeof warning === "string" && warning.trim())
       : [];
     const type = entry.kind === "widgets" ? "widget" : "module";
+    // fmz200 ships blockAds and blockAdsV1 under the same display name;
+    // suffix the V1 compatibility build so the two cards are distinguishable.
+    const displayName = /blockAdsV1\./i.test(`${entry.upstream || ""} ${entry.file || ""}`) &&
+      !entry.name.includes("V1")
+      ? `${entry.name}（V1）`
+      : entry.name;
     const tags = [
       entry.category || categoryInfo.name,
       entry.format === "egern"
@@ -844,7 +850,7 @@ function mapEgernHubResources(catalog) {
       client: "egern",
       kind: entry.kind,
       format: entry.format,
-      name: entry.name,
+      name: displayName,
       type,
       category,
       categorySource: classification.source,
@@ -854,7 +860,7 @@ function mapEgernHubResources(catalog) {
       thumbnailUrl: encodedIcon
         ? new URL(encodedIcon, EGERN_HUB_UPSTREAM.homeUrl).href
         : "",
-      description: entry.description?.trim() || ResourceMetadata.fallbackDescription({ name: entry.name, type }),
+      description: entry.description?.trim() || ResourceMetadata.fallbackDescription({ name: displayName, type }),
       tags,
       ...style,
       filename: entry.file.split("/").pop(),
@@ -885,7 +891,7 @@ function mapEgernHubResources(catalog) {
       warnings,
       featured: false,
       installUrl:
-        `egern:/modules/new?name=${encodeURIComponent(entry.name)}&url=${encodeURIComponent(sourceUrl)}`,
+        `egern:/modules/new?name=${encodeURIComponent(displayName)}&url=${encodeURIComponent(sourceUrl)}`,
       instructions: [
         `此 ${type === "widget" ? "小组件" : "模块"} 来自 Egern Hub，文件是可直接添加到 Egern 的 YAML。点击「导入 Egern」或在 Egern「工具 → 模块」粘贴资源链接。`,
         entry.mitm ? "此配置涉及 MITM；启用前请检查配置说明，并按需设置证书与主机名。" : "",
