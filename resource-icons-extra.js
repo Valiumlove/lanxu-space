@@ -280,7 +280,7 @@ gog.com|GOG|Gog
 blizzard.com|Blizzard|Blizzard,暴雪
 battle.net|Battle.net|Battle.net
 ea.com|Electronic Arts|EA,Origin
-ubisoft.com|Ubisoft|Ubisoft,UBI,Assassin'sCreed
+ubisoft.com|Ubisoft|Ubisoft,UBI,Assassin'sCreed,AssassinsCreed
 playstation.com|PlayStation|PlayStation
 xbox.com|Xbox|Xbox
 nintendo.com|Nintendo|Nintendo,switch游戏
@@ -838,8 +838,8 @@ arphic.com|文鼎科技|Arphic,文鼎科技
 artstation.com|ArtStation|ArtStation
 asahi.com|朝日新闻|Asahi,朝日新闻
 asobostudio.com|Asobo游戏工作室|Asobo,Asobo游戏工作室
-ubisoft.com|刺客教条 奥德赛|Assassin'sCreed-Odyssey,刺客教条 奥德赛
-ubisoft.com|刺客教条 起源|Assassin'sCreed-Origins,刺客教条 起源
+ubisoft.com|刺客教条 奥德赛|Assassin'sCreed-Odyssey,AssassinsCreed-Odyssey,刺客教条 奥德赛
+ubisoft.com|刺客教条 起源|Assassin'sCreed-Origins,AssassinsCreed-Origins,刺客教条 起源
 asus.com|华硕|ASUS,华硕
 atlassian.com|Atlassian|Atlassian
 att.com|AT&T|ATT,AT&T

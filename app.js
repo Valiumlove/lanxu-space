@@ -1807,7 +1807,7 @@ const bundledCatalogsReady = ensureClientCatalogs(state.client);
 // fetch it in the background and re-render so brand icons upgrade in place.
 {
   const extraScript = document.createElement("script");
-  extraScript.src = "resource-icons-extra.js?v=icons-1";
+  extraScript.src = "resource-icons-extra.js?v=icons-2";
   extraScript.onload = () => renderResources();
   document.head.appendChild(extraScript);
 }
