@@ -1966,23 +1966,23 @@ h1 {
 }
 
 [data-theme="dark"] {
-  --page: #1b1924;
-  --surface: #292733;
+  --page: #000000;
+  --surface: #0d0d10;
   --ink: #f0eef6;
   --secondary: #b1adbd;
   --muted: #9691a5;
   --line: rgba(216,209,235,.09);
-  --grouped: #34313f;
+  --grouped: #17171c;
   --accent: #163e68;
   --accent-soft: #16324e;
   --accent-strong: #0a84ff;
-  --glass: rgba(44,41,57,.72);
+  --glass: rgba(16,16,20,.78);
   --shadow: 0 16px 45px -18px #0005;
   color-scheme:dark
 }
 
 [data-theme="dark"] body {
-  background:radial-gradient(ellipse 85% 30% at 100% 0%,#312b45,transparent 90%),linear-gradient(145deg,#201d2b,#1b1a25 55%,#1b2130)
+  background:#000000
 }
 
 [data-theme="dark"] .resource-card,[data-theme="dark"] .resource-dialog,[data-theme="dark"] .guide-dialog {
@@ -2008,7 +2008,7 @@ h1 {
   border-color:#ffffff06
 }
 
-[data-theme="dark"] .card-tag,[data-theme="dark"] .theme-toggle {
+[data-theme="dark"] .card-tag,[data-theme="dark"] .theme-toggle,[data-theme="dark"] .github-link {
   background:#ffffff08
 }
 
