@@ -7,7 +7,7 @@
     <meta
       name="description"
       data-i18n-content="page.description"
-      content="整理 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 规则。发现、预览、收藏，让每一次连接更从容。"
+      content="整理 Surge、Egern、Mihomo、Quantumult X、Loon、Shadowrocket、Stash 与 Sing-box 规则。发现、预览、复制，让每一次连接更从容。"
     />
     <!-- 分享预览标签，删了 Telegram/微信里预览会变回旧图 -->
     <meta property="og:type" content="website" />
@@ -39,7 +39,7 @@
     <script src="resource-content.js?v=optimized-2" defer></script>
     <script src="resource-i18n.js?v=optimized-2" defer></script>
     <script src="icon-source.js?v=icons-collection-2" defer></script>
-    <script src="app.js?v=optimized-5" defer></script>
+    <script src="app.js?v=optimized-6" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -229,11 +229,6 @@
           <aside class="sidebar" aria-label="资源分类" data-i18n-aria-label="resources.categories">
             <div class="sidebar-label" data-i18n="resources.browseCategories">浏览分类</div>
             <div class="category-list" id="category-list"></div>
-            <div class="sidebar-line"></div>
-            <button id="saved-filter" class="category-button saved-filter">
-              <span data-icon="bookmark"></span><span data-i18n="resources.saved">我的收藏</span
-              ><span class="category-count" id="saved-count">0</span>
-            </button>
             <div class="sidebar-tip">
               <span class="tip-symbol" data-icon="sparkles"></span>
               <h3 data-i18n="resources.tipTitle">从容配置，轻松上手</h3>
@@ -495,7 +490,6 @@
       <button class="nav-item" data-nav="widget" hidden><span data-icon="window"></span><span class="nav-label" data-i18n="nav.widgets">小组件</span></button>
       <button class="nav-item" data-nav="rule"><span data-icon="layers"></span><span class="nav-label" data-i18n="nav.rules">规则</span></button>
       <button class="nav-item" data-nav="module"><span data-icon="box"></span><span class="nav-label" data-i18n="nav.modules">模块</span></button>
-      <button class="nav-item saved-nav" data-nav="saved"><span data-icon="bookmark"></span><span class="nav-label" data-i18n="nav.saved">收藏</span><span id="nav-saved-count" hidden>0</span></button>
       <button class="nav-item" data-nav="icons"><span data-icon="image-stack"></span><span class="nav-label" data-i18n="nav.icons">图标集</span></button>
     </nav>
     <div class="toast" id="toast" role="status" aria-live="polite">

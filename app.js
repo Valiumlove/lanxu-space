@@ -94,7 +94,6 @@ const yfamilyCatalogLoading = Object.fromEntries(yfamilyClientIds.map((client) =
 const yfamilyCatalogModes = Object.fromEntries(yfamilyClientIds.map((client) => [client, "loading"]));
 let egernHubResources = [];
 let importedModules = [];
-let saved = new Set();
 let selectedResource = null;
 let selectedDetailTab = "code";
 let selectedRawContent = null;
@@ -153,7 +152,7 @@ function readViewUrl() {
     category: categories.some((category) => category.id === params.get("category")) ? params.get("category") : "all",
     query: params.get("q") || "",
     sort: ["recommended", "name", "type", "latest"].includes(params.get("sort")) ? params.get("sort") : "recommended",
-    savedOnly: params.get("saved") === "1",
+    savedOnly: false,
     page: Number.isSafeInteger(page) && page > 0 ? page : 1,
   });
   pendingResourceId = resourceId && resourceId.length <= 2048 ? resourceId : null;
@@ -168,7 +167,6 @@ function viewUrl(resourceId = resourceDialog.open ? selectedResource?.id : pendi
   if (state.category !== "all") url.searchParams.set("category", state.category);
   if (state.query) url.searchParams.set("q", state.query);
   if (state.sort !== "recommended") url.searchParams.set("sort", state.sort);
-  if (state.savedOnly) url.searchParams.set("saved", "1");
   if (resourceId) url.searchParams.set("resource", resourceId);
   return url;
 }
@@ -196,9 +194,7 @@ function setMainView(view, scroll = true) {
   document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
     const active = iconsView
       ? button.dataset.nav === "icons"
-      : state.savedOnly
-        ? button.dataset.nav === "saved"
-        : button.dataset.nav === state.type;
+      : button.dataset.nav === state.type;
     button.classList.toggle("active", active);
     if (active) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
@@ -210,29 +206,7 @@ function setMainView(view, scroll = true) {
     siteMotion.scrollTo(document.getElementById("explore"));
   }
 }
-const legacyFavorites = {
-  apple: "surge:Apple",
-  github: "surge:GitHub",
-  telegram: "surge:Telegram",
-  lan: "surge:Lan",
-  microsoft: "surge:Microsoft",
-  privacy: "surge:Privacy",
-  "egern:apple-rule": "egern:Apple",
-  "egern:google-rule": "egern:Google",
-  "egern:telegram-rule": "egern:Telegram",
-};
-
 try {
-  const storedSaved = JSON.parse(
-    localStorage.getItem("surge-space-saved") || "[]",
-  );
-  if (Array.isArray(storedSaved)) {
-    saved = new Set(
-      storedSaved
-        .filter((id) => typeof id === "string")
-        .map((id) => legacyFavorites[id] || id),
-    );
-  }
   const storedTheme = localStorage.getItem("surge-space-theme");
   if (
     storedTheme === "dark" ||
@@ -385,7 +359,6 @@ document.addEventListener(
 
 function resourceMarkup(resource) {
   const view = resourceI18n(resource);
-  const isSaved = saved.has(resource.id);
   const id = escapeHtml(resource.id);
   const name = escapeHtml(view.name);
   const brand = getResourceBrand(resource);
@@ -403,7 +376,6 @@ function resourceMarkup(resource) {
         <div class="resource-icon${brand ? " has-brand-icon" : ""}${resource.thumbnailUrl ? " has-thumbnail" : ""}" style="--icon-bg:${resource.background};--icon-color:${resource.color}">${resourceIconMarkup(resource, brand)}</div>
         <div class="card-top-right">
           <span class="type-label ${resource.type}">${typeLabel(resource)}</span>
-          <button class="favorite-button ${isSaved ? "saved" : ""}" data-save="${id}" aria-label="${escapeHtml(isSaved ? tr("取消收藏 {name}", "Unsave {name}", { name: view.name }) : tr("收藏 {name}", "Save {name}", { name: view.name }))}" aria-pressed="${isSaved}">${icon("bookmark")}</button>
         </div>
       </div>
       <button class="card-title-button" data-preview="${id}"><h3 class="card-title">${name}${resource.featured ? `<span class="featured-label">${tr("常用", "Popular")}</span>` : ""}</h3></button>
@@ -530,7 +502,6 @@ function renderResources() {
       matchesClient(resource) &&
       (state.type === "all" || resource.type === state.type) &&
       (state.category === "all" || resource.category === state.category) &&
-      (!state.savedOnly || saved.has(resource.id)) &&
       (!query || resourceSearchText(resource).includes(query)),
   );
   if (state.sort === "name")
@@ -541,7 +512,7 @@ function renderResources() {
     visible.sort((a, b) =>
       (b.updatedAt || "").localeCompare(a.updatedAt || ""),
     );
-  const filterKey = [state.client, state.type, state.category, query, state.savedOnly, state.sort].join("|");
+  const filterKey = [state.client, state.type, state.category, query, state.sort].join("|");
   if (filterKey !== lastFilterKey) {
     lastFilterKey = filterKey;
     // A shared URL may carry a legacy page number; render at least that deep.
@@ -602,7 +573,7 @@ function renderResources() {
     button.setAttribute("aria-selected", String(active));
   });
   document.querySelectorAll(".floating-nav [data-nav]").forEach((button) => {
-    button.hidden = button.dataset.nav !== "saved" && button.dataset.nav !== "icons" && !supportsResourceType(button.dataset.nav);
+    button.hidden = button.dataset.nav !== "icons" && !supportsResourceType(button.dataset.nav);
     if (button.dataset.nav === "module") {
       const label = button.querySelector(".nav-label");
       if (label) label.textContent = typeName({ type: "module", client: state.client });
@@ -611,9 +582,7 @@ function renderResources() {
     }
     const active = activeMainView === "icons"
       ? button.dataset.nav === "icons"
-      : state.savedOnly
-        ? button.dataset.nav === "saved"
-        : button.dataset.nav === state.type;
+      : button.dataset.nav === state.type;
     button.classList.toggle("active", active);
     if (active) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
@@ -624,18 +593,6 @@ function renderResources() {
     button.setAttribute("aria-pressed", String(active));
   });
   const clientResources = resources.filter(matchesClient);
-  const availableSaved = clientResources.filter((resource) =>
-    saved.has(resource.id),
-  ).length;
-  document.getElementById("saved-count").textContent = availableSaved;
-  document.getElementById("nav-saved-count").textContent = availableSaved;
-  document.getElementById("nav-saved-count").hidden = !availableSaved;
-  document
-    .getElementById("saved-filter")
-    .classList.toggle("active", state.savedOnly);
-  document
-    .getElementById("saved-filter")
-    .setAttribute("aria-pressed", String(state.savedOnly));
   const counts = { all: clientResources.length };
   for (const type of ["rule", "module", "widget"])
     counts[type] = clientResources.filter((resource) => resource.type === type).length;
@@ -1039,27 +996,6 @@ async function copyResource(id, button, mode = "link") {
     toast(tr("复制未成功，请在配置详情中选择文字复制", "Copy failed. Select and copy the text in the configuration details."));
     if (!resourceDialog.open) openResource(resource.id);
   }
-}
-
-function toggleSaved(id) {
-  const resource = resources.find((item) => item.id === id);
-  if (saved.has(id)) saved.delete(id);
-  else saved.add(id);
-  try {
-    localStorage.setItem("surge-space-saved", JSON.stringify([...saved]));
-  } catch {
-    /* Keep this session's collection. */
-  }
-  renderResources();
-  const focusTarget = [...resourceGrid.querySelectorAll("[data-save]")].find(
-    (button) => button.dataset.save === id,
-  );
-  if (focusTarget) focusTarget.focus({ preventScroll: true });
-  toast(
-    saved.has(id)
-      ? tr("已收藏 {name}", "Saved {name}", { name: resourceI18n(resource).name })
-      : tr("已取消收藏 {name}", "Unsaved {name}", { name: resourceI18n(resource).name }),
-  );
 }
 
 async function fetchResourceContent(resource) {
@@ -1494,8 +1430,6 @@ resourceGrid.addEventListener("pointerdown", (event) => {
 }, { passive: true });
 
 document.addEventListener("click", (event) => {
-  const saveButton = event.target.closest("[data-save]");
-  if (saveButton) toggleSaved(saveButton.dataset.save);
   const copyButton = event.target.closest("[data-copy]");
   if (copyButton) copyResource(copyButton.dataset.copy, copyButton);
   const previewButton = event.target.closest("[data-preview]");
@@ -1527,11 +1461,10 @@ document.addEventListener("click", (event) => {
     setMainView("icons");
     return;
   }
-  if (navButton && (navButton.dataset.nav === "saved" || supportsResourceType(navButton.dataset.nav))) {
+  if (navButton && supportsResourceType(navButton.dataset.nav)) {
     setMainView("resources", false);
     resetFilters(false);
-    if (navButton.dataset.nav === "saved") state.savedOnly = true;
-    else state.type = navButton.dataset.nav;
+    state.type = navButton.dataset.nav;
     commitViewChange();
     siteMotion.scrollTo(document.getElementById("explore"));
   }
@@ -1552,12 +1485,6 @@ searchInput.addEventListener("input", () => {
 });
 document.getElementById("sort-select").addEventListener("change", (event) => {
   state.sort = event.target.value;
-  state.page = 1;
-  commitViewChange();
-});
-document.getElementById("saved-filter").addEventListener("click", () => {
-  state.savedOnly = !state.savedOnly;
-  state.category = "all";
   state.page = 1;
   commitViewChange();
 });
