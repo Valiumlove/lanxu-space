@@ -26,7 +26,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
     <link rel="stylesheet" href="styles.css?v=optimized-9" />
-    <script src="i18n.js?v=optimized-3" defer></script>
+    <script src="i18n.js?v=optimized-4" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
     <script src="resource-metadata.js?v=optimized-2" defer></script>
@@ -464,8 +464,16 @@
         </div>
         <div class="guide-step"><span class="step-icon" data-icon="grid"></span><div><h3 data-i18n="guide.egernTitle">Egern：小组件、规则与模块</h3><p data-i18n="guide.egern">点击 Egern 模块或小组件卡片的「一键导入」，即可打开 Egern 模块添加入口，带入名称和源链接。规则集请在「查看配置」中填写已有策略，复制 YAML 引用并合并到当前配置。小组件安装后仍需按作者说明设置参数，再从 iOS 主屏幕添加 Egern 小组件。</p></div></div>
         <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.mihomoTitle">Mihomo：使用 YAML 规则集</h3><p data-i18n="guide.mihomo">选择「Mihomo」浏览仓库规则。打开「查看配置」并填写已有策略组，复制 YAML，把 rule-providers 合并到同名映射，把 rules 条目合并到已有列表并放在 MATCH 之前。保留单个顶层字段，不要用规则片段覆盖完整配置；provider 使用 classical 与 yaml 格式。卡片支持复制源链接、预览和下载原始规则。</p></div></div>
-        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.additionalClientsTitle">更多客户端：规则、模块与重写</h3><p data-i18n="guide.additionalClients">选择 Quantumult X、Loon、Shadowrocket、Stash 或 Sing-box，打开规则卡片中的「查看配置」，把远程规则引用合并到现有配置。Shadowrocket 模块、Quantumult X 重写和 Stash 覆写可复制链接到各客户端对应入口添加；详情支持预览和下载原始文件。Loon 插件分类目前为空；小组件仅适用于 Egern。</p></div></div>
+        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.qxTitle">Quantumult X：规则与重写</h3><p data-i18n="guide.qx">选择 Quantumult X，打开规则卡片的「查看配置」，把远程规则引用合并到配置的 [filter_remote] 区域并指定已有策略。重写类资源复制链接后，在 Quantumult X 的重写设置中添加远程重写；详情支持预览和下载原始文件。</p></div></div>
+        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.loonTitle">Loon：规则与插件</h3><p data-i18n="guide.loon">选择 Loon，打开规则卡片的「查看配置」，把远程规则引用合并到配置的 [Remote Rule] 区域并指定已有策略。插件类资源复制链接后，在 Loon 的插件设置中添加；详情支持预览和下载原始文件。</p></div></div>
+        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.shadowrocketTitle">Shadowrocket：规则与模块</h3><p data-i18n="guide.shadowrocket">选择 Shadowrocket，打开规则卡片的「查看配置」，把远程规则引用合并到现有配置。模块类资源复制链接后，在 Shadowrocket 的模块设置中添加；详情支持预览和下载原始文件。Shadowrocket 没有官方在线文档，配置细节以应用内说明为准。</p></div></div>
+        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.stashTitle">Stash：规则与覆写</h3><p data-i18n="guide.stash">选择 Stash，打开规则卡片的「查看配置」，把远程规则引用合并到现有配置。覆写类资源复制链接后，在 Stash 的覆写设置中添加；详情支持预览和下载原始文件。</p></div></div>
+        <div class="guide-step"><span class="step-icon" data-icon="layers"></span><div><h3 data-i18n="guide.singboxTitle">Sing-box：规则集</h3><p data-i18n="guide.singbox">选择 Sing-box，打开规则卡片的「查看配置」，把 rule_set 远程引用合并到配置的 route 区域，并放在最终出站规则之前。卡片支持复制源链接、预览和下载原始规则。</p></div></div>
       </div>
+      <a class="button button-outline guide-docs" href="https://github.com/crossutility/Quantumult-X" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.qx">Quantumult X 官方文档</span> <span data-icon="arrow-up-right"></span></a>
+      <a class="button button-outline guide-docs" href="https://nsloon.app/docs/intro" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.loon">Loon 官方文档</span> <span data-icon="arrow-up-right"></span></a>
+      <a class="button button-outline guide-docs" href="https://stash.wiki" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.stash">Stash 官方文档</span> <span data-icon="arrow-up-right"></span></a>
+      <a class="button button-outline guide-docs" href="https://sing-box.sagernet.org" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.singbox">Sing-box 官方文档</span> <span data-icon="arrow-up-right"></span></a>
       <a class="button button-outline guide-docs" href="https://wiki.metacubex.one/config/rule-providers/" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.mihomo">Mihomo 官方文档</span> <span data-icon="arrow-up-right"></span></a>
       <a class="button button-outline guide-docs" href="https://egernapp.com/zh-CN/docs/" target="_blank" rel="noopener noreferrer"><span data-i18n="docs.egern">Egern 官方文档</span> <span data-icon="arrow-up-right"></span></a>
       <a
