@@ -2008,8 +2008,20 @@ h1 {
   border-color:#ffffff06
 }
 
-[data-theme="dark"] .card-tag,[data-theme="dark"] .theme-toggle,[data-theme="dark"] .github-link {
+[data-theme="dark"] .card-tag,[data-theme="dark"] .icon-button {
   background:#ffffff08
+}
+
+[data-theme="dark"] .empty-state {
+  background:#ffffff07;
+  border:1px solid #ffffff09
+}
+
+@media(max-width:960px) {
+  [data-theme="dark"] .source-group {
+    background:#ffffff05;
+    border-color:#ffffff09
+  }
 }
 
 [data-theme="dark"] .card-footer {
@@ -2939,6 +2951,12 @@ html[lang="en"] .hero-description {
   text-align: center;
   color: var(--muted);
   font-size: 12px;
+}
+
+@media(hover:hover) {
+  [data-theme="dark"] .category-button:hover:not(.active),[data-theme="dark"] .nav-item:hover:not(.active) {
+    background:#ffffff0c
+  }
 }
 
 .back-to-top {
