@@ -369,6 +369,10 @@ function createProxyRuleReference(resource, policy = "{policy}") {
   }
 }
 
+// Domestic software shows its Chinese name as the card title; foreign brands
+// keep their English name. Display only: rule names and URLs are unchanged.
+const RULE_TITLE_OVERRIDES = {"115":"115网盘","12306":"铁路12306","178":"178游戏网","17zuoye":"一起作业","360":"奇虎360","360Cloud":"360云计算","36kr":"36氪","4399":"4399小游戏","51Job":"前程无忧","56":"56网","58TongCheng":"58同城","6JianFang":"六间房","ACG":"动漫游戏","Advertising":"去广告","AdvertisingLite":"去广告精简版","AdvertisingMiTV":"小米电视广告","Agora":"声网","AiQiCha":"爱企查","AirChina":"中国国际航空","AliGames":"阿里游戏","AliPay":"支付宝","Alibaba":"阿里巴巴","Aliyun":"阿里云","AliyunDrive":"阿里云盘","AnTianKeJi":"安天科技","Anime":"动漫媒体","Anjuke":"安居客","Antivirus":"杀毒与安全软件","Arphic":"文鼎科技","AsianMedia":"亚洲媒体","BJYouth":"北京青年报","Bahamut":"巴哈姆特","BaiFenDian":"百分点","BaiShanYunKeJi":"白山耘科技","Baidu":"百度","BaiduCloud":"百度云计算","BaoFengYingYin":"暴风影音","BeStore":"良品铺子","Beisen":"北森","BestTV":"百视通","BianFeng":"边锋网络","BiliBili":"哔哩哔哩","BiliBiliGame":"B站游戏","Binance":"币安交易所","BitAuto":"易车","BluepochGames":"深蓝互动游戏","BoXun":"博讯","Books":"博客来","BuBeiDanCi":"不背单词","ByteDance":"字节跳动","ByteDanceAI":"字节跳动AI","CAS":"CA证书机构","CCTV":"央视","CHT":"中华电信","CKJR":"创客匠人","CNKI":"中国知网","CNNIC":"中国互联网络信息中心","CTYun":"天翼云","CUHK":"香港中文大学","CaiNiao":"菜鸟裹裹","CaiXinChuanMei":"财新传媒","CapitalOnline":"资本在线","ChangYou":"畅游","ChengTongWangPan":"城通网盘","ChinaASN":"中国ASN","ChinaBroadnet":"中国广电","ChinaGame":"中国游戏","ChinaIPTV":"中国IPTV","ChinaIPs":"中国IP","ChinaMedia":"中国媒体","ChinaMobile":"中国移动","ChinaNews":"中国新闻网","ChinaPost":"中国邮政","ChinaSo":"中国搜索","ChinaTelecom":"中国电信","ChinaUnicom":"中国联通","Chinaz":"站长之家","ChineseAcademyOfSciences":"中国科学院文献情报中心","ChuangKeTie":"创客贴","ChunYou":"纯游","CityUHK":"香港城市大学","CloudConvert":"格式转换","CnBlogs":"博客园","ColorfulClouds":"彩云天气","Communication":"通信服务","ConnectivityCheck":"网络连通检测","Container":"容器与云原生","CoolAPK":"酷安","CopyManga":"拷贝漫画","CowTransfer":"奶牛快传","Cryptocurrency":"加密货币","DDNS":"动态域名解析","DJI":"大疆","DaMai":"大麦网","DanDanZan":"蛋蛋赞","Dandanplay":"弹弹Play","DangDang":"当当","Dedao":"得到","Deepin":"深度科技","Deppon":"德邦快递","Developer":"开发者","Dewu":"得物","DiDi":"滴滴出行","DiLianWangLuo":"帝联网络","DiSiFanShi":"第四范式","DianCeWangKe":"点测网科","DingDaTech":"丁丁地图","DingDong":"叮咚买菜","DingTalk":"钉钉","DingXiangYuan":"丁香园","Direct":"直连","DoH":"加密 DNS","Domob":"多盟","DongCheDi":"懂车帝","DouBan":"豆瓣","DouYin":"抖音","Douyu":"斗鱼","Download":"下载","Dubox":"百度网盘国际版","DuiTang":"堆糖图片","DuoWan":"多玩","DuyaoSS":"虎牙斗鱼CDN","ECommerce":"电子商务","EastMoney":"东方财富","EduHK":"香港教育大学","Eleme":"饿了么","Everbright":"光大集团","FCBox":"菜鸟丰巢","FZDM":"泛宅","FanFou":"饭否科技","FangZhengDianZi":"方正电子","FeiZhu":"飞猪","Feishu":"飞书","FengXiaWangLuo":"凤侠网络","FengXing":"风行视频","Fiio":"飞傲","Funshion":"风行网","Game":"游戏","GameDownload":"游戏下载","GamerSky":"游民星空","GaoDe":"高德","GeeTest":"极验验证","Geely":"吉利","Getui":"个推","Global":"全球","GlobalAI":"全球AI","GlobalCDN":"全球CDN","GlobalCloud":"全球云计算","GlobalGame":"全球游戏","GlobalIPTV":"全球IPTV","GlobalMedia":"全球媒体","GlobalNetDisk":"全球网盘服务","GlobalScholar":"全球学术","GuiGuDongLi":"硅谷动力","Guokr":"果壳","HKBN":"香港宽频","HKBU":"香港浸会大学","HKETGroup":"香港经济日报","HKOpenTV":"香港开电视","HKU":"香港大学","HKUST":"香港科技大学","HKedcity":"香港教育城","Haier":"海尔","HainanAirlines":"海南航空","HanYi":"汉仪","HeMa":"盒马","HeroGame":"英雄互娱","HibyMusic":"海贝音乐","Hijacking":"反劫持","Hikvision":"海康威视","HoYoverse":"米哈游","HongKongPost":"香港邮政证书","Hpplay":"乐播投屏","HuJiang":"沪江教育","HuPun":"湖畔直播","HuYa":"虎牙","HuaShuTV":"华数TV","Huawei":"华为","HuaweiCloud":"华为云计算","HunanTV":"湖南TV","Hupu":"虎扑","ICable":"香港有线电视","IHuman":"洪恩教育","IShuMei":"数美安全","IntSig":"合合信息","JLC":"嘉立创","JTExpress":"极兔速递","JiBenCaoZuo":"基本操作","JiGuang":"极光推送","JianGuoYun":"坚果云","JianShu":"简书","JieMian":"界面新闻","JinJiangWenXue":"晋江文学","JingDong":"京东","JingDongCloud":"京东云计算","JuShuiTan":"聚水潭","JueJin":"掘金","KeChuang":"科创","KingSmith":"金史密斯","Kingsoft":"金山软件","KingsoftCloud":"金山云计算","KooLearn":"新东方在线","KouDaiShiShang":"口袋时尚","Ku6":"酷6","KuKeMusic":"库客音乐","KuaiDi100":"快递100","KuaiShou":"快手","KuangShi":"旷视","KugouKuwo":"酷狗/酷我","KuroGames":"库洛游戏","Lan":"本地局域网地址","LanZou":"蓝奏云","LeJu":"乐居","LeTV":"乐视","Lenovo":"联想","LiZhi":"荔枝FM","Lianjia":"链家","LiePin":"猎聘","LinakeSi":"乐言科技","LongBridge":"长桥证券","LuDaShi":"鲁大师","LuckinCoffee":"瑞幸咖啡","LvMiLianChuang":"绿米联创","MaFengWo":"马蜂窝","MaoCloud":"猫云","Marketing":"思杰马克丁软件","MeiTu":"美图","MeiTuan":"美团","MeiZu":"魅族","MiWu":"米物","Midea":"美的","Migu":"咪咕","MingLueZhaoHui":"明略昭辉","Miniso":"名创优品","Mogujie":"蘑菇街","Moji":"墨迹天气","NGAA":"新流云","Narwal":"云鲸扫地机","NetEase":"网易","NetEaseMusic":"网易云音乐","NeteaseCloud":"网易云计算","Novel":"网络小说","NowCoder":"牛客网","OSChina":"开源中国","OkJike":"即刻","OnePlus":"一加","OpenSourceInsights":"开源分析","PCCW":"电讯盈科","PasswordManager":"密码管理","Pgyer":"蒲公英内测","Phoenix":"凤凰网","Pinduoduo":"拼多多","PingAn":"平安","Pixnet":"痞客邦","PolyU":"香港理工","Privacy":"隐私保护","QCC":"企查查","QWeather":"和风天气","QiAnXin":"奇安信","QiMao":"七猫小说","QiNiuYun":"七牛云","QiXin":"企查宝","QingCloud":"青云","QingTingFM":"蜻蜓FM","RTHK":"香港电台","RemoteControl":"远程控制","RemoteDesktop":"远程桌面","Renren":"人人网","RuanMei":"软媒","Ruten":"露天拍卖","SCMP":"南华早报","SFExpress":"顺丰速运","SMTiaoJiaoShi":"教师平台","SMZDM":"什么值得买","STOExpress":"申通快递","Scholar":"学术","Schoopia":"同学派","Seasun":"西山居","SegmentFault":"思否开发者社区","Shanbay":"扇贝","ShangHaiJuXiao":"上海聚效","Shanling":"山灵音响","ShenMa":"神马","ShiJiChaoXing":"世纪超星","ShiNongZhiKe":"识农智能科技","Sina":"新浪","SingTaoNews":"星岛日报","SmarTone":"数码通","SocialMediaGlobal":"全球社交媒体","Sogou":"搜狗","Sohu":"搜狐","SouFang":"搜房","SteamCN":"Steam中国","SuNing":"苏宁","SuiShiChuanMei":"随视传媒","SumKoo":"数木科技","TGBus":"电玩巴士","TMTPost":"钛媒体","TaiKang":"泰康","TaiWanGood":"台湾好","TaiheMusic":"太合音乐","Taomee":"淘米","TempMail":"临时邮箱","Tencent":"腾讯","TencentCloud":"腾讯云计算","TencentDev":"腾讯开发服务","TencentLoLMobile":"腾讯英雄联盟手游","TencentTME":"腾讯音乐娱乐","TencentVideo":"腾讯视频","TendCloud":"腾云数据","TianCity":"天畅网络","TianTianKanKan":"天天看看","TianWeiChengXin":"天威诚信","TianYaForum":"天涯社区","TigerFintech":"老虎证券","TongCheng":"同程","TrustAsia":"天威诚信证书","U17":"有妖气","UC":"UC浏览器","UCloud":"优刻得","UPYun":"又拍云","UUChat":"UU游戏语音","UbuntuKylin":"优麒麟","UnionPay":"中国银联","Vancl":"凡客","VipShop":"唯品会","Volcengine":"火山引擎","WanFang":"万方数据","WanKaHuanJu":"玩咖欢聚","WanMeiShiJie":"完美世界","WangSuKeJi":"网宿科技","WangXinKeJi":"网心科技","Wasu":"华数传媒","WeChat":"微信","WeatherCN":"华风天气","WebArchive":"网络存档","WeiPhone":"威锋网","WeiZhiYunDong":"微至云动","Weibo":"微博","WenJuanXing":"问卷星","WenShuShu":"文叔叔传输","WiFiMaster":"WiFi万能钥匙","WikiCN":"中文百科","WoLai":"我来","XiMaLaYa":"喜马拉雅","XiamiMusic":"虾米音乐","XianYu":"闲鱼","XiaoGouKeJi":"小狗科技","XiaoHeihe":"小黑盒","XiaoHongShu":"小红书","XiaoMi":"小米","XiaoYuZhou":"小宇宙播客","XiaoYuanKeJi":"小源科技","XiaomiAI":"小米AI","XieCheng":"携程","XueErSi":"学而思","XueQiu":"雪球","Xunlei":"迅雷","YTOExpress":"圆通速递","YY":"YY直播","YYeTs":"人人影视","YiXiaKeJi":"一下科技","YiZhiBo":"易直播","Yokaverse":"姚记乐元素","YouMengChuangXiang":"游梦创想","YouZan":"有赞","Youku":"优酷","YuKeTang":"雨课堂","YuanBei":"圆贝信息","YuanFuDao":"猿辅导","YunFanJiaSu":"云帆加速","YundaExpress":"韵达快递","ZB":"直播吧","ZDNS":"国家工程研究中心","ZTE":"中兴通讯","ZTOExpress":"中通快递","Zaobao":"联合早报","ZhangYue":"掌阅","ZhiYinManKe":"知音漫客","ZhiYunZhong":"智云众","Zhihu":"知乎","ZhongGuoShiHua":"中国石化","ZhongWeiShiJi":"中维世纪","ZhongYuanYiShang":"中元易尚","ZhuBaJie":"猪八戒","ZhuanZhuan":"转转","Ziroom":"自如","ZuoYeBang":"作业帮","iFlytek":"科大讯飞","iQIYI":"爱奇艺","iQIYIIntl":"爱奇艺国际版","ifanr":"爱范儿"};
+
 function createProxyRuleResources(index, clientId) {
   validateProxyRuleIndex(index, clientId);
   const source = PROXY_RULE_UPSTREAMS[clientId];
@@ -395,7 +399,7 @@ function createProxyRuleResources(index, clientId) {
     const resource = {
       id: `${clientId}:${entry.name}`,
       client: clientId,
-      name: entry.name,
+      name: RULE_TITLE_OVERRIDES[entry.name] || entry.name,
       type: "rule",
       ...ruleResourceMetadata(entry),
       category,
@@ -433,10 +437,10 @@ function createProxyRuleResources(index, clientId) {
     resource.reference = createProxyRuleReference(resource);
     return resource;
   }).sort((first, second) => {
-    const firstRank = preferredRanks.get(first.name) ?? Infinity;
-    const secondRank = preferredRanks.get(second.name) ?? Infinity;
+    const firstRank = preferredRanks.get(first.upstreamName) ?? Infinity;
+    const secondRank = preferredRanks.get(second.upstreamName) ?? Infinity;
     if (firstRank !== secondRank) return firstRank - secondRank;
-    return first.name.localeCompare(second.name, "en", { numeric: true, sensitivity: "base" });
+    return first.upstreamName.localeCompare(second.upstreamName, "en", { numeric: true, sensitivity: "base" });
   });
 }
 
@@ -468,7 +472,7 @@ function createRuleResources(index) {
         : [];
       return {
         id: `surge:${entry.name}`,
-        name: entry.name,
+        name: RULE_TITLE_OVERRIDES[entry.name] || entry.name,
         type: "rule",
         ...ruleResourceMetadata(entry),
         category,
@@ -500,10 +504,10 @@ function createRuleResources(index) {
       };
     })
     .sort((first, second) => {
-      const firstRank = preferredRanks.get(first.name) ?? Infinity;
-      const secondRank = preferredRanks.get(second.name) ?? Infinity;
+      const firstRank = preferredRanks.get(first.upstreamName) ?? Infinity;
+      const secondRank = preferredRanks.get(second.upstreamName) ?? Infinity;
       if (firstRank !== secondRank) return firstRank - secondRank;
-      return first.name.localeCompare(second.name, "en", {
+      return first.upstreamName.localeCompare(second.upstreamName, "en", {
         numeric: true,
         sensitivity: "base",
       });
@@ -589,7 +593,7 @@ function createEgernRuleResources(index) {
       return {
         id: `egern:${entry.name}`,
         client: "egern",
-        name: entry.name,
+        name: RULE_TITLE_OVERRIDES[entry.name] || entry.name,
         type: "rule",
         ...ruleResourceMetadata(entry),
         category,
@@ -619,10 +623,10 @@ function createEgernRuleResources(index) {
       };
     })
     .sort((first, second) => {
-      const firstRank = preferredRanks.get(first.name) ?? Infinity;
-      const secondRank = preferredRanks.get(second.name) ?? Infinity;
+      const firstRank = preferredRanks.get(first.upstreamName) ?? Infinity;
+      const secondRank = preferredRanks.get(second.upstreamName) ?? Infinity;
       if (firstRank !== secondRank) return firstRank - secondRank;
-      return first.name.localeCompare(second.name, "en", {
+      return first.upstreamName.localeCompare(second.upstreamName, "en", {
         numeric: true,
         sensitivity: "base",
       });
@@ -731,7 +735,7 @@ function createMihomoRuleResources(index) {
       const resource = {
         id: `mihomo:${entry.name}`,
         client: "mihomo",
-        name: entry.name,
+        name: RULE_TITLE_OVERRIDES[entry.name] || entry.name,
         type: "rule",
         ...ruleResourceMetadata(entry),
         category,
@@ -765,10 +769,10 @@ function createMihomoRuleResources(index) {
       return resource;
     })
     .sort((first, second) => {
-      const firstRank = preferredRanks.get(first.name) ?? Infinity;
-      const secondRank = preferredRanks.get(second.name) ?? Infinity;
+      const firstRank = preferredRanks.get(first.upstreamName) ?? Infinity;
+      const secondRank = preferredRanks.get(second.upstreamName) ?? Infinity;
       if (firstRank !== secondRank) return firstRank - secondRank;
-      return first.name.localeCompare(second.name, "en", {
+      return first.upstreamName.localeCompare(second.upstreamName, "en", {
         numeric: true,
         sensitivity: "base",
       });
