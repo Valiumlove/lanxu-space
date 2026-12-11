@@ -1926,7 +1926,9 @@ h1 {
 
 .guide-docs {
   min-height: 41px;
-  font-size:11px
+  font-size:11px;
+  margin: 10px 8px 0 0;
+  vertical-align: top
 }
 
 .toast {
@@ -2991,7 +2993,7 @@ html[lang="en"] .hero-description {
 .start-button {
   position: absolute;
   right: 0;
-  top: calc(100% - 16px);
+  top: calc(100% - 2px);
   display: inline-flex;
   align-items: center;
   gap: 6px;
