@@ -3043,12 +3043,12 @@ html[lang="en"] .hero-description {
   border-radius: 35px;
   pointer-events: none;
   opacity: 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.4));
-  border: 1px solid rgba(255,255,255,.7);
-  box-shadow: 0 5px 16px rgba(31,38,71,.12), inset 0 1px 0 rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.4);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
-  backdrop-filter: blur(12px) saturate(180%);
-  transition: transform .38s cubic-bezier(.2,.8,.2,1), width .38s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  background: rgba(255,255,255,.05);
+  box-shadow: inset 0 1.5px 1.5px rgba(255,255,255,.95), inset 0 -10px 18px rgba(255,255,255,.28), inset 3px 0 8px rgba(255,255,255,.35), inset -3px 0 8px rgba(255,255,255,.35), inset 0 0 0 1px rgba(255,255,255,.45), 0 10px 28px rgba(0,55,120,.3), 0 2px 8px rgba(0,55,120,.2);
+  -webkit-backdrop-filter: blur(4px) saturate(150%) brightness(1.08);
+  backdrop-filter: blur(4px) saturate(150%) brightness(1.08);
+  will-change: transform, width, height;
+  transition: opacity .2s ease;
 }
 .main-nav.floating-nav.glass-ready .nav-glass-indicator { opacity: 1; }
 .main-nav.floating-nav .nav-item {
@@ -3072,9 +3072,16 @@ html[lang="en"] .hero-description {
   background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.03) 42%, rgba(255,255,255,0) 62%, rgba(255,255,255,.06));
 }
 [data-theme="dark"] .nav-glass-indicator {
-  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.1));
-  border-color: rgba(255,255,255,.3);
-  box-shadow: 0 5px 16px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.12);
+  background: rgba(160,200,255,.08);
+  box-shadow: inset 0 1.5px 1.5px rgba(255,255,255,.75), inset 0 -10px 18px rgba(160,200,255,.2), inset 3px 0 8px rgba(255,255,255,.22), inset -3px 0 8px rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.3), 0 10px 28px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.35);
+}
+.nav-glass-indicator::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.04) 42%, rgba(255,255,255,0) 60%, rgba(255,255,255,.14));
 }
 
 /* True liquid glass refraction where SVG backdrop-filter is supported (Chrome/Android/desktop).
@@ -3084,5 +3091,10 @@ html[lang="en"] .hero-description {
   [data-theme="dark"] .main-nav.floating-nav {
     -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(1.05);
     backdrop-filter: url("#liquid-glass") blur(2px) saturate(180%) brightness(1.05);
+  }
+  .nav-glass-indicator,
+  [data-theme="dark"] .nav-glass-indicator {
+    -webkit-backdrop-filter: blur(4px) saturate(150%) brightness(1.08);
+    backdrop-filter: url("#liquid-drop") saturate(145%) brightness(1.05);
   }
 }

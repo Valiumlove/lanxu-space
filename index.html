@@ -25,7 +25,7 @@
     <link rel="icon" href="favicon.ico?v=bars-a1" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
-    <link rel="stylesheet" href="styles.css?v=optimized-13" />
+    <link rel="stylesheet" href="styles.css?v=optimized-14" />
     <script src="i18n.js?v=optimized-4" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
@@ -510,6 +510,11 @@
           <feGaussianBlur in="noise" stdDeviation="6" result="softNoise"/>
           <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="55" xChannelSelector="R" yChannelSelector="G"/>
         </filter>
+        <filter id="liquid-drop" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="11" result="noise"/>
+          <feGaussianBlur in="noise" stdDeviation="4" result="softNoise"/>
+          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="28" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
       </defs>
     </svg>
     <script>
@@ -520,19 +525,58 @@
         indicator.className = "nav-glass-indicator";
         indicator.setAttribute("aria-hidden", "true");
         nav.prepend(indicator);
-        const move = () => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // Droplet spring (parameters from liquid-glass preview): underdamped
+        // position spring + velocity-driven stretch/squash.
+        let cx = 0, cy = 0, w = 0, h = 0;        // centre + size
+        let vx = 0, wv = 0, hv = 0;              // velocities
+        let tx = 0, ty = 0, baseW = 0, baseH = 0; // targets
+        let raf = 0, lastT = 0, placed = false;
+        const draw = () => {
+          indicator.style.width = w + "px";
+          indicator.style.height = h + "px";
+          indicator.style.transform = "translate(" + (cx - w / 2) + "px," + (cy - h / 2) + "px)";
+        };
+        const step = (t) => {
+          const dt = Math.min((t - lastT) / 1000 || 0.016, 0.033);
+          lastT = t;
+          const k = 300, c = reduced ? 46 : 24;
+          vx += ((tx - cx) * k - c * vx) * dt;
+          cx += vx * dt;
+          cy = ty;
+          const stretch = reduced ? 0 : Math.min(Math.abs(vx) / 1500, 0.5);
+          const goalW = baseW * (1 + stretch);
+          const goalH = baseH * (1 - stretch * 0.22);
+          wv += ((goalW - w) * 260 - 22 * wv) * dt; w += wv * dt;
+          hv += ((goalH - h) * 300 - 24 * hv) * dt; h += hv * dt;
+          draw();
+          const settled = Math.abs(tx - cx) < 0.15 && Math.abs(vx) < 4 &&
+            Math.abs(goalW - w) < 0.2 && Math.abs(goalH - h) < 0.2;
+          if (settled) { cx = tx; w = baseW; h = baseH; vx = wv = hv = 0; draw(); raf = 0; return; }
+          raf = requestAnimationFrame(step);
+        };
+        const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(step); } };
+        const move = (snap) => {
           const active = nav.querySelector(".nav-item.active:not([hidden])");
           if (!active) return;
-          indicator.style.width = active.offsetWidth + "px";
-          indicator.style.height = active.offsetHeight + "px";
-          indicator.style.transform = "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
+          baseW = active.offsetWidth;
+          baseH = active.offsetHeight;
+          tx = active.offsetLeft + baseW / 2;
+          ty = active.offsetTop + baseH / 2;
+          if (!placed || snap || reduced) {
+            cx = tx; cy = ty; w = baseW; h = baseH; vx = wv = hv = 0;
+            placed = true;
+            draw();
+          } else {
+            kick();
+          }
           nav.classList.add("glass-ready");
         };
-        const queue = () => requestAnimationFrame(move);
+        const queue = () => requestAnimationFrame(() => move(false));
         nav.addEventListener("click", queue);
-        window.addEventListener("resize", queue);
+        window.addEventListener("resize", () => requestAnimationFrame(() => move(true)));
         new MutationObserver(queue).observe(nav, { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
-        queue();
+        move(true);
       })();
     </script>
   </body>
