@@ -25,7 +25,7 @@
     <link rel="icon" href="favicon.ico?v=bars-a1" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
-    <link rel="stylesheet" href="styles.css?v=optimized-10" />
+    <link rel="stylesheet" href="styles.css?v=optimized-11" />
     <script src="i18n.js?v=optimized-4" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
@@ -503,5 +503,28 @@
     <div class="toast" id="toast" role="status" aria-live="polite">
       <span data-icon="check-circle"></span><span id="toast-message"></span>
     </div>
+    <script>
+      (() => {
+        const nav = document.querySelector(".main-nav.floating-nav");
+        if (!nav) return;
+        const indicator = document.createElement("span");
+        indicator.className = "nav-glass-indicator";
+        indicator.setAttribute("aria-hidden", "true");
+        nav.prepend(indicator);
+        const move = () => {
+          const active = nav.querySelector(".nav-item.active:not([hidden])");
+          if (!active) return;
+          indicator.style.width = active.offsetWidth + "px";
+          indicator.style.height = active.offsetHeight + "px";
+          indicator.style.transform = "translate(" + active.offsetLeft + "px," + active.offsetTop + "px)";
+          nav.classList.add("glass-ready");
+        };
+        const queue = () => requestAnimationFrame(move);
+        nav.addEventListener("click", queue);
+        window.addEventListener("resize", queue);
+        new MutationObserver(queue).observe(nav, { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
+        queue();
+      })();
+    </script>
   </body>
 </html>
