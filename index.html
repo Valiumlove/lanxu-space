@@ -25,7 +25,7 @@
     <link rel="icon" href="favicon.ico?v=bars-a1" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
-    <link rel="stylesheet" href="styles.css?v=optimized-16" />
+    <link rel="stylesheet" href="styles.css?v=optimized-17" />
     <script src="i18n.js?v=optimized-4" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
@@ -588,6 +588,11 @@
                 const clone = svg.cloneNode(true);
                 clone.removeAttribute("class");
                 clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+                clone.setAttribute("fill", "none");
+                clone.setAttribute("stroke", color);
+                clone.setAttribute("stroke-width", "1.7");
+                clone.setAttribute("stroke-linecap", "round");
+                clone.setAttribute("stroke-linejoin", "round");
                 clone.setAttribute("width", String(r.width));
                 clone.setAttribute("height", String(r.height));
                 clone.style.color = color;
@@ -630,11 +635,11 @@
               // Magnify the middle, bend inwards at the rim, split colours.
               vec2 n = local / uHalf;
               float edge = clamp(length(n), 0.0, 1.0);
-              float bendAmt = (10.0 + 26.0 * uPress) * pow(edge, 3.0);
+              float bendAmt = (3.0 + 7.0 * uPress) * pow(edge, 3.0);
               vec2 dir = length(local) > 0.001 ? normalize(local) : vec2(0.0);
-              vec2 magnified = local / (1.0 + 0.12 * uPress);
+              vec2 magnified = local / (1.0 + 0.08 * uPress);
               vec2 bent = uCenter + magnified - dir * bendAmt;
-              float disp = bendAmt * 0.12;
+              float disp = bendAmt * 0.05;
               vec2 uvR = vec2((bent.x + dir.x * disp) / uSize.x, 1.0 - (bent.y + dir.y * disp) / uSize.y);
               vec2 uvG = vec2(bent.x / uSize.x, 1.0 - bent.y / uSize.y);
               vec2 uvB = vec2((bent.x - dir.x * disp) / uSize.x, 1.0 - (bent.y - dir.y * disp) / uSize.y);
@@ -682,7 +687,9 @@
           gl.uniform1i(uni.uBack, 0); gl.uniform1i(uni.uFront, 1);
           return true;
         };
-        const glOK = !reduced && initGL();
+        let glOK = false;
+        try { glOK = !reduced && initGL(); } catch (_) { glOK = false; }
+        if (!glOK) canvas.remove();
         const uploadTex = () => {
           const back = paintLayer(false), front = paintLayer(true);
           texW = nav.offsetWidth + PAD * 2; texH = nav.offsetHeight + PAD * 2;
@@ -702,7 +709,7 @@
         };
         const drawLens = () => {
           if (!glOK) return;
-          if (texDirty) uploadTex();
+          if (texDirty) { try { uploadTex(); } catch (_) { glOK = false; canvas.remove(); nav.classList.remove("lens-open"); return; } }
           const dark = document.documentElement.dataset.theme === "dark";
           gl.clearColor(0, 0, 0, 0);
           gl.clear(gl.COLOR_BUFFER_BIT);
@@ -710,8 +717,8 @@
           gl.uniform2f(uni.uCenter, PAD + mx.x, PAD + cy);
           gl.uniform2f(uni.uHalf, mw.x / 2, mh.x / 2);
           gl.uniform1f(uni.uPress, Math.max(0, Math.min(1, press.x)));
-          if (dark) gl.uniform4f(uni.uBody, 0.16, 0.17, 0.20, 0.42);
-          else gl.uniform4f(uni.uBody, 1.0, 1.0, 1.0, 0.38);
+          if (dark) gl.uniform4f(uni.uBody, 0.16, 0.17, 0.20, 0.22);
+          else gl.uniform4f(uni.uBody, 1.0, 1.0, 1.0, 0.18);
           gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         };
 
