@@ -3106,3 +3106,13 @@ html[lang="en"] .hero-description {
 .main-nav.floating-nav.dragging { cursor: grabbing; }
 .main-nav.floating-nav.dragging .nav-item { transition: color .25s ease; }
 .main-nav.floating-nav.dragging .nav-item:active { transform: none; }
+
+/* WebGL liquid-glass lens (demo technique): canvas over nav, resting pill hides while lens open */
+.nav-lens-canvas {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+.main-nav.floating-nav.lens-open .nav-lens-canvas { opacity: 1; }
+.main-nav.floating-nav.lens-open .nav-glass-indicator { opacity: 0; }
