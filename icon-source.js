@@ -30,7 +30,7 @@
       const expectedUrl = "https://raw.githubusercontent.com/Valiumlove/lanxu-icons/main/sets/" + entry.id + ".json";
       if (!subscribeUrl || subscribeUrl !== expectedUrl) throw new Error("图标集订阅地址格式不正确。");
       seen.add(entry.id);
-      return { id: entry.id, name: entry.name.trim(), author: typeof entry.author === "string" ? entry.author.trim() : "", repositoryUrl: safeWebUrl(entry.repositoryUrl), iconCount: entry.iconCount, dropped: Number.isSafeInteger(entry.dropped) && entry.dropped > 0 ? entry.dropped : 0, subscribeUrl };
+      return { id: entry.id, name: entry.name.trim(), iconCount: entry.iconCount, subscribeUrl };
     });
     return { totalSets: index.totalSets, totalIcons: index.totalIcons, sets };
   }
@@ -133,21 +133,13 @@
   function renderCards(index = indexCache?.value) {
     if (!gridElement || !index) return;
     const query = (searchElement?.value || "").trim().toLocaleLowerCase();
-    const sets = index.sets.filter((set) => (set.name + " " + set.author).toLocaleLowerCase().includes(query));
+    const sets = index.sets.filter((set) => set.name.toLocaleLowerCase().includes(query));
     gridElement.innerHTML = sets.map((set) => {
-      const repositoryLink = set.repositoryUrl
-        ? `<a class="icon-set-author" href="${escapeHtml(set.repositoryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(set.author || localized("查看作者仓库", "Author repository"))} ↗</a>`
-        : `<span class="icon-set-author">${escapeHtml(set.author)}</span>`;
-      const dropped = set.dropped > 0
-        ? `<p class="icon-set-dropped">${escapeHtml(localized("上游有 " + formatNumber(set.dropped) + " 个失效图标未收录", formatNumber(set.dropped) + " broken upstream icons omitted", { count: formatNumber(set.dropped) }))}</p>`
-        : "";
       return `
         <article class="resource-card icon-set-card" data-icon-set-card="${escapeHtml(set.id)}">
           <div class="card-body">
             <button type="button" class="card-title-button icon-set-open icon-set-title" data-icon-open="${escapeHtml(set.id)}"><span class="card-title">${escapeHtml(set.name)}</span></button>
-            <div class="icon-set-byline">${repositoryLink}</div>
             <div class="icon-set-preview" data-icon-preview aria-label="${escapeHtml(localized("图标预览", "Icon preview"))}"><span class="icon-set-preview-message">${escapeHtml(localized("滚动到此处加载预览", "Scroll here to load preview"))}</span></div>
-            ${dropped}
           </div>
           <div class="card-footer">
             <span class="card-meta icon-set-count">${escapeHtml(localized(formatNumber(set.iconCount) + " 个图标", formatNumber(set.iconCount) + " icons", { count: formatNumber(set.iconCount) }))}</span>
@@ -155,7 +147,7 @@
           </div>
         </article>`;
     }).join("");
-    if (!sets.length) gridElement.innerHTML = `<div class="empty-state"><div class="empty-icon">${icon("search")}</div><h3>${escapeHtml(localized("没有找到图标集", "No icon sets found"))}</h3><p>${escapeHtml(localized("试试其他名称或作者关键词。", "Try another name or author."))}</p></div>`;
+    if (!sets.length) gridElement.innerHTML = `<div class="empty-state"><div class="empty-icon">${icon("search")}</div><h3>${escapeHtml(localized("没有找到图标集", "No icon sets found"))}</h3><p>${escapeHtml(localized("试试其他名称关键词。", "Try another name."))}</p></div>`;
     gridElement.setAttribute("aria-busy", "false");
     observeCards();
   }
@@ -180,13 +172,10 @@
     activeSetId = set.id;
     const images = data.icons.map((entry) => `
       <figure class="icon-detail-item" title="${escapeHtml(entry.name)}"><img class="icon-detail-image" src="${escapeHtml(displayUrl(entry.url))}" alt="${escapeHtml(entry.name)}" loading="lazy" width="56" height="56"><figcaption class="icon-detail-name">${escapeHtml(entry.name)}</figcaption></figure>`).join("");
-    const author = set.repositoryUrl
-      ? `<a class="guide-link icon-set-detail-author" href="${escapeHtml(set.repositoryUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(set.author || localized("查看作者仓库", "Author repository"))} ↗</a>`
-      : `<span class="icon-set-detail-author">${escapeHtml(set.author)}</span>`;
     dialog.innerHTML = `
       <div class="dialog-top"><span class="type-label">${escapeHtml(localized("图标集", "Icon set"))}</span><button type="button" class="icon-button dialog-close" data-icons-close aria-label="${escapeHtml(localized("关闭详情", "Close details"))}">${icon("x")}</button></div>
       <div class="dialog-heading"><div class="resource-icon">${icon("image")}</div><div><h2>${escapeHtml(set.name)}</h2><p>${escapeHtml(localized(formatNumber(set.iconCount) + " 个图标", formatNumber(set.iconCount) + " icons", { count: formatNumber(set.iconCount) }))}</p></div></div>
-      <div class="icon-set-detail-meta">${author}<button type="button" class="copy-button icons-subscribe-button" data-icon-copy="${escapeHtml(set.id)}">${icon("copy")} ${escapeHtml(localized("复制订阅链接", "Copy subscription"))}</button></div>
+      <div class="icon-set-detail-meta"><button type="button" class="copy-button icons-subscribe-button" data-icon-copy="${escapeHtml(set.id)}">${icon("copy")} ${escapeHtml(localized("复制订阅链接", "Copy subscription"))}</button></div>
       <div class="icons-dialog-grid" aria-label="${escapeHtml(localized("图标列表", "Icon list"))}">${images || `<p class="icon-set-preview-message">${escapeHtml(localized("此图标集暂无图标", "This set has no icons"))}</p>`}</div>`;
     if (!dialog.open) { try { dialog.showModal(); } catch { dialog.setAttribute("open", ""); } }
   }
