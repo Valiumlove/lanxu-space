@@ -3020,6 +3020,10 @@ html[lang="en"] .hero-description {
 /* Liquid glass bottom navigation */
 .main-nav.floating-nav {
   isolation: isolate;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
   background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.18) 46%, rgba(255,255,255,.28));
   border: 1px solid rgba(255,255,255,.55);
   box-shadow: 0 18px 44px rgba(31,38,71,.16), 0 3px 12px rgba(31,38,71,.08), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.25), inset 1px 0 0 rgba(255,255,255,.35), inset -1px 0 0 rgba(255,255,255,.2);
@@ -3098,3 +3102,7 @@ html[lang="en"] .hero-description {
     backdrop-filter: url("#liquid-drop") saturate(145%) brightness(1.05);
   }
 }
+
+.main-nav.floating-nav.dragging { cursor: grabbing; }
+.main-nav.floating-nav.dragging .nav-item { transition: color .25s ease; }
+.main-nav.floating-nav.dragging .nav-item:active { transform: none; }
