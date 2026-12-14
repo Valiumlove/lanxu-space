@@ -26,6 +26,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=bars-a1" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=bars-a1" />
     <link rel="stylesheet" href="styles.css?v=optimized-19" />
+    <link rel="stylesheet" href="liquid-nav.css?v=lgw-1" />
     <script src="i18n.js?v=optimized-4" defer></script>
     <script src="catalog-policy.js?v=optimized-2" defer></script>
     <script src="catalog-baseline.js?v=optimized-2" defer></script>
@@ -40,6 +41,7 @@
     <script src="resource-i18n.js?v=optimized-2" defer></script>
     <script src="icon-source.js?v=icons-collection-3" defer></script>
     <script src="app.js?v=optimized-7" defer></script>
+    <script src="liquid-nav.js?v=lgw-1" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -517,130 +519,5 @@
         </filter>
       </defs>
     </svg>
-    <script>
-      (() => {
-        const nav = document.querySelector(".main-nav.floating-nav");
-        if (!nav) return;
-        const indicator = document.createElement("span");
-        indicator.className = "nav-glass-indicator";
-        indicator.setAttribute("aria-hidden", "true");
-        nav.prepend(indicator);
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        // Droplet spring (parameters from liquid-glass preview): underdamped
-        // position spring + velocity-driven stretch/squash.
-        let cx = 0, cy = 0, w = 0, h = 0;        // centre + size
-        let vx = 0, wv = 0, hv = 0;              // velocities
-        let tx = 0, ty = 0, baseW = 0, baseH = 0; // targets
-        let raf = 0, lastT = 0, placed = false;
-        // Press-and-drag state
-        let dragging = false, pendingId = null, startX = 0, startCx = 0;
-        let suppressClick = false;
-        const draw = () => {
-          indicator.style.width = w + "px";
-          indicator.style.height = h + "px";
-          indicator.style.transform = "translate(" + (cx - w / 2) + "px," + (cy - h / 2) + "px)";
-        };
-        const step = (t) => {
-          const dt = Math.min((t - lastT) / 1000 || 0.016, 0.033);
-          lastT = t;
-          const k = dragging ? 650 : 300, c = reduced ? 46 : (dragging ? 36 : 24);
-          vx += ((tx - cx) * k - c * vx) * dt;
-          cx += vx * dt;
-          cy = ty;
-          const stretch = reduced ? 0 : Math.min(Math.abs(vx) / 1500, 0.5);
-          const boost = dragging ? 1.1 : 1;
-          const goalW = baseW * (1 + stretch) * boost;
-          const goalH = baseH * (1 - stretch * 0.22) * (dragging ? 1.08 : 1);
-          wv += ((goalW - w) * 260 - 22 * wv) * dt; w += wv * dt;
-          hv += ((goalH - h) * 300 - 24 * hv) * dt; h += hv * dt;
-          draw();
-          const settled = !dragging && Math.abs(tx - cx) < 0.15 && Math.abs(vx) < 4 &&
-            Math.abs(goalW - w) < 0.2 && Math.abs(goalH - h) < 0.2;
-          if (settled) { cx = tx; w = baseW; h = baseH; vx = wv = hv = 0; draw(); raf = 0; return; }
-          raf = requestAnimationFrame(step);
-        };
-        const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(step); } };
-        const move = (snap) => {
-          if (dragging && !snap) return;
-          const active = nav.querySelector(".nav-item.active:not([hidden])");
-          if (!active) return;
-          baseW = active.offsetWidth;
-          baseH = active.offsetHeight;
-          tx = active.offsetLeft + baseW / 2;
-          ty = active.offsetTop + baseH / 2;
-          if (!placed || snap || reduced) {
-            cx = tx; cy = ty; w = baseW; h = baseH; vx = wv = hv = 0;
-            placed = true;
-            draw();
-          } else {
-            kick();
-          }
-          nav.classList.add("glass-ready");
-        };
-        const queue = () => requestAnimationFrame(() => move(false));
-        nav.addEventListener("click", queue);
-        // --- Drag the droplet left/right; release snaps to nearest tab ---
-        const visibleItems = () => Array.from(nav.querySelectorAll(".nav-item:not([hidden])"));
-        const centreOf = (el) => el.offsetLeft + el.offsetWidth / 2;
-        nav.addEventListener("pointerdown", (e) => {
-          if (!e.isPrimary || (e.pointerType === "mouse" && e.button !== 0)) return;
-          pendingId = e.pointerId;
-          startX = e.clientX;
-          startCx = cx;
-        });
-        nav.addEventListener("pointermove", (e) => {
-          if (e.pointerId !== pendingId) return;
-          const dx = e.clientX - startX;
-          if (!dragging) {
-            if (Math.abs(dx) < 6) return;
-            dragging = true;
-            nav.classList.add("dragging");
-            try { nav.setPointerCapture(e.pointerId); } catch (_) {}
-          }
-          const items = visibleItems();
-          if (!items.length) return;
-          const min = centreOf(items[0]);
-          const max = centreOf(items[items.length - 1]);
-          tx = Math.max(min, Math.min(max, startCx + dx));
-          if (reduced) { cx = tx; w = baseW; h = baseH; draw(); }
-          else kick();
-        });
-        const endDrag = (e) => {
-          if (e.pointerId !== pendingId) return;
-          pendingId = null;
-          if (!dragging) return;
-          dragging = false;
-          nav.classList.remove("dragging");
-          const items = visibleItems();
-          if (!items.length) { move(false); return; }
-          let nearest = items[0];
-          for (const el of items) {
-            if (Math.abs(centreOf(el) - tx) < Math.abs(centreOf(nearest) - tx)) nearest = el;
-          }
-          if (!nearest.classList.contains("active")) {
-            suppressClick = false;
-            nearest.click();
-          } else {
-            move(false);
-          }
-          // Eat the browser's synthetic click that follows a real drag.
-          suppressClick = true;
-          setTimeout(() => { suppressClick = false; }, 400);
-          kick();
-        };
-        nav.addEventListener("pointerup", endDrag);
-        nav.addEventListener("pointercancel", endDrag);
-        nav.addEventListener("click", (e) => {
-          if (!suppressClick) return;
-          suppressClick = false;
-          e.preventDefault();
-          e.stopPropagation();
-        }, true);
-        nav.addEventListener("dragstart", (e) => e.preventDefault());
-        window.addEventListener("resize", () => requestAnimationFrame(() => move(true)));
-        new MutationObserver(queue).observe(nav, { attributes: true, subtree: true, attributeFilter: ["class", "hidden"] });
-        move(true);
-      })();
-    </script>
   </body>
 </html>
