@@ -148,6 +148,37 @@ const yfamilyCategoryStyles = Object.freeze({
   other: { icon: "layers", background: "#f0f0eb", color: "#8E8E93" },
 });
 
+// Curated entries added by hand (not from yfamily sync); appended after the
+// synced catalog so daily sync never overwrites them. Dedupe by sourceUrl.
+const YFAMILY_CURATED_RESOURCES = Object.freeze({
+  loon: Object.freeze([
+    Object.freeze({
+      id: "curated:loon:tmall-adblock",
+      client: "loon",
+      catalogSource: "yfamily",
+      name: "天猫去广告",
+      type: "module",
+      category: "privacy",
+      icon: "shield",
+      background: "#f7efe5",
+      color: "#FF9500",
+      description: "移除开屏广告、弹窗广告、下拉二楼与浮标，精简首页、我的、搜索、消息与购物车页，支持自定义首页与我的页。",
+      tags: ["Loon", "插件", "去广告", "天猫"],
+      filename: "Tmall.plugin",
+      sourceUrl: "https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.plugin",
+      contentUrl: "https://raw.githubusercontent.com/xingjiu29/Tmall/refs/heads/main/Tmall.plugin",
+      thumbnailUrl: "https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.jpg",
+      repositoryUrl: "https://github.com/xingjiu29/Tmall",
+      sourceName: "xingjiu29/Tmall",
+      author: "杏九",
+      version: "V15.95.0",
+      instructions: "",
+      health: "unknown",
+      searchText: "天猫去广告 Tmall.plugin 天猫 去广告 杏九 Loon 插件",
+    }),
+  ]),
+});
+
 function createYfamilyResources(entries, clientId) {
   validateYfamilyClientCatalog(entries, clientId);
   const source = yfamilyClientSource(clientId);
@@ -180,7 +211,9 @@ function createYfamilyResources(entries, clientId) {
       health: "unknown",
       searchText: [entry.name, filename, entry.description, entry.author, source.name, source.label, "yfamily"].filter(Boolean).join(" "),
     };
-  });
+  }).concat((YFAMILY_CURATED_RESOURCES[clientId] || []).filter(
+    (curated) => !entries.some((entry) => entry.sourceUrl === curated.sourceUrl),
+  ));
 }
 
 const yfamilyCatalogCaches = new Map();
