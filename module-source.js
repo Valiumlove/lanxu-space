@@ -28,6 +28,33 @@ const moduleCategoryStyles = {
   other: { icon: "layers", background: "#f0f0eb", color: "#8E8E93" },
 };
 
+
+// Curated Surge entries added by hand (not from son catalog); appended after
+// the synced catalog so sync never overwrites them. Dedupe by sourceUrl.
+const MODULE_CURATED_RESOURCES = Object.freeze([
+  Object.freeze({
+    id: "curated:surge:tieba-lite",
+    name: "贴吧 Lite 净化",
+    type: "module",
+    category: "purify",
+    icon: "sparkles",
+    background: "#edf3e6",
+    color: "#34C759",
+    description: "贴吧净化：去开屏与信息流广告，隐藏搜索热词/热榜、推荐视频帖、吧内热点与我的页推广入口，应用内设置页管理全部开关。",
+    tags: ["Surge", "模块", "去广告净化"],
+    filename: "Tieba.Lite.sgmodule",
+    sourceUrl: "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/Tieba.Lite.sgmodule",
+    thumbnailUrl: "https://raw.githubusercontent.com/nekosayax/TiebaLite/main/icon/tieba.png",
+    repositoryUrl: "https://github.com/nekosayax/TiebaLite",
+    sourceName: "nekosayax/TiebaLite",
+    author: "nekosayax",
+    version: "",
+    updatedAt: null,
+    health: "unknown",
+    searchText: "贴吧 Lite 净化 TiebaLite Tieba.Lite.sgmodule 百度贴吧 去广告 热搜 nekosayax Surge 模块",
+  }),
+]);
+
 function validateModuleCatalog(entries) {
   globalThis.CatalogPolicy?.assertCatalogCount("surge-modules", entries?.length);
   if (!Array.isArray(entries) || entries.length === 0) {
@@ -127,7 +154,10 @@ function createModuleResources(entries) {
       (first, second) =>
         (Date.parse(second.updatedAt) || 0) -
         (Date.parse(first.updatedAt) || 0),
-    );
+    )
+    .concat(MODULE_CURATED_RESOURCES.filter(
+      (curated) => !entries.some((entry) => entry.rawUrl === curated.sourceUrl),
+    ));
 }
 
 async function fetchModuleResources(url) {
