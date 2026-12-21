@@ -287,6 +287,7 @@ function resourceInstallUrl(resource) {
     (client === "egern" && ["module", "widget"].includes(resource.type)) ||
     (resource.catalogSource === "yfamily" && yfamilyClientIds.includes(client) && resource.type === "module");
   if (!supported) return "";
+  if (typeof resource.installUrl === "string" && /^(https:\/\/|surge:\/\/\/|loon:\/\/)/.test(resource.installUrl)) return resource.installUrl;
   let source;
   try {
     source = resource.sourceUrl || (resource.installSourcePath

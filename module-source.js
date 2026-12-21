@@ -53,6 +53,28 @@ const MODULE_CURATED_RESOURCES = Object.freeze([
     health: "unknown",
     searchText: "贴吧 Lite 净化 TiebaLite Tieba.Lite.sgmodule 百度贴吧 去广告 热搜 nekosayax Surge 模块",
   }),
+  Object.freeze({
+    id: "curated:surge:youku-adblock",
+    name: "优酷去广告",
+    type: "module",
+    category: "privacy",
+    icon: "shield",
+    background: "#f7efe5",
+    color: "#FF9500",
+    description: "移除开屏/播放前/暂停/悬浮弹窗/首页/搜索页/我的页/讨论区等全场景广告，精简搜索/我的/会员页，支持自定义底栏，App 内「我的→资产·服务→Youku」46 项细分开关。卸载重装后冷启动至少 2 次后生效。",
+    tags: ["Surge", "模块", "去广告", "优酷"],
+    filename: "Youku.sgmodule",
+    sourceUrl: "https://raw.githubusercontent.com/xingjiu29/Youku/refs/heads/main/Youku.sgmodule",
+    installUrl: "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxingjiu29%2FYouku%2Frefs%2Fheads%2Fmain%2FYouku.sgmodule",
+    thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/14/f1/87/14f187ba-ac46-bfea-5b8a-19c36a8ac072/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
+    repositoryUrl: "https://github.com/xingjiu29/Youku",
+    sourceName: "xingjiu29/Youku",
+    author: "杏九",
+    version: "V11.2.31",
+    updatedAt: null,
+    health: "unknown",
+    searchText: "优酷去广告 Youku.sgmodule 优酷 Youku 去广告 杏九 Surge 模块",
+  }),
 ]);
 
 function validateModuleCatalog(entries) {
