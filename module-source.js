@@ -75,6 +75,28 @@ const MODULE_CURATED_RESOURCES = Object.freeze([
     health: "unknown",
     searchText: "优酷去广告 Youku.sgmodule 优酷 Youku 去广告 杏九 Surge 模块",
   }),
+  Object.freeze({
+    id: "curated:surge:maoyan-adblock",
+    name: "猫眼去广告",
+    type: "module",
+    category: "privacy",
+    icon: "shield",
+    background: "#f7efe5",
+    color: "#FF9500",
+    description: "精简首页及各分页、演出页及各分页、搜索页、我的页，支持自定义首页、演出页、搜索页、我的页。",
+    tags: ["Surge", "模块", "去广告", "猫眼"],
+    filename: "Maoyan.sgmodule",
+    sourceUrl: "https://raw.githubusercontent.com/xingjiu29/Maoyan/refs/heads/main/Maoyan.sgmodule",
+    installUrl: "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxingjiu29%2FMaoyan%2Frefs%2Fheads%2Fmain%2FMaoyan.sgmodule",
+    thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/4b/ba/ab4bbaed-c38d-7e93-325b-45f092f4eccd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
+    repositoryUrl: "https://github.com/xingjiu29/Maoyan",
+    sourceName: "xingjiu29/Maoyan",
+    author: "杏九",
+    version: "V9.85.0",
+    updatedAt: null,
+    health: "unknown",
+    searchText: "猫眼去广告 Maoyan.sgmodule 猫眼 Maoyan 去广告 杏九 Surge 模块",
+  }),
 ]);
 
 function validateModuleCatalog(entries) {
