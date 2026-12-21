@@ -13,6 +13,7 @@ compat_arguments:
   隐藏搜索结果页实时热点: 'true'
   隐藏搜索结果页猜你还想搜: 'true'
   隐藏搜索结果页相关用户: 'true'
+  隐藏搜索结果页小应用: 'true'
   隐藏进吧页吧单来袭: 'true'
   隐藏吧主页聊天频道与标签: 'true'
   隐藏吧内热门吧推荐: 'true'
@@ -73,6 +74,12 @@ compat_arguments_schema:
       - 'false'
   隐藏搜索结果页相关用户:
     name: "隐藏搜索结果页相关用户"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏搜索结果页小应用:
+    name: "隐藏搜索结果页小应用"
     default_value: 'true'
     options:
       - 'true'
@@ -185,6 +192,7 @@ scriptings:
         hideSearchHot: "{{{隐藏搜索结果页实时热点}}}"
         hideGuessLike: "{{{隐藏搜索结果页猜你还想搜}}}"
         hideRelatedUser: "{{{隐藏搜索结果页相关用户}}}"
+        hideSearchMiniApp: "{{{隐藏搜索结果页小应用}}}"
         hideBang: "{{{隐藏进吧页吧单来袭}}}"
         hideForumHead: "{{{隐藏吧主页聊天频道与标签}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
@@ -216,6 +224,7 @@ scriptings:
         hideSearchHot: "{{{隐藏搜索结果页实时热点}}}"
         hideGuessLike: "{{{隐藏搜索结果页猜你还想搜}}}"
         hideRelatedUser: "{{{隐藏搜索结果页相关用户}}}"
+        hideSearchMiniApp: "{{{隐藏搜索结果页小应用}}}"
         hideBang: "{{{隐藏进吧页吧单来袭}}}"
         hideForumHead: "{{{隐藏吧主页聊天频道与标签}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
