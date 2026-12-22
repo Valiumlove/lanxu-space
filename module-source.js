@@ -119,6 +119,28 @@ const MODULE_CURATED_RESOURCES = Object.freeze([
     health: "unknown",
     searchText: "虎扑去广告 纯净版 虎扑去广告.sgmodule 虎扑 Hupu 去广告 LHC Masamisuki Surge 模块",
   }),
+  Object.freeze({
+    id: "curated:surge:luckin-adblock",
+    name: "瑞幸咖啡去广告",
+    type: "module",
+    category: "privacy",
+    icon: "shield",
+    background: "#f7efe5",
+    color: "#FF9500",
+    description: "移除开屏广告、弹窗广告与底栏特惠角标，精简首页与我的页，支持自定义首页、我的页及隐藏/恢复AI Lucky悬浮球。",
+    tags: ["Surge", "模块", "去广告", "瑞幸"],
+    filename: "LuckinCoffee.sgmodule",
+    sourceUrl: "https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/refs/heads/main/LuckinCoffee.sgmodule",
+    installUrl: "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxingjiu29%2FLuckinCoffee%2Frefs%2Fheads%2Fmain%2FLuckinCoffee.sgmodule",
+    thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/af/44/61/af4461db-e234-3033-ecf7-ddd1c94e57ad/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+    repositoryUrl: "https://github.com/xingjiu29/LuckinCoffee",
+    sourceName: "xingjiu29/LuckinCoffee",
+    author: "杏九",
+    version: "V5.6.27",
+    updatedAt: null,
+    health: "unknown",
+    searchText: "瑞幸咖啡去广告 LuckinCoffee.sgmodule 瑞幸 LuckinCoffee 去广告 杏九 Surge 模块",
+  }),
 ]);
 
 function validateModuleCatalog(entries) {
