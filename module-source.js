@@ -97,6 +97,28 @@ const MODULE_CURATED_RESOURCES = Object.freeze([
     health: "unknown",
     searchText: "猫眼去广告 Maoyan.sgmodule 猫眼 Maoyan 去广告 杏九 Surge 模块",
   }),
+  Object.freeze({
+    id: "curated:surge:hupu-adblock",
+    name: "虎扑去广告·纯净版",
+    type: "module",
+    category: "privacy",
+    icon: "shield",
+    background: "#f7efe5",
+    color: "#FF9500",
+    description: "移除开屏/插屏广告、激励免广告弹窗、首页推荐信息流与帖子列表广告位、专区顶部横幅、我的页广告卡与推广入口、新闻流AI工坊伪装帖、比赛详情页推广tab、各频道游戏推广与搜索榜单，拦截第三方广告统计SDK。",
+    tags: ["Surge", "模块", "去广告", "虎扑"],
+    filename: "虎扑去广告.sgmodule",
+    sourceUrl: "https://raw.githubusercontent.com/Masamisuki/Tool/refs/heads/main/Sgmodule/%E8%99%8E%E6%89%91%E5%8E%Bb%E5%B9%Bf%E5%91%8A.sgmodule",
+    installUrl: "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FMasamisuki%2FTool%2Frefs%2Fheads%2Fmain%2FSgmodule%2F%25E8%2599%258E%25E6%2589%2591%25E5%258E%25Bb%25E5%25B9%25Bf%25E5%2591%258A.sgmodule",
+    thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/eb/09/38/eb09384f-838f-ec9e-e9f0-4c5cf415fc69/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
+    repositoryUrl: "https://github.com/Masamisuki/Tool",
+    sourceName: "Masamisuki/Tool",
+    author: "LHC",
+    version: "2026-12-22",
+    updatedAt: null,
+    health: "unknown",
+    searchText: "虎扑去广告 纯净版 虎扑去广告.sgmodule 虎扑 Hupu 去广告 LHC Masamisuki Surge 模块",
+  }),
 ]);
 
 function validateModuleCatalog(entries) {
