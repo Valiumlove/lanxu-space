@@ -321,7 +321,9 @@ const YFAMILY_CURATED_RESOURCES = Object.freeze({
       version: "",
       instructions: "",
       health: "unknown",
-      searchText: "翼支付去广告 BestPay.lpx 翼支付 BestPay 去广告 chaoscard Loon 插件",
+      searchText: "翼支付去广告 BestPay.lpx 翼支付 BestPay 去广告 chaoscard Loon 插件", }),
+              
+Object.freeze({ id: "curated:loon:cainiao-adblock", client: "loon", catalogSource: "yfamily", name: "菜鸟去广告", type: "module", category: "privacy", icon: "shield", background: "#f7efe5", color: "#FF9500", description: "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广。", tags: ["Loon", "插件", "去广告", "菜鸟"], filename: "Cainiao.plugin", sourceUrl: "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.plugin", contentUrl: "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.plugin", installUrl: "https://www.nsloon.com/openloon/import?plugin=https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.plugin", thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg", repositoryUrl: "https://github.com/xingjiu29/Cainiao", sourceName: "xingjiu29/Cainiao", author: "杏九", version: "2026-12-25", instructions: "", health: "unknown", searchText: "菜鸟去广告 Cainiao.plugin 菜鸟 Cainiao 菜鸟裹裹 菜鸟驿站 去广告 杏九 Loon 插件",
     }),
   ]),
   quantumultx: Object.freeze([
