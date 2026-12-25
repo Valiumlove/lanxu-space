@@ -139,7 +139,10 @@ const MODULE_CURATED_RESOURCES = Object.freeze([
     version: "V5.6.27",
     updatedAt: null,
     health: "unknown",
-    searchText: "瑞幸咖啡去广告 LuckinCoffee.sgmodule 瑞幸 LuckinCoffee 去广告 杏九 Surge 模块",
+    searchText: "瑞幸咖啡去广告 LuckinCoffee.sgmodule 瑞幸 LuckinCoffee 去广告 杏九 Surge 模块", 
+  }),   
+Object.freeze({     id: "curated:surge:cainiao-adblock",     name: "菜鸟去广告",     type: "module",     category: "privacy",     icon: "shield",     background: "#f7efe5",     color: "#FF9500",    
+                       description: "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广。",     tags                         : ["Surge", "模块", "去广告", "菜鸟"],     filename: "Cainiao.sgmodule",     sourceUrl: "https://raw.githubusercontent.com/xingjiu29/Cainiao/refs/heads/main/Cainiao.sgmodule",     installUrl: "surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2Fxingjiu29%2FCainiao%2Frefs%2Fheads%2Fmain%2FCainiao.sgmodule",     thumbnailUrl: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg",     repositoryUrl: "https://github.com/xingjiu29/Cainiao",     sourceName: "xingjiu29/Cainiao",     author: "杏九",     version: "2026-12-25",     updatedAt: null,     health: "unknown",     searchText: "菜鸟去广告 Cainiao.sgmodule 菜鸟 Cainiao 菜鸟裹裹 菜鸟驿站 去广告 杏九 Surge 模块",
   }),
 ]);
 
