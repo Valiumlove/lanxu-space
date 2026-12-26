@@ -3,9 +3,11 @@
   "rules": [
     {
       "domain": [
+        "api.statsig.com",
         "browser-intake-datadoghq.com",
         "cdn.workos.com",
         "challenges.cloudflare.com",
+        "client-api.arkoselabs.com",
         "forwarder.workos.com",
         "frontend-apps-multi-region.workos.com",
         "images.workoscdn.com",
@@ -26,14 +28,11 @@
       ],
       "domain_suffix": [
         "ai.com",
-        "api.statsig.com",
         "chat.com",
         "chatgpt.com",
         "chatgpt.livekit.cloud",
         "chatgpt.site",
-        "client-api.arkoselabs.com",
         "crixet.com",
-        "featuregates.org",
         "host.livekit.cloud",
         "intercom.io",
         "intercomcdn.com",
