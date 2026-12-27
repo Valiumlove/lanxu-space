@@ -7,7 +7,8 @@ compat_arguments:
   抓取签到参数: 'true'
   每日自动签到: 'true'
   自动签到时间: '5 0 * * *'
-  屏蔽推荐页视频帖: 'true'
+  隐藏推荐页视频帖: 'true'
+  隐藏推荐页抽奖帖: 'true'
   隐藏首页顶栏有料: 'true'
   隐藏首页顶栏直播: 'true'
   隐藏搜索框热词: 'true'
@@ -25,6 +26,7 @@ compat_arguments:
   隐藏吧内热点: 'true'
   隐藏吧内吧友热议: 'true'
   隐藏吧内每日话题: 'true'
+  隐藏吧内抽奖帖: 'true'
   隐藏我的页辅助功能: 'true'
   隐藏我的页推广入口: 'true'
   隐藏我的页常用功能: 'true'
@@ -48,8 +50,14 @@ compat_arguments_schema:
   自动签到时间:
     name: "自动签到时间"
     default_value: '5 0 * * *'
-  屏蔽推荐页视频帖:
-    name: "屏蔽推荐页视频帖"
+  隐藏推荐页视频帖:
+    name: "隐藏推荐页视频帖"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
+  隐藏推荐页抽奖帖:
+    name: "隐藏推荐页抽奖帖"
     default_value: 'true'
     options:
       - 'true'
@@ -156,6 +164,12 @@ compat_arguments_schema:
     options:
       - 'true'
       - 'false'
+  隐藏吧内抽奖帖:
+    name: "隐藏吧内抽奖帖"
+    default_value: 'true'
+    options:
+      - 'true'
+      - 'false'
   隐藏我的页辅助功能:
     name: "隐藏我的页辅助功能"
     default_value: 'true'
@@ -211,7 +225,7 @@ rules:
 body_rewrites:
   - response_jq:
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/f/ad/getSplashAd$'
-      filter: 'if .error_code == 0 then .error_code = 2230209 | .data = null end'
+      filter: 'if .error_code == 0 then .error_code = 2230209 | if has("data") then .data = null end end'
   - response_jq:
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/tiebaads/commonbatch\?[^#]*adcmd='
       filter: 'if .error_code == 0 and (.res.ad | type) == "array" and (.res.ad | length) > 0 then .res.ad = [] end'
@@ -250,7 +264,8 @@ scriptings:
       env:
         captureSign: "{{{抓取签到参数}}}"
         signAll: "{{{每日自动签到}}}"
-        hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
+        hideVideoPost: "{{{隐藏推荐页视频帖}}}"
+        hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -268,6 +283,7 @@ scriptings:
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"
         hideDailyTopic: "{{{隐藏吧内每日话题}}}"
+        hideFrsLotteryPost: "{{{隐藏吧内抽奖帖}}}"
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
@@ -284,7 +300,8 @@ scriptings:
       env:
         captureSign: "{{{抓取签到参数}}}"
         signAll: "{{{每日自动签到}}}"
-        hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
+        hideVideoPost: "{{{隐藏推荐页视频帖}}}"
+        hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -302,6 +319,7 @@ scriptings:
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"
         hideDailyTopic: "{{{隐藏吧内每日话题}}}"
+        hideFrsLotteryPost: "{{{隐藏吧内抽奖帖}}}"
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
@@ -318,7 +336,8 @@ scriptings:
       env:
         captureSign: "{{{抓取签到参数}}}"
         signAll: "{{{每日自动签到}}}"
-        hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
+        hideVideoPost: "{{{隐藏推荐页视频帖}}}"
+        hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
         hideTopMaterial: "{{{隐藏首页顶栏有料}}}"
         hideTopLive: "{{{隐藏首页顶栏直播}}}"
         hideSearchWord: "{{{隐藏搜索框热词}}}"
@@ -336,6 +355,7 @@ scriptings:
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"
         hideDailyTopic: "{{{隐藏吧内每日话题}}}"
+        hideFrsLotteryPost: "{{{隐藏吧内抽奖帖}}}"
         hideAux: "{{{隐藏我的页辅助功能}}}"
         hideProfilePromo: "{{{隐藏我的页推广入口}}}"
         hideCommonFunc: "{{{隐藏我的页常用功能}}}"
@@ -348,11 +368,13 @@ scriptings:
       match: '^https?://(?:tiebac|c\.tieba)\.baidu\.com/c/(?:b/ad/adBid|f/(?:frs/(?:page|threadlist|generalTabList)|ad/getFeedAd|pb/page|excellent/personalized))\?cmd'
       script_url: https://raw.githubusercontent.com/nekosayax/TiebaLite/main/scripts/egern/proto.js
       env:
-        hideVideoPost: "{{{屏蔽推荐页视频帖}}}"
+        hideVideoPost: "{{{隐藏推荐页视频帖}}}"
+        hideLotteryPost: "{{{隐藏推荐页抽奖帖}}}"
         hideRecForum: "{{{隐藏吧内热门吧推荐}}}"
         hideHotTopic: "{{{隐藏吧内热点}}}"
         hideHotDiscuss: "{{{隐藏吧内吧友热议}}}"
         hideDailyTopic: "{{{隐藏吧内每日话题}}}"
+        hideFrsLotteryPost: "{{{隐藏吧内抽奖帖}}}"
       body_required: true
       binary_body: true
       max_size: 0
