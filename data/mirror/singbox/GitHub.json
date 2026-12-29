@@ -72,6 +72,9 @@
       ],
       "domain_keyword": [
         "github"
+      ],
+      "domain_regex": [
+        "^productionresultssa\\d+\\.blob\\.core\\.windows\\.net$"
       ]
     }
   ]
